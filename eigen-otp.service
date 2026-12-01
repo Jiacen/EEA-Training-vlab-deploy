@@ -1,0 +1,21 @@
+[Unit]
+Description=Eigen Engineering Agent (Siemens ID) Gmail OTP Relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/eigen-otp
+ExecStart=/usr/bin/python3 /opt/eigen-otp/server.py --config /opt/eigen-otp/config.json
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Basic hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

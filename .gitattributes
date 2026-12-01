@@ -1,0 +1,15 @@
+# Ensure Linux server files always keep Unix LF line endings
+server.py text eol=lf
+eigen-otp.service text eol=lf
+test_server.py text eol=lf
+config.example.json text eol=lf
+
+# Windows scripts & source files
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cs text eol=crlf
+
+# Binary files
+*.exe binary
+*.pdf binary
+*.png binary

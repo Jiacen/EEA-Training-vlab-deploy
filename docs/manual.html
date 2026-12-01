@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>SIEMENS SITRAIN — Eigen 教学环境统一部署与登录指南 (v3.2)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15.5mm 14.5mm 15.5mm 14.5mm;
+    @top-left {
+      content: "SIEMENS SITRAIN · Eigen 教学环境统一部署与登录指南";
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+      border-bottom: 0.5pt solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      vertical-align: bottom;
+    }
+    @top-right {
+      content: "本地教室 + 远程实验室实施手册 v3.2";
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+      border-bottom: 0.5pt solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      vertical-align: bottom;
+    }
+    @bottom-left {
+      content: "内部技术交付文档（已脱敏）";
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+      border-top: 0.5pt solid #e2e8f0;
+      padding-top: 4px;
+      margin-top: 6px;
+      vertical-align: top;
+    }
+    @bottom-right {
+      content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+      border-top: 0.5pt solid #e2e8f0;
+      padding-top: 4px;
+      margin-top: 6px;
+      vertical-align: top;
+    }
+  }
+  @page :first {
+    size: A4;
+    margin: 0;
+    @top-left { content: none; border: none; }
+    @top-right { content: none; border: none; }
+    @bottom-left { content: none; border: none; }
+    @bottom-right { content: none; border: none; }
+  }
+
+  :root {
+    --navy: #000f26;
+    --navy-mid: #0c223d;
+    --teal: #009999;
+    --teal-bright: #00c4b3;
+    --teal-soft: #e6f7f6;
+    --amber: #d97706;
+    --amber-soft: #fef7e6;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --slate-900: #0f172a;
+    --slate-700: #334155;
+    --slate-500: #64748b;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.56;
+    color: var(--slate-900);
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------------- Cover Page ---------------- */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    background: linear-gradient(155deg, #000f26 0%, #09203a 58%, #073344 100%);
+    color: #ffffff;
+    padding: 24mm 20mm 20mm 20mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    top: -60mm;
+    right: -50mm;
+    width: 150mm;
+    height: 150mm;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 196, 179, 0.22) 0%, rgba(0, 196, 179, 0) 70%);
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-brand {
+    font-size: 13pt;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--teal-bright);
+  }
+  .cover-tag {
+    font-size: 9pt;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 196, 179, 0.55);
+    background: rgba(0, 196, 179, 0.14);
+    color: #b5fff7;
+    white-space: nowrap;
+  }
+  .cover-main {
+    margin-top: 22mm;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-kicker {
+    font-size: 10.5pt;
+    letter-spacing: 1.5px;
+    color: var(--teal-bright);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .cover-title {
+    font-size: 27pt;
+    font-weight: 700;
+    line-height: 1.28;
+    margin: 0 0 14px 0;
+    color: #ffffff;
+  }
+  .cover-subtitle {
+    font-size: 12.5pt;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin: 0 0 24px 0;
+    max-width: 160mm;
+  }
+  .cover-bar {
+    width: 56mm;
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal-bright), #38bdf8);
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .cover-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cover-pill {
+    font-size: 8.8pt;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+  }
+  .cover-bottom {
+    position: relative;
+    z-index: 1;
+  }
+  .cover-meta {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cover-meta td {
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 9.1pt;
+    vertical-align: top;
+  }
+  .cover-meta tr:last-child td { border-bottom: none; }
+  .cover-meta td.k {
+    width: 23%;
+    color: #94a3b8;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cover-meta td.v {
+    color: #f8fafc;
+  }
+  .meta-line {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    line-height: 1.65;
+  }
+  .meta-line + .meta-line {
+    margin-top: 4px;
+  }
+  .meta-role {
+    display: inline-block;
+    font-size: 7.8pt;
+    font-weight: 700;
+    padding: 0 6px;
+    border-radius: 4px;
+    line-height: 1.55;
+    flex-shrink: 0;
+  }
+  .meta-role.srv {
+    background: rgba(0, 196, 179, 0.16);
+    border: 1px solid rgba(0, 196, 179, 0.42);
+    color: #5eead4;
+  }
+  .meta-role.cli {
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: #7dd3fc;
+  }
+  .meta-role.pkg {
+    background: rgba(251, 191, 36, 0.15);
+    border: 1px solid rgba(251, 191, 36, 0.38);
+    color: #fde68a;
+  }
+  a.cover-dl {
+    text-decoration: none;
+    color: inherit;
+  }
+  a.cover-dl code {
+    border-color: rgba(94, 234, 212, 0.45);
+    color: #99f6e4;
+    padding: 1px 6px;
+  }
+  a.cover-dl code::after {
+    content: " ↓";
+    color: #2dd4bf;
+    font-weight: 700;
+  }
+  a.cover-pkg {
+    color: #5eead4;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(94, 234, 212, 0.55);
+    font-weight: 600;
+  }
+  a.body-dl {
+    text-decoration: none;
+    color: inherit;
+  }
+  a.body-dl code {
+    border-color: #99d5d5;
+    color: #0f5f5f;
+  }
+  a.body-dl code::after {
+    content: " ↓";
+    color: #009999;
+    font-weight: 700;
+  }
+  .cover-note {
+    margin-top: 12px;
+    font-size: 8.4pt;
+    color: #94a3b8;
+    text-align: right;
+  }
+
+  /* ---------------- Headings & Typography ---------------- */
+  .section-break { page-break-before: always; }
+  h1 {
+    font-size: 16pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 2.5px solid var(--teal);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    page-break-after: avoid;
+  }
+  .sec-num {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--teal-bright);
+    font-size: 10.5pt;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+  h2 {
+    font-size: 11.4pt;
+    font-weight: 700;
+    color: var(--navy-mid);
+    margin: 10px 0 5px 0;
+    padding-left: 9px;
+    border-left: 3.5px solid var(--teal);
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.3pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 13px 0 6px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 5.5px 0; }
+  ul, ol { margin: 2.5px 0 6px 0; padding-left: 19px; }
+  li { margin-bottom: 2px; }
+  strong { color: #0b1622; }
+
+  /* ---------------- TOC ---------------- */
+  .toc-box {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+  }
+  .toc-title {
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 10px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--slate-200);
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+  }
+  .toc-item {
+    font-size: 9.4pt;
+    color: var(--slate-700);
+    padding: 4px 0;
+    border-bottom: 1px dashed #cbd5e1;
+  }
+  .toc-item b { color: var(--teal); margin-right: 6px; }
+
+  /* ---------------- Callouts ---------------- */
+  .callout {
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin: 7px 0 9px 0;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 9.5pt;
+  }
+  .callout.info {
+    background: var(--teal-soft);
+    border-left: 4px solid var(--teal);
+  }
+  .callout.info .callout-title { color: #0f5f5f; }
+  .callout.warn {
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber);
+  }
+  .callout.warn .callout-title { color: #92400e; }
+  .callout.danger {
+    background: var(--red-soft);
+    border-left: 4px solid var(--red);
+  }
+  .callout.danger .callout-title { color: #991b1b; }
+
+  /* ---------------- Code & Inline Code ---------------- */
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.6pt;
+    background: var(--slate-100);
+    color: #0f4c5c;
+    padding: 1px 4px;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+    word-break: normal;
+    overflow-wrap: break-word;
+    white-space: nowrap;
+  }
+  .cover code {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #b5fff7;
+  }
+  .ui-mock code {
+    background: transparent;
+    border: none;
+    color: #eef5fa;
+    padding: 0;
+    font-size: 8.1pt;
+  }
+  table.data code {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  pre {
+    background: #0d1826;
+    color: #e2e8f0;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8pt;
+    line-height: 1.38;
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid #1e334a;
+    margin: 4.5px 0 7px 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    break-inside: avoid;
+  }
+  pre code {
+    background: transparent;
+    border: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+    white-space: pre-wrap;
+  }
+  .cmd-comment { color: #7dd3fc; }
+
+  /* ---------------- Tables ---------------- */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 9px 0;
+    font-size: 8.4pt;
+    break-inside: avoid;
+  }
+  table.data th {
+    background: var(--navy);
+    color: #ffffff;
+    text-align: left;
+    padding: 4px 6.5px;
+    font-weight: 600;
+    border: 1px solid var(--navy);
+  }
+  table.data td {
+    padding: 3.1px 6.5px;
+    border: 1px solid var(--slate-200);
+    vertical-align: top;
+  }
+  table.data tr:nth-child(even) td {
+    background: var(--slate-50);
+  }
+
+  /* ---------------- Diagram Cards ---------------- */
+  .diagram-card {
+    background: #f8fafc;
+    border: 1px solid var(--slate-200);
+    border-radius: 10px;
+    padding: 12px 10px;
+    margin: 10px 0 14px 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .diagram-caption {
+    font-size: 8.5pt;
+    color: var(--slate-500);
+    margin-top: 6px;
+  }
+
+  /* ---------------- Cards Grid ---------------- */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 6px 0 9px 0;
+    break-inside: avoid;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin: 6px 0 9px 0;
+    break-inside: avoid;
+  }
+  .mini-card {
+    border: 1px solid var(--slate-200);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #ffffff;
+  }
+  .mini-card h4 {
+    margin: 0 0 5px 0;
+    font-size: 9.6pt;
+    color: var(--navy);
+    border-bottom: 1px solid var(--slate-100);
+    padding-bottom: 4px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 7.8pt;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-right: 4px;
+  }
+  .badge.teal { background: var(--teal-soft); color: #0f5f5f; }
+  .badge.amber { background: var(--amber-soft); color: #92400e; }
+  .badge.red { background: var(--red-soft); color: #991b1b; }
+
+  /* ---------------- Checklist ---------------- */
+  .checklist {
+    list-style: none;
+    padding-left: 4px;
+  }
+  .checklist li::before {
+    content: "☐ ";
+    color: var(--teal);
+    font-weight: 700;
+    margin-right: 4px;
+  }
+
+  /* ---------------- Mock UI Preview ---------------- */
+  .ui-mock {
+    width: 318px;
+    margin: 4px auto;
+    background: #0e1b2a;
+    color: #eef5fa;
+    border: 1.5px solid #00c4b3;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: "Microsoft YaHei", sans-serif;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    break-inside: avoid;
+  }
+  .ui-mock-hdr {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.1pt;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #1e354d;
+    margin-bottom: 6px;
+  }
+  .ui-mock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #142538;
+    border: 1px solid #233e5c;
+    border-radius: 4px;
+    padding: 3px 7px;
+    font-size: 7.9pt;
+    margin-bottom: 5px;
+  }
+  .ui-mock-btn {
+    color: #00c4b3;
+    border: 1px solid #233e5c;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 7.5pt;
+  }
+  .ui-mock-guide {
+    background: #282112;
+    border: 1px solid #785818;
+    border-left: 3px solid #f59e0b;
+    padding: 4px 7px;
+    font-size: 7.4pt;
+    margin-bottom: 5px;
+    border-radius: 3px;
+  }
+  .ui-mock-otp {
+    background: #0a1420;
+    border: 1px solid #233e5c;
+    border-radius: 4px;
+    padding: 6px;
+    text-align: center;
+  }
+  .ui-mock-digits {
+    font-family: Consolas, monospace;
+    font-size: 16.5pt;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #ffffff;
+    margin: 2px 0;
+  }
+
+  /* ---------------- Annotated Visual Guide Frames ---------------- */
+  .fig-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 9px 11px 8px 11px;
+    margin: 7px 0 10px 0;
+    break-inside: avoid;
+  }
+  .fig-cap {
+    font-size: 8.2pt;
+    color: #475569;
+    text-align: center;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .pin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 7.5pt;
+    font-weight: 700;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .pin.green { background: #059669; }
+  .pin.amber { background: #d97706; }
+
+  /* Gmail Settings Mockup */
+  .gmail-win {
+    background: #ffffff;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 8pt;
+    color: #202124;
+  }
+  .gmail-tabs {
+    display: flex;
+    gap: 11px;
+    padding: 6px 12px 0 12px;
+    background: #f6f8fc;
+    border-bottom: 1px solid #dadce0;
+    font-size: 7.7pt;
+    color: #5f6368;
+  }
+  .gmail-tab-act {
+    color: #1a73e8;
+    font-weight: 700;
+    border-bottom: 2.5px solid #1a73e8;
+    padding-bottom: 5px;
+  }
+  .gmail-body { padding: 9px 12px; }
+  .red-ring {
+    display: inline-block;
+    border: 1.5px solid #dc2626;
+    background: #fef2f2;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin: 2px 0;
+  }
+  .g-btn {
+    display: inline-block;
+    background: #f1f3f4;
+    border: 1px solid #bdc1c6;
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-size: 7.7pt;
+    color: #202124;
+  }
+  .g-btn.primary {
+    background: #1a73e8;
+    border-color: #1a73e8;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .g-select {
+    display: inline-block;
+    border: 1px solid #bdc1c6;
+    border-radius: 3px;
+    padding: 1px 6px;
+    background: #ffffff;
+    font-size: 7.6pt;
+    color: #3c4043;
+  }
+  .g-filter-row {
+    border-top: 1px solid #e8eaed;
+    padding: 4.5px 0;
+    font-size: 7.5pt;
+    line-height: 1.42;
+  }
+  .g-filter-row:first-child { border-top: none; }
+  .g-filter-row code {
+    white-space: normal;
+    word-break: break-word;
+    font-size: 7.3pt;
+  }
+
+  /* Terminal Output Mockup */
+  .term-win {
+    background: #0b1420;
+    border: 1px solid #1e334a;
+    border-radius: 7px;
+    overflow: hidden;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.7pt;
+    line-height: 1.44;
+    color: #cbd5e1;
+  }
+  .term-bar {
+    background: #152233;
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 7.4pt;
+    color: #94a3b8;
+    border-bottom: 1px solid #1e334a;
+  }
+  .term-dots span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 4px;
+  }
+  .term-body { padding: 7px 10px; }
+  .term-win code {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #7dd3fc;
+    font-size: 7.1pt;
+    padding: 0 4px;
+  }
+  .term-win strong { color: #fde68a; }
+  .t-ok { color: #34d399; font-weight: 700; }
+  .t-cmd { color: #e2e8f0; }
+  .t-prompt { color: #38bdf8; }
+  .t-hl {
+    display: block;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1.2px solid #f59e0b;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin: 2px 0;
+    color: #fde68a;
+  }
+
+  /* NPM Dual Panel Mockup */
+  .npm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .npm-win {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 7.7pt;
+  }
+  .npm-hdr {
+    background: #1e293b;
+    color: #ffffff;
+    padding: 5px 10px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.8pt;
+  }
+  .npm-tabs {
+    display: flex;
+    gap: 10px;
+    padding: 4px 10px 0 10px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #cbd5e1;
+    font-size: 7.3pt;
+    color: #64748b;
+  }
+  .npm-tab-act {
+    color: #0f766e;
+    font-weight: 700;
+    border-bottom: 2px solid #0f766e;
+    padding-bottom: 3px;
+  }
+  .npm-body { padding: 7px 10px; }
+  .npm-field { margin-bottom: 5px; }
+  .npm-label { font-size: 7.1pt; color: #475569; font-weight: 600; margin-bottom: 2px; }
+  .npm-input {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 2.5px 6px;
+    font-family: Consolas, monospace;
+    font-size: 7.5pt;
+    color: #0f172a;
+  }
+  .npm-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.5px 5px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+    font-size: 7.4pt;
+  }
+  .pill-on {
+    background: #059669;
+    color: #fff;
+    font-size: 6.8pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+  .pill-off {
+    background: #dc2626;
+    color: #fff;
+    font-size: 6.8pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  /* Real Eigen Screenshots Pair */
+  .eigen-pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .eigen-shot {
+    flex: 1;
+    max-width: 270px;
+    background: #0e1726;
+    border: 1.5px solid #334155;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+  }
+  .eigen-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .eigen-shot-lbl {
+    background: #0c223d;
+    color: #e2e8f0;
+    font-size: 8pt;
+    padding: 5px 8px;
+    border-top: 1px solid #1e354d;
+    font-weight: 600;
+  }
+  .eigen-arrow {
+    font-size: 20pt;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  /* Real Annotated Screenshots */
+  .real-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  }
+  .shot-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .shot-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+  .shot-subcap {
+    font-size: 7.6pt;
+    color: #334155;
+    text-align: center;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<section class="cover">
+  <div class="cover-top">
+    <div class="cover-brand">SIEMENS SITRAIN · EIGEN</div>
+    <div class="cover-tag">标准实施指南 · v3.2</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-kicker">EIGEN ENGINEERING AGENT · CLASSROOM &amp; REMOTE LAB GUIDE</div>
+    <h1 class="cover-title" style="border:none;color:#fff;padding:0;margin-bottom:14px;">
+      Eigen 教学环境统一部署<br>与免注册登录指南
+    </h1>
+    <p class="cover-subtitle">
+      面向 SITRAIN 本地教室 PC 机与远程云端实验室（RemoteLab）：<br>
+      通过单 Gmail 多别名体系与云端自动发码机制，实现教学账号统一管理、<br>
+      学员免个人注册直接上课的标准化教学体验
+    </p>
+    <div class="cover-bar"></div>
+    <div class="cover-pills">
+      <span class="cover-pill">本地教室 + 远程实验室一体架构</span>
+      <span class="cover-pill">单 Gmail 多别名统一管理</span>
+      <span class="cover-pill">学员免个人注册直达教学</span>
+      <span class="cover-pill">AWS 零依赖实时收码中转</span>
+      <span class="cover-pill">阿里云实验台自动匹配与安全校验</span>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <table class="cover-meta">
+      <tr>
+        <td class="k">适用教学场景</td>
+        <td class="v">
+          <div class="meta-line"><span class="meta-role srv">本地教室</span><span>SITRAIN 教室 PC / 虚拟机（按教室自动转发验证码）</span></div>
+          <div class="meta-line"><span class="meta-role cli">远程云端</span><span>阿里云 RemoteLab 实验台（自动识别席位与弹窗取码）</span></div>
+        </td>
+      </tr>
+      <tr>
+        <td class="k">系统组件版本</td>
+        <td class="v">
+          <div class="meta-line"><span class="meta-role srv">服务端</span><span>云端中转服务 <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/server.py"><code>server.py</code></a> v3</span></div>
+          <div class="meta-line"><span class="meta-role cli">客户端</span><span>云端实验台助手 <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/raw/main/vps-client/EigenVLabHelper_v3.2.exe"><code>EigenVLabHelper_v3.2.exe</code></a></span></div>
+        </td>
+      </tr>
+      <tr>
+        <td class="k">核心交付文件<br><span style="font-size:7.6pt;font-weight:400;color:#64748b;">点击文件名直接获取</span></td>
+        <td class="v">
+          <div class="meta-line"><span class="meta-role srv">服务端</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/server.py"><code>server.py</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/eigen-otp.service"><code>eigen-otp.service</code></a></span></div>
+          <div class="meta-line"><span class="meta-role cli">客户端</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/raw/main/vps-client/EigenVLabHelper_v3.2.exe"><code>EigenVLabHelper_v3.2.exe</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/vps-client/install_vps.ps1"><code>install_vps.ps1</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/vps-client/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a></span></div>
+          <div class="meta-line"><span class="meta-role pkg">整包获取</span><span><a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/archive/refs/heads/main.zip">一键下载完整部署包 (.zip) ↓</a> &nbsp;·&nbsp; <a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy">访问 GitHub 仓库主页</a></span></div>
+        </td>
+      </tr>
+      <tr>
+        <td class="k">文档日期与安全级别</td>
+        <td class="v">2026-12-01 · SITRAIN 内部标准实施指南（已脱敏，不含真实账号、密码与密钥）</td>
+      </tr>
+    </table>
+    <div class="cover-note">本文档可供 SITRAIN 各区域团队直接按步骤搭建、复用及交接 Eigen 教学环境</div>
+  </div>
+</section>
+
+<!-- ==================== TOC & CHAPTER 1 ==================== -->
+<div class="toc-box">
+  <div class="toc-title">文档目录</div>
+  <div class="toc-grid">
+    <div class="toc-item"><b>01</b> 方案定位与双场景整体架构（本地 + 远程）</div>
+    <div class="toc-item"><b>04</b> 阿里云 Windows 实验镜像配置与安装 SOP</div>
+    <div class="toc-item"><b>02</b> Gmail 多别名架构、分流转发与安全密码设置</div>
+    <div class="toc-item"><b>05</b> 跨区域复用、服务器迁移与团队独立建环指南</div>
+    <div class="toc-item"><b>03</b> 远程云端实验室机制与 AWS 服务端部署</div>
+    <div class="toc-item"><b>06</b> 日常运维、密码更新、扩容与排错速查表</div>
+  </div>
+</div>
+
+<h1><span class="sec-num">第 1 章</span> 方案定位与双场景整体架构</h1>
+
+<h2>1.1 教学场景痛点与核心价值</h2>
+<p>
+  西门子 <strong>Eigen Engineering Agent</strong>（TIA Portal 辅助编程智能体）强制使用 Siemens ID 登录并启用两步验证。本方案面向 SITRAIN <strong>本地教室 PC 机</strong>与<strong>远程云端实验室（RemoteLab）</strong>两大教学场景，打造统一、免折腾的教学环境：
+</p>
+<ul>
+  <li><strong>学员免注册、直接面向教学</strong>：学员进入教室或远程实验台即可直接使用教学环境预绑定的 Eigen 账号，无需使用个人邮箱注册和激活 Siemens ID，彻底简化课堂登录环节。</li>
+  <li><strong>单邮箱多别名，一套体系覆盖本地 + 远程</strong>：每个区域仅需维护 1 个主 Gmail，通过加号别名（如 <code>+01</code>～<code>+26</code> 用于本地教室，<code>+vlab01</code>～<code>+vlab04</code> 用于远程云端）即可统一管理数十个独立教学席位。</li>
+  <li><strong>本地教室讲师零门槛收码</strong>：通过 Gmail 过滤器按教室号段自动转发到负责讲师的企业邮箱，讲师无需登录主 Gmail 即可实时收到验证码协助学员登录。</li>
+  <li><strong>远程云端实验台全自动分发</strong>：结合海外 AWS 轻量中转服务与 Windows 隐身助手，自动识别当前实验台、一键复制预置账密并在 2～10 秒内自动浮现 6 位验证码，免疫阿里云动态 IP 与镜像还原机制。</li>
+</ul>
+
+<h2>1.2 本地教室 + 远程云端双场景全链路架构</h2>
+<div class="diagram-card" style="padding:10px 8px;">
+  <svg viewBox="0 0 740 318" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Microsoft YaHei',sans-serif;">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#009999"/>
+      </marker>
+      <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      </marker>
+      <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+    </defs>
+
+    <!-- Left Shared Source: Siemens ID & Gmail -->
+    <rect x="8" y="96" width="118" height="72" rx="8" fill="#0c223d" stroke="#00c4b3" stroke-width="1.5"/>
+    <text x="67" y="121" text-anchor="middle" fill="#00c4b3" font-size="11" font-weight="bold">Siemens ID</text>
+    <text x="67" y="138" text-anchor="middle" fill="#e2e8f0" font-size="8.6">login@siemens.com</text>
+    <text x="67" y="154" text-anchor="middle" fill="#94a3b8" font-size="7.8">发送两步验证码邮件</text>
+
+    <line x1="126" y1="132" x2="150" y2="132" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="154" y="90" width="132" height="84" rx="8" fill="#ffffff" stroke="#0c223d" stroke-width="1.6"/>
+    <text x="220" y="114" text-anchor="middle" fill="#0c223d" font-size="10.8" font-weight="bold">Gmail 统一主邮箱</text>
+    <text x="220" y="131" text-anchor="middle" fill="#334155" font-size="8.4">your-lab@gmail.com</text>
+    <text x="220" y="147" text-anchor="middle" fill="#2563eb" font-size="7.8">本地别名 +01 ~ +26</text>
+    <text x="220" y="162" text-anchor="middle" fill="#009999" font-size="7.8">远程别名 +vlab01 ~ 04</text>
+
+    <!-- Branch A Arrow (Top: Local Classroom) -->
+    <path d="M 286 112 L 314 112 L 314 52 L 340 52" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrBlue)"/>
+    <text x="314" y="34" text-anchor="middle" fill="#1d4ed8" font-size="7.8" font-weight="bold">过滤器转发</text>
+
+    <!-- Branch A Container: Offline Local Classroom -->
+    <rect x="344" y="8" width="388" height="88" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+    <text x="538" y="26" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="bold">场景 A：本地教室 PC 机 / 虚拟机（按区域自动分流，第 2 章即可完成）</text>
+
+    <rect x="356" y="35" width="112" height="50" rx="6" fill="#ffffff" stroke="#60a5fa" stroke-width="1.2"/>
+    <text x="412" y="53" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">按教室过滤器</text>
+    <text x="412" y="67" text-anchor="middle" fill="#475569" font-size="7.6">+01~13 → 标签 PEK</text>
+    <text x="412" y="79" text-anchor="middle" fill="#475569" font-size="7.6">+14~26 → 标签 SHA</text>
+
+    <line x1="468" y1="60" x2="486" y2="60" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+
+    <rect x="490" y="35" width="112" height="50" rx="6" fill="#ffffff" stroke="#60a5fa" stroke-width="1.2"/>
+    <text x="546" y="53" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">各区域讲师邮箱</text>
+    <text x="546" y="67" text-anchor="middle" fill="#475569" font-size="7.6">企业邮箱国内直收</text>
+    <text x="546" y="79" text-anchor="middle" fill="#059669" font-size="7.6">免登录主 Gmail</text>
+
+    <line x1="602" y1="60" x2="620" y2="60" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+
+    <rect x="624" y="35" width="98" height="50" rx="6" fill="#1e3a8a"/>
+    <text x="673" y="53" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="bold">本地教学机</text>
+    <text x="673" y="67" text-anchor="middle" fill="#ffffff" font-size="7.6">预绑教学账号</text>
+    <text x="673" y="79" text-anchor="middle" fill="#cbd5e1" font-size="7.6">学员直接上课</text>
+
+    <!-- Branch B Arrow (Bottom: Remote Cloud Lab) -->
+    <path d="M 286 152 L 314 152 L 314 152 L 340 152" fill="none" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="314" y="142" text-anchor="middle" fill="#0f5f5f" font-size="7.6" font-weight="bold">IMAP IDLE</text>
+    <text x="314" y="166" text-anchor="middle" fill="#64748b" font-size="7.4">实时抓取</text>
+
+    <!-- Branch B Container: Remote Cloud Lab -->
+    <rect x="344" y="108" width="388" height="174" rx="9" fill="#f0fdfa" stroke="#009999" stroke-width="1.6"/>
+    <text x="538" y="126" text-anchor="middle" fill="#000f26" font-size="10.5" font-weight="bold">场景 B：远程云端实验室（阿里云 ECS + RemoteLab，第 3～4 章）</text>
+
+    <!-- AWS Row inside Branch B -->
+    <rect x="358" y="135" width="168" height="52" rx="6" fill="#0c223d"/>
+    <text x="442" y="153" text-anchor="middle" fill="#00c4b3" font-size="9.4" font-weight="bold">AWS Ubuntu (server.py)</text>
+    <text x="442" y="167" text-anchor="middle" fill="#e2e8f0" font-size="7.8">直连 Gmail · 监听 8085</text>
+    <text x="442" y="179" text-anchor="middle" fill="#94a3b8" font-size="7.5">OpenSSL 验签 + 密码托管</text>
+
+    <line x1="526" y1="161" x2="554" y2="161" stroke="#009999" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="558" y="135" width="160" height="52" rx="6" fill="#ffffff" stroke="#009999" stroke-width="1.2"/>
+    <text x="638" y="153" text-anchor="middle" fill="#0c223d" font-size="9.4" font-weight="bold">Nginx Proxy Manager</text>
+    <text x="638" y="167" text-anchor="middle" fill="#009999" font-size="7.9">HTTPS 443 加密反代</text>
+    <text x="638" y="179" text-anchor="middle" fill="#475569" font-size="7.5">你的专属中转域名</text>
+
+    <!-- HTTPS Arrow down to ECS -->
+    <line x1="638" y1="187" x2="638" y2="215" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+    <text x="628" y="205" text-anchor="end" fill="#0f5f5f" font-size="7.8" font-weight="bold">IMDSv2 硬件验签 + Demo名匹配 + 10s 长轮询拉码</text>
+
+    <!-- Aliyun ECS Row inside Branch B -->
+    <rect x="358" y="219" width="114" height="54" rx="6" fill="#fef7e6" stroke="#d97706" stroke-width="1.2"/>
+    <text x="415" y="236" text-anchor="middle" fill="#92400e" font-size="8.8" font-weight="bold">阿里云 IMDSv2</text>
+    <text x="415" y="250" text-anchor="middle" fill="#78350f" font-size="7.5">100.100.100.200</text>
+    <text x="415" y="263" text-anchor="middle" fill="#78350f" font-size="7.2">签发官方硬件身份</text>
+
+    <line x1="472" y1="246" x2="488" y2="246" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrGray)"/>
+
+    <rect x="492" y="219" width="124" height="54" rx="6" fill="#0c223d"/>
+    <text x="554" y="236" text-anchor="middle" fill="#00c4b3" font-size="8.8" font-weight="bold">svlhelper (35KB)</text>
+    <text x="554" y="250" text-anchor="middle" fill="#e2e8f0" font-size="7.5">开机隐藏自启</text>
+    <text x="554" y="263" text-anchor="middle" fill="#94a3b8" font-size="7.2">自动弹窗 · 内存存密</text>
+
+    <line x1="616" y1="246" x2="630" y2="246" stroke="#009999" stroke-width="1.4" marker-end="url(#arr)"/>
+
+    <rect x="634" y="219" width="84" height="54" rx="6" fill="#ffffff" stroke="#009999" stroke-width="1.2"/>
+    <text x="676" y="238" text-anchor="middle" fill="#0c223d" font-size="8.8" font-weight="bold">Eigen</text>
+    <text x="676" y="252" text-anchor="middle" fill="#475569" font-size="7.4">打开即浮现</text>
+    <text x="676" y="264" text-anchor="middle" fill="#009999" font-size="7.4">一键登录</text>
+
+    <!-- RemoteLab Query Box on Bottom Left -->
+    <rect x="8" y="218" width="278" height="56" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+    <text x="147" y="238" text-anchor="middle" fill="#0c223d" font-size="9.5" font-weight="bold">西门子 RemoteLab 平台（自动匹配实验台）</text>
+    <text x="147" y="253" text-anchor="middle" fill="#475569" font-size="7.8">VideoPlatformService/GetUserInfo 接口</text>
+    <text x="147" y="266" text-anchor="middle" fill="#009999" font-size="7.8">按本机公网 IP 自动返回当前预约的 Eigen_Demo1 ~ 4</text>
+
+    <path d="M 554 273 L 554 295 L 147 295 L 147 276" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrGray)"/>
+    <text x="352" y="311" text-anchor="middle" fill="#475569" font-size="8">开机自动查询实验台名，全站共用同一条安装命令</text>
+  </svg>
+  <div class="diagram-caption">图 1-1：SIEMENS SITRAIN 本地教室 + 远程云端实验室（RemoteLab）Eigen 统一账号与验证码分发架构</div>
+</div>
+
+<!-- ==================== CHAPTER 2 ==================== -->
+<h1 class="section-break"><span class="sec-num">第 2 章</span> Gmail 多别名架构、分流转发与安全密码设置</h1>
+
+<h2>2.1 为什么要采用「单 Gmail + 加号别名」架构？（设计思考与收益）</h2>
+<p>
+  西门子 Siemens ID 强制要求<strong>每个 Eigen 席位绑定一个独立邮箱地址</strong>。在实际培训业务中，同时存在多个线下教室（如北京 13 席、上海 13 席）与线上远程实验台（如 4 席），合计超过 30 个账号。如果逐一注册 30 个独立邮箱，会面临手机号实名限制、密码管理混乱、讲师频繁切换邮箱等巨大运维成本。
+</p>
+<p>
+  <strong>核心原理解法（Gmail Plus Addressing）</strong>：Gmail 原生支持在主邮箱用户名后追加 <code>+任意后缀</code>（例如由主邮箱 <code>your-lab@gmail.com</code> 衍生出 <code>your-lab+01@gmail.com</code>、<code>your-lab+vlab01@gmail.com</code>）。对 Siemens ID 而言，它们是<strong>完全相互独立的注册邮箱</strong>；而在邮件路由层，所有发往这些别名的验证码邮件都会<strong>自动汇聚到同一个主 Gmail 收件箱（<code>INBOX</code>）</strong>，并且邮件头完整保留原始收件别名，从而实现「集中收件、按需精准分流」。
+</p>
+
+<div class="grid-2">
+  <div class="mini-card">
+    <h4><span class="badge teal">收益 1</span> 只需注册维护 1 个 Gmail</h4>
+    <p>彻底免去几十个邮箱的注册、手机号验证与风控解封成本，只需保护好唯一主账号的安全即可。</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">收益 2</span> 一套体系打通线上 + 线下</h4>
+    <p>按后缀号段划分不同城市教室与线上实验室，未来扩建新教室或新席位随时直接追加 <code>+后缀</code> 即可生效。</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">收益 3</span> 讲师零门槛收码、不共享主密码</h4>
+    <p>通过过滤器把对应号段自动转发到各位讲师的公司邮箱，讲师无需翻墙、无需登录主 Gmail，更不会看到其他教室邮件。</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">收益 4</span> 线上自动分发与邮件抄送并行</h4>
+    <p>线上 <code>+vlab</code> 席位保留在 <code>INBOX</code> 供 AWS 实时拉码，同时仍可通过过滤器抄送管理员邮箱留档，互不冲突。</p>
+  </div>
+</div>
+
+<p><strong>推荐的线上 + 线下统一席位号段规划示例：</strong></p>
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:19%;">业务场景</th>
+      <th style="width:32%;">注册 Eigen 使用的邮箱别名</th>
+      <th style="width:15%;">Gmail 标签</th>
+      <th style="width:34%;">验证码分发 / 接收方式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>主邮箱（底座）</strong></td>
+      <td><code>your-lab@gmail.com</code></td>
+      <td>主收件箱 <code>INBOX</code></td>
+      <td>统一汇聚全部别名邮件；AWS IMAP 登录账号</td>
+    </tr>
+    <tr>
+      <td><strong>线下教室 A（如北京）</strong></td>
+      <td><code>your-lab+01@gmail.com</code> ～ <code>+13</code></td>
+      <td><code>PEK</code></td>
+      <td>Gmail 过滤器自动转发给教室 A 负责讲师邮箱</td>
+    </tr>
+    <tr>
+      <td><strong>线下教室 B（如上海）</strong></td>
+      <td><code>your-lab+14@gmail.com</code> ～ <code>+26</code></td>
+      <td><code>SHA</code></td>
+      <td>Gmail 过滤器自动转发给教室 B 负责讲师邮箱</td>
+    </tr>
+    <tr>
+      <td><strong>线上阿里云 VLab</strong></td>
+      <td><code>your-lab+vlab01@gmail.com</code> ～ <code>+vlab04</code></td>
+      <td><code>VLAB</code></td>
+      <td>保留在 <code>INBOX</code> 由本系统 AWS 自动分发（可同时转发抄送管理员）</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2.2 多负责人按规则精准转发配置 SOP（先添加、再停用、后建过滤器）</h2>
+<p>要让不同教室/团队的验证码自动发给不同同事而不串码，必须严格按以下 <strong>3 个先后步骤</strong> 在 Gmail 网页版完成配置：</p>
+
+<p><strong>步骤 1 — 添加并验证所有接收人的转发地址（必须先做，否则过滤器下拉框里选不到）</strong></p>
+<ol>
+  <li>登录主 Gmail 网页版 → 点击右上角齿轮「设置」→「查看所有设置」→ 切换到 <strong>「转发和 POP/IMAP」</strong> 标签页。</li>
+  <li>点击 <strong>「添加转发地址」</strong>，输入首位讲师/管理员的接收邮箱（如 <code>trainer-pek@company.com</code>）并点击下一步。</li>
+  <li>Google 会向该接收邮箱发送一封确认邮件，请对方点击邮件中的<strong>确认链接</strong>（或将确认码发回填入），完成后该地址即通过验证。</li>
+  <li>重复上述操作，将所有需要接收不同号段邮件的负责人邮箱（如教室 A 讲师、教室 B 讲师、VLab 管理员）逐一添加并验证完毕。</li>
+</ol>
+
+<div style="break-inside:avoid;">
+<p><strong>步骤 2 — 务必选中「停用转发功能」并点击页面底部「保存更改」（最核心避坑点！）</strong></p>
+<div class="callout danger">
+  <div class="callout-title">为什么「添加完转发地址后，必须再选中停用转发功能」？</div>
+  <p style="margin-bottom:0;">
+    「转发和 POP/IMAP」页顶部的单选按钮控制的是<strong>全局无条件转发</strong>：如果你勾选了第二项「将收到的邮件的副本转发给某人」，Gmail 会把<strong>所有 30 个席位</strong>的邮件全部无脑转发给同一个人，导致多教室互相串码！<br>
+    正确做法是：添加并验证完所有目标地址后，选中第一项 <strong>● 停用转发功能</strong>，并拉到页面最底部点击 <strong>「保存更改」</strong>。这样做<strong>只会关闭全局转发，完全不影响下一步创建的过滤器</strong>；当过滤器生效后，右侧下拉框中已绑定的地址会自动显示 <code>（过滤器正在使用）</code>，即为正常状态。
+  </p>
+</div>
+<div class="fig-box">
+  <img class="real-img" src="assets/s01_gmail_forwarding.png" alt="Gmail 转发和 POP/IMAP 实拍操作标注">
+  <div class="fig-cap">图 2-1：Gmail「转发和 POP/IMAP」界面实拍标注（① 添加转发地址 → ② 选中停用转发功能 → ③ 底部保存更改）</div>
+</div>
+</div>
+
+<p><strong>步骤 3 — 为每组席位创建「过滤器」，实现按别名自动打标签 + 精准转发</strong></p>
+<ol>
+  <li>在 Gmail 设置中切换到 <strong>「过滤器和屏蔽的地址」</strong> 标签页 → 点击 <strong>「创建新过滤器」</strong>。</li>
+  <li>在 <strong>「收件人 (To)」</strong> 一栏填入该组包含的所有别名，<strong>必须使用全大写 <code>OR</code> 和英文直双引号 <code>""</code> 连接</strong>（以下为 3 组可直接修改套用的标准写法）：</li>
+</ol>
+<pre><code><span class="cmd-comment"># 示例 1（教室 A +01～+13 → 标签 PEK + 转发给教室 A 讲师）</span>
+"your-lab+01@gmail.com" OR "your-lab+02@gmail.com" OR ... OR "your-lab+13@gmail.com"
+<span class="cmd-comment"># 示例 2（教室 B +14～+26 → 标签 SHA + 转发给教室 B 讲师）</span>
+"your-lab+14@gmail.com" OR "your-lab+15@gmail.com" OR ... OR "your-lab+26@gmail.com"
+<span class="cmd-comment"># 示例 3（线上 VLab +vlab01～+vlab04 → 标签 VLAB，可选抄送管理员留档）</span>
+"your-lab+vlab01@gmail.com" OR "your-lab+vlab02@gmail.com" OR "your-lab+vlab03@gmail.com" OR "your-lab+vlab04@gmail.com"</code></pre>
+<ol start="3">
+  <li>点击右下角「创建过滤器」，在动作列表中勾选：
+    <ul>
+      <li><strong><code>☑ 应用标签</code></strong>：新建并选择对应标签（如 <code>PEK</code> / <code>SHA</code> / <code>VLAB</code>），方便日后在主邮箱按分类排查历史邮件；</li>
+      <li><strong><code>☑ 转发给：</code></strong> 从下拉框选择该组对应的已验证负责人邮箱；</li>
+      <li><strong>切勿勾选 <code>☐ 跳过收件箱（归档）</code></strong>：特别是线上 <code>+vlab</code> 组，邮件必须留在 <code>INBOX</code> 中，AWS 服务端才能实时捕获。</li>
+    </ul>
+  </li>
+  <li>点击「创建过滤器」保存。重复此步骤为其余教室/团队分别建好过滤器，并用外部邮箱给各别名发一封测试邮件确认各自精准送达。</li>
+</ol>
+
+<div class="callout warn">
+  <div class="callout-title">过滤器语法 3 个高频踩坑核对</div>
+  <p style="margin-bottom:0;">
+    ① 严禁用逗号 <code>,</code> 分隔多个邮箱（会被当作 AND 条件，永远匹配失败）；② 严禁用小写 <code>or</code>（会被当作普通搜索词）；③ 严禁用中文全角弯引号 <code>“ ”</code>（必须使用英文半角直双引号 <code>""</code>）。
+  </p>
+</div>
+
+<div class="fig-box">
+  <div class="shot-grid-2" style="align-items:center;">
+    <div>
+      <img class="real-img" src="assets/s02_gmail_filter_cond.png" alt="Gmail 创建过滤器条件弹窗">
+      <div class="shot-subcap">Step A：在「收件人」按 OR 语法填入别名组并点「创建过滤器」</div>
+    </div>
+    <div>
+      <img class="real-img" src="assets/s03_gmail_filter_act.png" alt="Gmail 过滤器执行动作勾选">
+      <div class="shot-subcap">Step B：切勿勾选「跳过收件箱」，勾选标签与转发人并保存</div>
+    </div>
+  </div>
+  <div class="fig-cap">图 2-2：Gmail 过滤器创建与动作勾选实拍指引（PEK / SHA / VLAB 三组按此重复配置，已脱敏）</div>
+</div>
+
+<h2>2.3 开启两步验证并生成 16 位「应用专用密码」（线上 AWS 服务端必做）</h2>
+<p><em>仅线下教室人工转发可到此为止；若同时部署线上阿里云 VLab 自动分发，须为 AWS 生成 16 位应用专用密码（Google 已禁止程序用主密码登录 IMAP）：</em></p>
+<ol>
+  <li>使用目标主 Gmail 登录 Google 账号安全页：<code>https://myaccount.google.com/security</code>（<strong>务必核对右上角头像确认没有切错账号，操作期间保持固定代理节点，避免触发 Google 风控</strong>）。</li>
+  <li>在左侧点击 <strong>「安全性与登录」</strong> → 找到并开启 <strong>「两步验证 (2-Step Verification)」</strong> 至绿色已启用状态（见 <strong>图 2-3</strong>；未开启时下一步会提示“您的账号不支持您正在尝试的设置”）。</li>
+  <li>两步验证开启成功后，直接访问直达链接 <strong><code>https://myaccount.google.com/apppasswords</code></strong>（或在图 2-3 顶部搜索框中直接搜 <strong>「应用专用密码」</strong> 进入）。</li>
+  <li>在页面底部「应用名称」框中填入 <code>eigen-otp</code> 并按回车创建（见 <strong>图 2-4</strong>），立即复制弹出的 <strong>16 位小写字母密码</strong>（形如 <code>xxxx xxxx xxxx xxxx</code>，后续填入 <code>config.json</code> 时保留或去空格均可）。</li>
+  <li>进入 Gmail 设置 →「转发和 POP/IMAP」，确认 IMAP 为已启用状态（部分新版个人 Gmail 已默认常开）。</li>
+</ol>
+
+<div class="fig-box">
+  <div class="shot-grid-2" style="grid-template-columns:1.35fr 1fr;align-items:start;">
+    <div>
+      <img class="real-img" src="assets/s04_google_2fa.png" alt="Google 安全性与登录开启两步验证">
+      <div class="shot-subcap">图 2-3：开启两步验证位置与顶部搜索框捷径</div>
+    </div>
+    <div>
+      <img class="real-img" src="assets/s05_google_apppw.png" alt="Google 应用专用密码生成页" style="max-height:245px;width:auto;margin:0 auto;">
+      <div class="shot-subcap">图 2-4：直达 myaccount.google.com/apppasswords 创建密码</div>
+    </div>
+  </div>
+</div>
+
+<div class="callout info">
+  <div class="callout-title">请记录本章节产出（后续步骤直接使用）</div>
+  <p style="margin-bottom:0;">
+    <strong>【凭证 ①】Gmail 16 位应用专用密码</strong>：请妥善记下刚才生成的 16 位密码，将在 <strong>第 3.3 节步骤 3</strong> 填入 AWS 服务端 <code>config.json</code> 的 <code>gmail_app_password</code> 字段。
+  </p>
+</div>
+
+<!-- ==================== CHAPTER 3 ==================== -->
+<h1 class="section-break"><span class="sec-num">第 3 章</span> 远程云端实验室机制与 AWS 服务端部署</h1>
+
+<h2>3.1 远程云端实验室运行机制与环境安全保障</h2>
+<p><em>* 本章及第 4 章仅面向<strong>远程云端实验室（阿里云 RemoteLab）</strong>部署；若当前区域仅部署本地教室 PC 机，完成第 2 章即可直接投入教学。</em></p>
+<p>云端实验台每次启动都会由平台重新分配公网 IP 与实例 ID，用完即销毁还原。为兼顾<strong>批量镜像免单独配置</strong>与<strong>教学账号环境安全</strong>，服务端与云端助手采用以下两套核心机制：</p>
+
+<div class="grid-3">
+  <div class="mini-card">
+    <h4><span class="badge teal">安全 1</span> 阿里云硬件身份校验</h4>
+    <p>客户端连接前先向 AWS 申请 60 秒一次性 <code>nonce</code>，由阿里云 IMDSv2 用官方私钥签发 PKCS#7，AWS 使用 OpenSSL 严格验签，防止凭证伪造与抓包重放。</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">安全 2</span> 阿里云主账号 UID 绑定</h4>
+    <p>验签通过后强制核对签名文档中的 <code>owner-account-id</code> 是否属于本区域阿里云账号白名单，确保仅授权的云端教学实验台可以拉取凭证。</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">安全 3</span> 云端密码托管与精准过滤</h4>
+    <p>Gmail 与 Eigen 密码全部只存于 AWS 云端，验签后动态下发至客户端内存（镜像本地零密码落盘）；服务端仅解析 <code>login@siemens.com</code> 验证码邮件。</p>
+  </div>
+</div>
+
+<p><strong>零参数统一安装与双自动识别</strong>：所有云端镜像（<code>vlab01</code>～<code>vlab04</code> 乃至后续扩容镜像）共用同一条安装命令，开机后自动按以下优先级识别对应席位：</p>
+<ol>
+  <li><strong>优先级 1 — 阿里云签名 <code>image_id</code> 匹配</strong>：比对已验签的 <code>document["image-id"]</code> 与 <code>config.json</code> 中的 <code>image_ids</code>（可选配置，适合不经预约直接开机测试镜像）。</li>
+  <li><strong>优先级 2 — 西门子 RemoteLab <code>pO_DNAME</code>（Demo 名）匹配</strong>：客户端按本机公网 IP 调用 RemoteLab <code>GetUserInfo</code> 接口读取当前预约实验台名（如 <code>Eigen_Demo1</code>～<code>Eigen_Demo4</code>），AWS 自动匹配对应席位，更新镜像后也无缝生效。</li>
+</ol>
+
+<h2>3.2 服务器要求、创建目录与上传服务端文件</h2>
+<p>准备一台海外 <strong>Ubuntu 20.04 / 22.04 / 24.04</strong> 服务器（自带 Python 3.8+ 与 <code>openssl</code>，零第三方 pip 依赖；程序默认监听 <code>0.0.0.0:8085</code>，由同机 Docker 中的 <strong>Nginx Proxy Manager</strong> 反代 443 端口，<strong>无需对公网开放 8085</strong>）。</p>
+<div style="display:grid;grid-template-columns:1fr 142px;gap:12px;align-items:center;margin-bottom:6px;">
+  <div>
+    <p>通过 SSH / MobaXterm 以普通用户（如 <code>ubuntu</code>）登录 AWS 服务器，创建部署目录并赋予当前用户权限：</p>
+    <pre><code>sudo mkdir -p /opt/eigen-otp
+sudo chown -R $(whoami):$(whoami) /opt/eigen-otp</code></pre>
+    <p>将交付包中的 <strong>2 个服务端文件</strong>（<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/server.py"><code>server.py</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/eigen-otp.service"><code>eigen-otp.service</code></a>）通过 MobaXterm 左侧 SFTP 拖入 <code>/opt/eigen-otp/</code>（如右图），随后清理 Windows 换行符：</p>
+    <pre><code>cd /opt/eigen-otp
+sed -i 's/\r$//' server.py eigen-otp.service</code></pre>
+  </div>
+  <div style="text-align:center;">
+    <img class="real-img" src="assets/s06_mobaxterm_sftp.png" alt="MobaXterm SFTP 上传目录" style="width:138px;margin:0 auto;">
+    <div class="shot-subcap" style="font-size:7.1pt;">图 3-1：SFTP 上传位置</div>
+  </div>
+</div>
+
+<h2>3.3 获取阿里云 UID、初始化配置并记录 Master Token</h2>
+<p><strong>步骤 1 — 获取阿里云账号 UID（记为【凭证 ②】）</strong>：在目标阿里云账号下任意一台 Windows ECS 中打开 PowerShell 执行以下命令，直接读取官方元数据中的 <code>owner-account-id</code>（返回一串纯数字，与验签字段 100% 一致）：</p>
+<pre><code>$t = Invoke-RestMethod -Method PUT -Uri "http://100.100.100.200/latest/api/token" -Headers @{"X-aliyun-ecs-metadata-token-ttl-seconds"="60"}
+(Invoke-RestMethod -Uri "http://100.100.100.200/latest/dynamic/instance-identity/document" -Headers @{"X-aliyun-ecs-metadata-token"=$t})."owner-account-id"</code></pre>
+<p><strong>步骤 2 — 初始化配置文件并记录 <code>vps_master_token</code>（记为【凭证 ③】）</strong>：</p>
+<pre><code>cd /opt/eigen-otp
+python3 server.py --init-config --owner-account-id &lt;凭证②:你的阿里云账号UID&gt;</code></pre>
+<div class="callout warn">
+  <div class="callout-title">必做：立即复制保存屏幕上打印的 vps_master_token（【凭证 ③】）</div>
+  <p style="margin-bottom:0;">
+    上述命令执行成功后，终端会直接打印一行 <code>vps_master_token = xxxxxxxx...</code>（32 位随机串）。请<strong>立刻复制记下该值</strong>，第 4.2 节安装所有阿里云 VPS 镜像时将直接使用（若后续遗忘，可随时运行 <code>python3 /opt/eigen-otp/server.py --show-urls</code> 再次查看）。
+  </p>
+</div>
+<div class="fig-box">
+  <div class="term-win">
+    <div class="term-bar">
+      <div class="term-dots"><span style="background:#ef4444;"></span><span style="background:#f59e0b;"></span><span style="background:#10b981;"></span> AWS Ubuntu SSH 终端</div>
+      <span>初始化输出示意（已脱敏）</span>
+    </div>
+    <div class="term-body">
+      <div><span class="t-prompt">ubuntu@aws:/opt/eigen-otp$</span> <span class="t-cmd">python3 server.py --init-config --owner-account-id 1234567890123456</span></div>
+      <div class="t-ok">[OK] Generated config.json (Aliyun attestation enabled for 1234567890123456).</div>
+      <div style="color:#94a3b8;">=== 统一安装密钥（所有阿里云 VPS 共用同一条安装命令，自动识别 Demo ID / Image ID）===</div>
+      <div class="t-hl"><span class="pin amber">3</span><strong>vps_master_token = AbCdEfGh12345678IjKlMnOpQrStUvWx</strong> &nbsp;← 立即复制保存【凭证 ③】供第 4.2 节使用</div>
+      <div style="color:#94a3b8;">=== 各账号自动映射配置 === &nbsp; [vlab01]~[vlab04] demo_names: Eigen_Demo1 ~ Eigen_Demo4</div>
+    </div>
+  </div>
+  <div class="fig-cap">图 3-2：AWS 执行 --init-config 后的正常终端输出及【凭证 ③】vps_master_token 复制位置标注</div>
+</div>
+<div style="break-inside:avoid;">
+<p><strong>步骤 3 — 编辑 <code>config.json</code> 填入你的邮箱、密码与 Demo 名称</strong>：</p>
+<pre><code>nano /opt/eigen-otp/config.json   <span class="cmd-comment"># 改完按 Ctrl+O 回车保存，Ctrl+X 退出</span></code></pre>
+</div>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:31%;"><code>config.json</code> 关键字段</th>
+      <th style="width:24%;">填写内容 / 推荐值</th>
+      <th style="width:45%;">作用说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>gmail_user</code></td>
+      <td><code>your-lab@gmail.com</code></td>
+      <td><strong>必填修改</strong>：替换为本区域的主 Gmail 邮箱地址</td>
+    </tr>
+    <tr>
+      <td><code>gmail_app_password</code></td>
+      <td><code>&lt;凭证①:16位应用密码&gt;</code></td>
+      <td><strong>必填修改</strong>：填入第 2.3 节生成的 16 位 Gmail 应用专用密码</td>
+    </tr>
+    <tr>
+      <td><code>listen_host</code> / <code>listen_port</code></td>
+      <td><code>0.0.0.0</code> / <code>8085</code></td>
+      <td>保持默认，供同机 Docker 中的 NPM 通过内网 IP 反代</td>
+    </tr>
+    <tr>
+      <td><code>code_ttl_seconds</code> / <code>idle_refresh_seconds</code></td>
+      <td><code>300</code> / <code>10</code></td>
+      <td>保持默认：验证码有效 5 分钟，IMAP 每 10 秒兜底刷新防漏码</td>
+    </tr>
+    <tr>
+      <td><code>require_aliyun_attestation</code></td>
+      <td><code>true</code></td>
+      <td><strong>保持 true</strong>：启用阿里云 IMDSv2 官方 PKCS#7 硬件身份校验</td>
+    </tr>
+    <tr>
+      <td><code>aliyun_owner_account_ids</code></td>
+      <td><code>["&lt;凭证②:阿里云UID&gt;"]</code></td>
+      <td>已由步骤 2 自动填入，限定允许获取验证码的阿里云主账号 UID</td>
+    </tr>
+    <tr>
+      <td><code>vps_master_token</code></td>
+      <td><code>&lt;凭证③:32位随机串&gt;</code></td>
+      <td>已由步骤 2 自动生成，本区域所有云端 VPS 共用该安装密钥</td>
+    </tr>
+    <tr>
+      <td><code>accounts.vlab0X.email</code></td>
+      <td><code>your-lab+vlab0X@gmail.com</code></td>
+      <td><strong>必填修改</strong>：替换为各席位实际注册 Eigen 的 Gmail 别名</td>
+    </tr>
+    <tr>
+      <td><code>accounts.vlab0X.login_password</code></td>
+      <td>对应席位 Eigen 密码</td>
+      <td><strong>必填修改</strong>：仅存 AWS 云端，验签后动态下发至 VPS 内存</td>
+    </tr>
+    <tr>
+      <td><code>accounts.vlab0X.demo_names</code></td>
+      <td><code>["Eigen_Demo1"]</code> 等</td>
+      <td>按需核对：与西门子 RemoteLab 平台 <code>pO_DNAME</code> 实验台名一致</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3.4 自检与配置 systemd 开机常驻</h2>
+<pre><code><span class="cmd-comment"># 1. 自检 OpenSSL 与 Gmail IMAP 登录（需看到两个 [OK]）</span>
+python3 /opt/eigen-otp/server.py --test-imap --config /opt/eigen-otp/config.json
+<span class="cmd-comment"># 2. 注册并启动后台常驻服务（自动适配当前登录用户名）</span>
+sudo chown -R $(whoami):$(whoami) /opt/eigen-otp
+sed -i "s/^User=.*/User=$(whoami)/" /opt/eigen-otp/eigen-otp.service
+sudo cp /opt/eigen-otp/eigen-otp.service /etc/systemd/system/eigen-otp.service
+sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now eigen-otp
+<span class="cmd-comment"># 3. 验证服务运行状态、本机健康检查，并查看宿主机内网 IP（下一步 NPM 使用）</span>
+sudo systemctl status eigen-otp --no-pager
+curl -s http://127.0.0.1:8085/health; echo
+hostname -I   <span class="cmd-comment"># 记下输出的第一个内网 IP（如 172.xx.xx.xx）</span></code></pre>
+
+<div class="fig-box">
+  <div class="term-win">
+    <div class="term-bar">
+      <div class="term-dots"><span style="background:#ef4444;"></span><span style="background:#f59e0b;"></span><span style="background:#10b981;"></span> AWS Ubuntu 自检与常驻服务验收输出示意</div>
+      <span>正常预期结果</span>
+    </div>
+    <div class="term-body" style="font-size:7.35pt;">
+      <div><span class="t-prompt">$</span> <span class="t-cmd">python3 /opt/eigen-otp/server.py --test-imap --config /opt/eigen-otp/config.json</span></div>
+      <div><span class="t-ok">[OK] OpenSSL found: /usr/bin/openssl</span> &nbsp;|&nbsp; <span class="t-ok">[OK] IMAP login OK (your-lab@gmail.com), mailbox 'INBOX'</span></div>
+      <div style="margin-top:3px;"><span class="t-prompt">$</span> <span class="t-cmd">sudo systemctl status eigen-otp --no-pager</span></div>
+      <div><span class="t-ok">● eigen-otp.service</span> — Active: <span class="t-ok">active (running)</span> &nbsp;|&nbsp; <span style="color:#94a3b8;">Connected to Gmail IMAP... Entering real-time IDLE mode.</span></div>
+      <div style="margin-top:3px;"><span class="t-prompt">$</span> <span class="t-cmd">hostname -I</span> &nbsp;→&nbsp; <strong style="color:#fde68a;">172.xx.xx.xx</strong> <span style="color:#94a3b8;">172.17.0.1 ... &nbsp;← 取第一个内网 IP 填入下一节 NPM 的 Forward IP</span></div>
+    </div>
+  </div>
+  <div class="fig-cap">图 3-3：AWS 端 --test-imap 两个 [OK]、systemd 绿色 active (running) 与内网 IP 查询正常输出示例</div>
+</div>
+
+<h2>3.5 配置 DNS 与 Nginx Proxy Manager (HTTPS 反代)</h2>
+<ol>
+  <li><strong>Cloudflare DNS 解析</strong>：为专属子域名（如 <code>otp.your-domain.com</code>，记为<strong>【凭证 ④】</strong>）添加指向 AWS 公网 IPv4 的 <strong>A 记录</strong>，代理状态建议保持<strong>灰云「仅 DNS」</strong>（方便 Let's Encrypt 自动签发证书且避免超时，见 <strong>图 3-4</strong>）。</li>
+</ol>
+<div class="fig-box">
+  <img class="real-img" src="assets/s08_cloudflare_dns.png" alt="Cloudflare DNS 添加 A 记录实拍">
+  <div class="fig-cap">图 3-4：Cloudflare DNS 添加子域名 A 记录实拍标注（① 类型 A → ② 填 AWS 公网 IP → ③ 保持灰云「仅 DNS」）</div>
+</div>
+
+<ol start="2">
+  <li><strong>Nginx Proxy Manager</strong>：进入管理后台新增 Proxy Host，严格按 <strong>图 3-5</strong> 三步配置 <code>Details</code> 与 <code>SSL</code> 标签页并点击 <strong>Save</strong>：</li>
+</ol>
+<div class="fig-box">
+  <div class="shot-grid-3">
+    <div>
+      <img class="real-img" src="assets/s09_npm_details.png" alt="NPM Details 标签页实拍">
+      <div class="shot-subcap">① Details：填域名/内网 IP/8085，关 Cache Assets</div>
+    </div>
+    <div>
+      <img class="real-img" src="assets/s10_1_npm_ssl_cert.png" alt="NPM SSL 选择 Let's Encrypt 证书">
+      <div class="shot-subcap">② SSL：申请 Let's Encrypt 或选通配符证书</div>
+    </div>
+    <div>
+      <img class="real-img" src="assets/s10_2_npm_ssl_force.png" alt="NPM SSL 开启 Force SSL 并保存">
+      <div class="shot-subcap">③ SSL：开启 Force SSL 后点 Save 保存</div>
+    </div>
+  </div>
+  <div class="fig-cap">图 3-5：Nginx Proxy Manager (NPM) Proxy Host 实拍三步配置指引（已脱敏）</div>
+</div>
+
+<h2>3.6 服务端上线验收</h2>
+<p>在任意浏览器打开 <code>https://&lt;凭证④:你的HTTPS域名&gt;/health</code>，确认返回如下 JSON 且 3 个关键字段均为 <code>true</code>，即表示 HTTPS 域名、反代与 Gmail IMAP 监听全部就绪，可进入第 4 章配置阿里云实验镜像：</p>
+<div class="fig-box" style="padding:8px 10px;">
+  <div class="term-win">
+    <div class="term-bar"><span><span class="pin green">✓</span> 浏览器外网健康检查：<code>https://&lt;凭证④:你的HTTPS域名&gt;/health</code></span><span class="t-ok">HTTP 200 OK</span></div>
+    <div class="term-body" style="font-size:7.6pt;">
+      {"ok": <span class="t-ok">true</span>, "imap_connected": <span class="t-ok">true</span>, "aliyun_attestation_required": <span class="t-ok">true</span>, "accounts_count": 4}
+    </div>
+  </div>
+  <div class="fig-cap">图 3-6：外网 HTTPS 域名健康检查正常返回示意</div>
+</div>
+
+<!-- ==================== CHAPTER 4 ==================== -->
+<h1 class="section-break"><span class="sec-num">第 4 章</span> 阿里云 Windows 实验镜像配置与安装 SOP</h1>
+
+<h2>4.1 必做前提：Eigen 镜像首次登录预处理</h2>
+<div class="callout danger">
+  <div class="callout-title">关键机制提醒（影响能否使用邮件验证码）</div>
+  <p style="margin-bottom:0;">
+    Siemens ID 在一台全新设备/镜像上<strong>首次</strong>登录某个账号时，默认只允许「其他身份验证应用 (Authenticator)」或「恢复代码」，不提供电子邮件验证。因此制作 <code>vlab01</code>～<code>vlab04</code> 四个镜像时，<strong>必须按以下顺序预处理</strong>：<br>
+    <strong>①</strong> 在对应镜像中打开 Eigen，使用对应席位邮箱（<code>&lt;你的主邮箱&gt;+vlab0X@gmail.com</code>）登录并完成一次 Authenticator 验证 → <strong>②</strong> 登录成功进入主界面后按 <strong>图 4-1</strong> 点击 <strong>「退出登录」</strong> → <strong>③</strong> 再按 4.2 节安装本登录助手并保存阿里云镜像。<br>
+    此后每次还原镜像启动，登录该账号时即可点击「尝试其他方法 → 电子邮件」触发邮件验证码。
+  </p>
+</div>
+<div class="fig-box">
+  <img class="real-img" src="assets/s11_eigen_logoff.png" alt="Eigen 退出登录操作路径实拍" style="max-height:260px;width:auto;margin:0 auto;">
+  <div class="fig-cap">图 4-1：Eigen 首次验证成功后的「退出登录」路径实拍（① 左下角齿轮设置 → ② 个人资料和许可证 → ③ 退出登录）</div>
+</div>
+
+<h2>4.2 一键统一隐藏安装步骤（每台镜像命令完全相同）</h2>
+<p>将 <code>vps-client/</code> 目录中的 <strong>2 个文件</strong>（<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/raw/main/vps-client/EigenVLabHelper_v3.2.exe"><code>EigenVLabHelper_v3.2.exe</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/vps-client/install_vps.ps1"><code>install_vps.ps1</code></a>）临时拷入阿里云 VPS（例如 <code>C:\Temp\</code>），以<strong>管理员身份</strong>打开 PowerShell，填入 <strong>第 3.5 节配置的 HTTPS 域名（【凭证 ④】）</strong> 与 <strong>第 3.3 节记下的 <code>vps_master_token</code>（【凭证 ③】）</strong> 并执行：</p>
+<pre><code>cd C:\Temp
+powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -ServerUrl "https://&lt;凭证④:你的HTTPS域名&gt;" -MasterToken "&lt;凭证③:vps_master_token&gt;"</code></pre>
+<p>脚本执行完毕看到绿色 <code>[OK] Installed and started successfully!</code> 即表示已完成隐藏部署（程序与配置写入隐藏目录 <code>C:\ProgramData\SiemensVLabHelper\</code>、注册系统登录自启计划任务 <code>SiemensVLabSessionHelper</code>，并已在当前桌面后台启动，本地不保存任何密码）。</p>
+
+<h2>4.3 学员端交互界面与防呆流程</h2>
+<div class="fig-box" style="padding:7px 10px;">
+  <div class="eigen-pair">
+    <div class="eigen-shot" style="max-width:262px;">
+      <img src="assets/s13_wait.png" alt="登录助手等待触发状态实拍">
+      <div class="eigen-shot-lbl" style="font-size:7.6pt;"><span class="pin">1</span> 自动浮出：一键复制邮箱与密码</div>
+    </div>
+    <div class="eigen-arrow">➜</div>
+    <div class="eigen-shot" style="max-width:262px;">
+      <img src="assets/s13_otp.png" alt="登录助手收到6位验证码实拍">
+      <div class="eigen-shot-lbl" style="font-size:7.6pt;"><span class="pin green">2</span> 2～10 秒自动弹码（大字号手输）</div>
+    </div>
+  </div>
+  <div class="fig-cap">图 4-2：EigenVLabHelper_v3.2.exe 真实运行界面实拍对比（等待态 ➜ 收码态，邮箱已脱敏）</div>
+</div>
+
+<ol style="font-size:9pt;">
+  <li><strong>启动感知</strong>：学员打开「Eigen工程智能体」（进程名 <code>EigenEngineeringAgent</code>）后，右下角自动浮出登录助手卡片（不抢焦点、顶部可拖动）。</li>
+  <li><strong>账号密码一键粘贴</strong>：点「复制邮箱」与「复制密码」（星号遮挡防截屏外泄）粘贴到 Eigen 提交。</li>
+  <li><strong>防呆引导</strong>：卡片琥珀色提示条引导学员在 Eigen 中依次点击<strong>「尝试其他方法」→「电子邮件」</strong>以触发西门子发码（见 <strong>图 4-3</strong> 实拍指引）。</li>
+  <li><strong>实时弹码手输</strong>：2～10 秒内卡片青色边框闪烁并显示大字号分组 6 位数字与精确到达时间，学员直接手输入 Eigen 即可。</li>
+  <li><strong>自动隐身</strong>：点击「收起 ×」或无操作 90 秒后自动隐藏；关闭 Eigen 自动收起；随时按 <strong><code>Ctrl + Alt + E</code></strong> 可呼出/收起。</li>
+</ol>
+
+<div class="fig-box" style="padding:7px 10px;">
+  <div class="eigen-pair">
+    <div class="eigen-shot" style="max-width:232px;">
+      <img src="assets/eigen_step1_try_another.png" alt="Eigen点击尝试其他方法">
+      <div class="eigen-shot-lbl" style="font-size:7.6pt;"><span class="pin">1</span> 点底部「尝试其他方法」</div>
+    </div>
+    <div class="eigen-arrow">➜</div>
+    <div class="eigen-shot" style="max-width:232px;">
+      <img src="assets/eigen_step2_email.png" alt="Eigen选择电子邮件">
+      <div class="eigen-shot-lbl" style="font-size:7.6pt;"><span class="pin">2</span> 选「电子邮件」触发发码</div>
+    </div>
+  </div>
+  <div class="fig-cap">图 4-3：Eigen Engineering Agent 界面实拍指引 — 触发邮件验证码的两步操作（客户端已内置文字防呆提示）</div>
+</div>
+
+<h2>4.4 保存阿里云镜像前必做验收清单</h2>
+<ul class="checklist">
+  <li>按 <code>Ctrl + Alt + E</code> 呼出卡片，确认右上角绿色显示 <strong><code>● 安全就绪</code></strong>，左上角显示正确席位（如 <code>Eigen_vlab01</code>）。</li>
+  <li>关闭再重新打开一次「Eigen工程智能体」，确认右下角<strong>自动弹出卡片</strong>。</li>
+  <li>用卡片复制账号和密码登录 Eigen，点击「尝试其他方法 → 电子邮件」，实测 2～10 秒弹出 6 位验证码并登录成功，随后<strong>退出登录 (Log off)</strong>。</li>
+  <li><strong>彻底删除临时目录 <code>C:\Temp</code></strong>（确保桌面与磁盘无安装包残留），清空回收站。</li>
+  <li>关机并在阿里云控制台创建自定义镜像；随后通过西门子 RemoteLab 平台预约测试一次全流程还原启动。</li>
+</ul>
+
+<!-- ==================== CHAPTER 5 ==================== -->
+<h1 class="section-break"><span class="sec-num">第 5 章</span> 跨区域复用、服务器迁移与团队独立建环指南</h1>
+
+<h2>5.1 两种运维场景的文件分发与操作对比</h2>
+<p>请严格区分以下两种运维场景，<strong>切勿把包含本区域真实密码的 <code>config.json</code> 发给其他团队或上传至公共代码仓库</strong>：</p>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:19%;">使用场景</th>
+      <th style="width:27%;">需要携带 / 分发的文件</th>
+      <th style="width:54%;">操作要点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>场景一：<br>本区域更换 AWS 服务器迁移</strong><br><span class="badge teal">沿用现有 VPS 镜像</span></td>
+      <td><strong>3 个文件</strong>：<br>1. <code>server.py</code><br>2. <code>eigen-otp.service</code><br>3. 本区域私密备份的 <code>config.json</code></td>
+      <td>
+        1. 将这 3 个文件直接上传至新 AWS Ubuntu 的 <code>/opt/eigen-otp/</code> 并启动 <code>systemd</code>；<br>
+        2. 在新服务器 NPM 配置同一中转域名指向 <code>8085</code>，DNS A 记录改指新服务器 IP；<br>
+        3. <strong>已有阿里云 VPS 镜像完全不用重做</strong>，重启后自动无缝连回新服务器！
+      </td>
+    </tr>
+    <tr>
+      <td><strong>场景二：<br>其他区域 SITRAIN 同事独立搭建新环境</strong><br><span class="badge red">严禁外发 config.json</span></td>
+      <td><strong>仅发 4 个无密文件</strong>：<br>1. <code>server.py</code><br>2. <code>eigen-otp.service</code><br>3. <code>EigenVLabHelper_v3.2.exe</code><br>4. <code>install_vps.ps1</code>（+ 本手册）</td>
+      <td>
+        1. 若仅用于<strong>本地教室</strong>，同事准备本区域 Gmail 主邮箱，按本手册 <strong>第 2.1～2.2 节</strong> 即可完成上线；<br>
+        2. 若同时部署<strong>远程云端实验室</strong>，再准备海外 Ubuntu 服务器与专属 HTTPS 域名，按 <strong>第 2 章 → 第 3 章 → 第 4 章</strong> 顺序独立部署，自动生成全新的 <code>config.json</code> 与 <code>vps_master_token</code>，与原区域完全隔离。
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>5.2 灾备迁移与密钥安全管理规范</h2>
+<div class="callout info">
+  <div class="callout-title">日常备份与应急换服 checklist</div>
+  <ul style="margin-bottom:0;">
+    <li><strong>定期备份唯一有状态文件</strong>：整套云端服务只有 <code>/opt/eigen-otp/config.json</code> 包含密码与密钥；每次修改密码或扩容新席位后，建议立即通过 MobaXterm 下载副本保存至管理员加密盘或密码管理器。</li>
+    <li><strong>无缝换服关键</strong>：只要新 AWS 服务器沿用备份的 <code>config.json</code> 且 DNS 将同一中转域名指向新 IP，所有已封好的阿里云实验镜像无需任何修改，几分钟内即可恢复服务。</li>
+    <li><strong>若更换中转域名</strong>：在实验镜像中重新执行一次第 4.2 节安装命令（填入新域名）并重新创建镜像即可。</li>
+    <li><strong>跨区域隔离原则</strong>：各区域独立环境均应通过 <code>--init-config</code> 生成独立的 <code>vps_master_token</code> 与独立的 <code>aliyun_owner_account_ids</code>，实现区域间账号与权限完全隔离。</li>
+  </ul>
+</div>
+
+<!-- ==================== CHAPTER 6 ==================== -->
+<h1 class="section-break"><span class="sec-num">第 6 章</span> 日常运维、扩容与故障排查手册</h1>
+
+<h2>6.1 高频日常运维命令速查（AWS 终端）</h2>
+<pre><code><span class="cmd-comment"># 查看当前 Master Token 与各席位 Demo / Image ID 映射关系</span>
+python3 /opt/eigen-otp/server.py --show-urls --config /opt/eigen-otp/config.json
+
+<span class="cmd-comment"># 实时追踪收码与阿里云验签日志（排查问题首选，按 Ctrl+C 退出查看）</span>
+sudo journalctl -u eigen-otp -f
+
+<span class="cmd-comment"># 查看最近 50 行运行日志</span>
+sudo journalctl -u eigen-otp -n 50 --no-pager
+
+<span class="cmd-comment"># 修改 config.json 后使新配置生效</span>
+sudo systemctl restart eigen-otp</code></pre>
+
+<div class="grid-2">
+  <div class="mini-card">
+    <h4>操作 1：修改某个席位的 Eigen 登录密码</h4>
+    <p><strong>无需重做阿里云镜像！</strong>只需在 AWS 上 <code>nano /opt/eigen-otp/config.json</code> 修改对应 <code>vlab0X</code> 的 <code>login_password</code>，然后执行 <code>sudo systemctl restart eigen-otp</code>，所有 VPS 几秒内自动同步新密码。</p>
+  </div>
+  <div class="mini-card">
+    <h4>操作 2：扩容新席位（如新增 <code>vlab05</code>）</h4>
+    <p>1. 在 AWS <code>config.json</code> 的 <code>accounts</code> 下复制增加 <code>vlab05</code>（填入邮箱别名、随机 token、密码与 <code>"demo_names": ["Eigen_Demo5"]</code>），重启服务；<br>2. 新 VPS 镜像执行<strong>第 4.2 节完全相同的安装命令</strong>即可。</p>
+  </div>
+  <div class="mini-card">
+    <h4>操作 3：无预约状态下临时开机自测</h4>
+    <p>若直接从阿里云控制台开测试机（无西门子预约，<code>GetUserInfo</code> 返回空），可查出该镜像的 <code>image-id</code>（如 <code>m-2ze...</code>）填入 AWS 对应席位的 <code>image_ids</code> 数组并重启服务，即可自动匹配。</p>
+  </div>
+  <div class="mini-card">
+    <h4>操作 4：在 VPS 上卸载客户端</h4>
+    <p>管理员 PowerShell 运行 <code>uninstall_vps.ps1</code>，或手工执行停止 <code>svlhelper</code> 进程、删除计划任务 <code>SiemensVLabSessionHelper</code> 并删除 <code>C:\ProgramData\SiemensVLabHelper</code>。</p>
+  </div>
+</div>
+
+<h2>6.2 常见故障排查速查表</h2>
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:24%;">故障现象 / 报错</th>
+      <th style="width:32%;">常见原因</th>
+      <th style="width:44%;">排查与解决方法</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SFTP 上传报 <code>Permission denied</code></td>
+      <td>创建目录时在 <code>root</code> 身份下，目录归属 <code>root</code>，而 SFTP 是普通用户。</td>
+      <td>终端执行 <code>sudo chown -R $(whoami):$(whoami) /opt/eigen-otp</code> 后重传。</td>
+    </tr>
+    <tr>
+      <td><code>--test-imap</code> 报 <code>Invalid credentials</code></td>
+      <td>① 填了 Gmail 主密码而非 16 位应用专用密码；② 浏览器切错其他 Google 账号生成的密码。</td>
+      <td>核对浏览器右上角确认为目标主 Gmail，开启两步验证后重新生成 16 位应用专用密码填入 <code>config.json</code>。</td>
+    </tr>
+    <tr>
+      <td>应用专用密码页提示“您的账号不支持”</td>
+      <td>该 Google 账号尚未开启「两步验证」。</td>
+      <td>先进入 Google 账号 → 安全性 → 开启「两步验证」，再刷新 <code>/apppasswords</code> 页面。</td>
+    </tr>
+    <tr>
+      <td>浏览器打开域名报 <code>502 Bad Gateway</code></td>
+      <td>① 服务端未启动或端口不是 8085；② Ubuntu <code>ufw</code> 拦截了 Docker 访问宿主机 8085。</td>
+      <td>查 <code>sudo systemctl status eigen-otp</code>；若开了 ufw 则放行内网：<code>sudo ufw allow from 172.16.0.0/12 to any port 8085 proto tcp</code>。</td>
+    </tr>
+    <tr>
+      <td>卡片提示 <code>认证失败 / 403</code></td>
+      <td>① <code>-MasterToken</code> 与服务端不一致；② 当前 ECS 所属阿里云 UID 不在白名单中。</td>
+      <td>在 AWS 跑 <code>sudo journalctl -u eigen-otp -n 20</code> 查看拒绝原因，核对 <code>vps_master_token</code> 与 <code>aliyun_owner_account_ids</code>。</td>
+    </tr>
+    <tr>
+      <td>卡片一直显示 <code>等待预约匹配</code></td>
+      <td>① 当前 VPS 无进行中的西门子平台预约；② 后台 Demo 名称与 <code>config.json</code> 中 <code>demo_names</code> 不一致。</td>
+      <td>在 AWS 跑 <code>sudo journalctl -u eigen-otp -n 20</code>，日志会直接打印未匹配到的 <code>image_id</code> 和 <code>demo_name</code>，补充到 <code>config.json</code> 并重启服务即可。</td>
+    </tr>
+    <tr>
+      <td>学员一直停在验证界面收不到码</td>
+      <td>Eigen 默认停在「一次性密码应用程序」界面，未切换为邮件方式。</td>
+      <td>按卡片琥珀色指引框提示，在 Eigen 中依次点击 <strong>「尝试其他方法」→「电子邮件」</strong> 触发发码；必要时点卡片右上角「刷新」。</td>
+    </tr>
+    <tr>
+      <td>排查 VPS 本地客户端详细运行状态</td>
+      <td>需要查看客户端验签、Demo 名查询或长轮询报错详情。</td>
+      <td>查看隐藏日志文件：<code>C:\ProgramData\SiemensVLabHelper\helper.log</code>（日志已脱敏，不含任何密码和验证码）。</td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

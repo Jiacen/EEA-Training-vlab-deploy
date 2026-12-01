@@ -1,0 +1,67 @@
+{
+  "gmail_user": "your-lab@gmail.com",
+  "gmail_app_password": "REPLACE_WITH_16_CHAR_GMAIL_APP_PASSWORD",
+  "imap_host": "imap.gmail.com",
+  "imap_port": 993,
+  "mailbox": "INBOX",
+  "allowed_senders": [
+    "login@siemens.com"
+  ],
+  "allowed_subjects": [
+    "Your verification code"
+  ],
+  "code_ttl_seconds": 300,
+  "idle_refresh_seconds": 10,
+  "listen_host": "0.0.0.0",
+  "listen_port": 8085,
+  "enable_public_web": false,
+  "require_aliyun_attestation": true,
+  "aliyun_owner_account_ids": [
+    "1234567890123456"
+  ],
+  "aliyun_allowed_image_ids": [],
+  "session_ttl_seconds": 1800,
+  "vps_master_token": "REPLACE_WITH_UNIFIED_RANDOM_MASTER_TOKEN",
+  "accounts": {
+    "vlab01": {
+      "email": "your-lab+vlab01@gmail.com",
+      "token": "REPLACE_WITH_RANDOM_TOKEN_FOR_VLAB01",
+      "login_password": "REPLACE_WITH_EIGEN_PASSWORD_FOR_VLAB01",
+      "demo_names": [
+        "Eigen_Demo1",
+        "Eigen_Demo_1"
+      ],
+      "image_ids": []
+    },
+    "vlab02": {
+      "email": "your-lab+vlab02@gmail.com",
+      "token": "REPLACE_WITH_RANDOM_TOKEN_FOR_VLAB02",
+      "login_password": "REPLACE_WITH_EIGEN_PASSWORD_FOR_VLAB02",
+      "demo_names": [
+        "Eigen_Demo2",
+        "Eigen_Demo_2"
+      ],
+      "image_ids": []
+    },
+    "vlab03": {
+      "email": "your-lab+vlab03@gmail.com",
+      "token": "REPLACE_WITH_RANDOM_TOKEN_FOR_VLAB03",
+      "login_password": "REPLACE_WITH_EIGEN_PASSWORD_FOR_VLAB03",
+      "demo_names": [
+        "Eigen_Demo3",
+        "Eigen_Demo_3"
+      ],
+      "image_ids": []
+    },
+    "vlab04": {
+      "email": "your-lab+vlab04@gmail.com",
+      "token": "REPLACE_WITH_RANDOM_TOKEN_FOR_VLAB04",
+      "login_password": "REPLACE_WITH_EIGEN_PASSWORD_FOR_VLAB04",
+      "demo_names": [
+        "Eigen_Demo4",
+        "Eigen_Demo_4"
+      ],
+      "image_ids": []
+    }
+  }
+}

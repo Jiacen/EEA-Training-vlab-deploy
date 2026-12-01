@@ -1,0 +1,18 @@
+# Real credentials & backups (NEVER commit)
+config.json
+*.bak
+.env
+
+# Raw unredacted user screenshots & processing script containing local comments
+screenshot/
+docs/raw_screenshots/
+docs/prepare_screenshots.py
+
+# Unrelated internal files
+Eigen_A7811_G2M_业务模式图.jpg
+
+# Local build/test artifacts & legacy binaries
+__pycache__/
+*.pyc
+vps-client/helper.log
+vps-client/EigenVLabHelper.exe
