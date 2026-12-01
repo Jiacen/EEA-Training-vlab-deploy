@@ -1,12 +1,14 @@
-# SIEMENS SITRAIN — Eigen Unified Teaching Environment Deployment Kit (v3.3)
+# SIEMENS SITRAIN — Eigen Unified Training Environment Deployment Kit (v3.3)
 
 **English** | [简体中文](./README.zh-CN.md)
 
 Standardized deployment and registration-free login solution for **Siemens Eigen Engineering Agent (TIA Portal)** across both **SITRAIN local classroom PCs / VMware VMs** and **Alibaba Cloud RemoteLab** environments.
 
-- **Key Value**: Students directly use pre-bound Eigen teaching accounts without registering personal Siemens IDs, managed centrally through a single Gmail account with plus-addressing aliases (`+01`–`+26` for classrooms, `+vlab01`–`+vlab04` for RemoteLab).
+- **Key Value**: Students directly use pre-bound Eigen training accounts without registering personal Siemens IDs, managed centrally through a single Gmail account with plus-addressing aliases (`+01`–`+26` for classrooms, `+vlab01`–`+vlab04` for RemoteLab).
 - **Zero-Clipboard Password Protection (New in `v3.3`)**: Passwords are hosted exclusively on AWS and injected directly into `EigenEngineeringAgent.exe`'s verified `IsPassword == true` field via Windows UI Automation — **never copied to the Windows clipboard, never persisted on disk, and impossible to paste into Notepad**.
-- **Complete Deployment & Operations Manual (PDF)**: [Eigen远程实验室验证码系统_完整部署与运维手册.pdf](./Eigen远程实验室验证码系统_完整部署与运维手册.pdf) *(fully desensitized, with annotated real screenshots and troubleshooting guide)*.
+- **Complete Deployment & Operations Manual (PDF)**:
+  - **English**: [Eigen_Training_Environment_Deployment_and_Operations_Guide_v3.3_EN.pdf](./Eigen_Training_Environment_Deployment_and_Operations_Guide_v3.3_EN.pdf) *(7 chapters, fully desensitized, with HD UI screenshots & troubleshooting guide)*
+  - **简体中文**: [Eigen远程实验室验证码系统_完整部署与运维手册.pdf](./Eigen远程实验室验证码系统_完整部署与运维手册.pdf)
 - **Direct Release Downloads (`v3.3`)**: [GitHub Releases v3.3](https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/tag/v3.3)
 
 ---
@@ -14,8 +16,8 @@ Standardized deployment and registration-free login solution for **Siemens Eigen
 ## Architecture Overview
 
 1. **Scenario A — Local Classroom PCs / VMware VMs**
-   - **Gmail Routing**: Single regional master Gmail (`your-lab@gmail.com`) + aliases (`+01`..`+26`). Gmail filters route Siemens ID 2FA verification codes by classroom range directly to each regional trainer's corporate email — no VPN or master Gmail login needed for trainers.
-   - **Single Golden VMware Image + Minimal Password Helper (`classroom-client/EigenClassroomHelper_v3.3.exe`)**: No need to encrypt the VMware disk or maintain 26 images. Install the stealth helper once inside the single golden VMware image using the **exact same AWS domain & `MasterToken`**. When students open `EigenEngineeringAgent`, a minimal password-only card floats up (`••••••••••••` + **「自动填密」**), pulling the shared classroom password (`classroom_login_password`) from AWS and injecting it directly into Eigen without touching the clipboard.
+   - **Gmail Routing**: Single regional master Gmail (`your-lab@gmail.com`) + aliases (`+01`..`+26`). Gmail filters route Siemens ID 2FA verification codes by classroom range directly to each regional trainer's corporate email — trainers receive codes directly in their corporate inbox without logging into the master Gmail.
+   - **Single Golden VMware Image + Minimal Password Helper (`classroom-client/EigenClassroomHelper_v3.3.exe`)**: Maintain a single unified VMware image per region. Install the stealth helper once inside the golden image using the **exact same AWS domain & `MasterToken`**. When students open `EigenEngineeringAgent`, a minimal password-only card floats up (`••••••••••••` + **「自动填密」**), pulling the shared classroom password (`classroom_login_password`) from AWS and injecting it directly into Eigen without touching the clipboard.
 2. **Scenario B — Remote Cloud Lab (Alibaba Cloud ECS + Siemens RemoteLab)**
    - **AWS Ubuntu Server (`server.py` v3.3)**: Zero-dependency Python 3 service using Gmail IMAP IDLE, OpenSSL verification of Alibaba Cloud IMDSv2 PKCS#7 hardware identity documents, owner UID allowlisting, cloud-hosted credential delivery, and the unified `/api/classroom/pwd` endpoint.
    - **Windows VPS Helper (`vps-client/EigenVLabHelper_v3.3.exe`)**: Lightweight native .NET 4 stealth assistant (zero local passwords on disk). Automatically identifies the active seat via RemoteLab `GetUserInfo` (`pO_DNAME`) or signed Alibaba Cloud `image-id`, provides one-click email copy, zero-clipboard direct password auto-fill into `EigenEngineeringAgent`, and displays the 6-digit OTP within 2–10 seconds.
@@ -29,7 +31,7 @@ Standardized deployment and registration-free login solution for **Siemens Eigen
 ### All-in-One Package
 - **[Eigen_Deploy_Kit_v3.3.zip](https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/Eigen_Deploy_Kit_v3.3.zip)** — Contains all production deployment files (`server/` + `vps-client/` + `classroom-client/`).
 
-### Server Files (Deploy to Overseas AWS Ubuntu)
+### Server Files (Deploy to Ubuntu Cloud Server with Gmail IMAP Access)
 | File | Description | Direct Download |
 | :--- | :--- | :--- |
 | `server.py` | Zero-dependency Python 3 relay server (IMAP IDLE + Aliyun IMDSv2 PKCS#7 attestation + auto seat mapping + `/api/classroom/pwd`) | [Download `server.py`](https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/server.py) |

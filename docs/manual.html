@@ -961,33 +961,34 @@
 
 <!-- ==================== TOC & CHAPTER 1 ==================== -->
 <div class="toc-box">
-  <div class="toc-title">文档目录</div>
+  <div class="toc-title">文档目录（v3.3 统一双场景完整版）</div>
   <div class="toc-grid">
-    <div class="toc-item"><b>01</b> 方案定位与双场景整体架构（本地 + 远程）</div>
-    <div class="toc-item"><b>04</b> 阿里云 Windows 实验镜像配置与安装 SOP</div>
+    <div class="toc-item"><b>01</b> 方案定位与双场景统一架构（v3.3）</div>
+    <div class="toc-item"><b>05</b> 阿里云 Windows 实验镜像配置与安装 SOP</div>
     <div class="toc-item"><b>02</b> Gmail 多别名架构、分流转发与安全密码设置</div>
-    <div class="toc-item"><b>05</b> 跨区域复用、服务器迁移与团队独立建环指南</div>
-    <div class="toc-item"><b>03</b> 远程云端实验室机制与 AWS 服务端部署</div>
-    <div class="toc-item"><b>06</b> 日常运维、密码更新、扩容与排错速查表</div>
+    <div class="toc-item"><b>06</b> 跨区域复用、服务器迁移与团队独立建环指南</div>
+    <div class="toc-item"><b>03</b> AWS 统一密码与验证码管理平台部署（核心中枢）</div>
+    <div class="toc-item"><b>07</b> 日常运维、密码轮换、扩容与故障排查手册</div>
+    <div class="toc-item"><b>04</b> 本地教室 VMware 统一母盘「零明文填密」部署 SOP</div>
   </div>
 </div>
 
-<h1><span class="sec-num">第 1 章</span> 方案定位与双场景整体架构</h1>
+<h1><span class="sec-num">第 1 章</span> 方案定位与双场景统一架构</h1>
 
 <h2>1.1 教学场景痛点与核心价值</h2>
 <p>
-  西门子 <strong>Eigen Engineering Agent</strong>（TIA Portal 辅助编程智能体）强制使用 Siemens ID 登录并启用两步验证。本方案面向 SITRAIN <strong>本地教室 PC 机</strong>与<strong>远程云端实验室（RemoteLab）</strong>两大教学场景，打造统一、免折腾的教学环境：
+  西门子 <strong>Eigen Engineering Agent</strong>（TIA Portal 辅助编程智能体）强制使用 Siemens ID 登录并启用两步验证。v3.3 方案将 <strong>SITRAIN 本地教室 VMware 虚拟机</strong>与<strong>阿里云远程云端实验室（RemoteLab）</strong>全面统一到同一套云端底座下，打造安全、极简、零明文泄露的标准教学环境：
 </p>
 <ul>
-  <li><strong>学员免注册、直接面向教学</strong>：学员进入教室或远程实验台即可直接使用教学环境预绑定的 Eigen 账号，无需使用个人邮箱注册和激活 Siemens ID，彻底简化课堂登录环节。</li>
-  <li><strong>单邮箱多别名，一套体系覆盖本地 + 远程</strong>：每个区域仅需维护 1 个主 Gmail，通过加号别名（如 <code>+01</code>～<code>+26</code> 用于本地教室，<code>+vlab01</code>～<code>+vlab04</code> 用于远程云端）即可统一管理数十个独立教学席位。</li>
-  <li><strong>本地教室讲师零门槛收码</strong>：通过 Gmail 过滤器按教室号段自动转发到负责讲师的企业邮箱，讲师无需登录主 Gmail 即可实时收到验证码协助学员登录。</li>
-  <li><strong>远程云端实验台全自动分发</strong>：结合海外 AWS 轻量中转服务与 Windows 隐身助手，自动识别当前实验台、一键复制邮箱与零剪贴板自动填密并在 2～10 秒内自动浮现 6 位验证码，免疫阿里云动态 IP 与镜像还原机制。</li>
+  <li><strong>单邮箱多别名，一套体系覆盖本地 + 远程</strong>：每个区域仅需维护 1 个主 Gmail，通过加号别名（如 <code>+01</code>～<code>+26</code> 用于本地教室，<code>+vlab01</code>～<code>+vlab04</code> 用于远程云端）即可统一管理数十个独立教学席位，学员免个人注册直接上课。</li>
+  <li><strong>AWS 云端统一密码与验证码安全中枢（核心亮点）</strong>：所有教学账号密码均<strong>仅托管于可正常接收 Gmail 邮件的云端服务器（如 AWS Ubuntu）</strong>，本地 PC/VMware 与阿里云镜像硬盘<strong>零密码落盘</strong>；后续统一轮换密码只需在云端修改配置并重启服务，全教室与云端实验台瞬间生效。</li>
+  <li><strong>双端零剪贴板自动填密（杜绝明文泄露）</strong>：通过 Windows UI Automation 精准锁死 <code>EigenEngineeringAgent.exe</code> 密码框（<code>IsPassword == true</code>），直接注入并自动回车提交，<strong>永不进剪贴板、绝不能粘贴到记事本查看明文</strong>。</li>
+  <li><strong>双场景统一部署、极简运维</strong>：本地教室仅需维护 <strong>1 份通用 VMware 母盘</strong>，内置轻量级密码助手实现云端零明文自动填密，配合讲师企业邮箱接收验证码；阿里云实验台自动识别席位，实现零明文自动填密 + 2～10 秒实时弹码。</li>
 </ul>
 
-<h2>1.2 本地教室 + 远程云端双场景全链路架构</h2>
+<h2>1.2 本地教室 + 远程云端双场景统一架构（v3.3）</h2>
 <div class="diagram-card" style="padding:10px 8px;">
-  <svg viewBox="0 0 740 318" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Microsoft YaHei',sans-serif;">
+  <svg viewBox="0 0 740 348" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Microsoft YaHei',sans-serif;">
     <defs>
       <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#009999"/>
@@ -1000,103 +1001,119 @@
       </marker>
     </defs>
 
-    <!-- Left Shared Source: Siemens ID & Gmail -->
-    <rect x="8" y="96" width="118" height="72" rx="8" fill="#0c223d" stroke="#00c4b3" stroke-width="1.5"/>
-    <text x="67" y="121" text-anchor="middle" fill="#00c4b3" font-size="11" font-weight="bold">Siemens ID</text>
-    <text x="67" y="138" text-anchor="middle" fill="#e2e8f0" font-size="8.6">login@siemens.com</text>
-    <text x="67" y="154" text-anchor="middle" fill="#94a3b8" font-size="7.8">发送两步验证码邮件</text>
+    <!-- Column 1: Siemens ID -> Gmail (Chapter 2) -->
+    <rect x="8" y="16" width="122" height="62" rx="8" fill="#0c223d" stroke="#00c4b3" stroke-width="1.5"/>
+    <text x="69" y="37" text-anchor="middle" fill="#00c4b3" font-size="10.5" font-weight="bold">Siemens ID</text>
+    <text x="69" y="52" text-anchor="middle" fill="#e2e8f0" font-size="8.2">login@siemens.com</text>
+    <text x="69" y="66" text-anchor="middle" fill="#94a3b8" font-size="7.5">发送两步验证码邮件</text>
 
-    <line x1="126" y1="132" x2="150" y2="132" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)"/>
+    <line x1="69" y1="78" x2="69" y2="100" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)"/>
 
-    <rect x="154" y="90" width="132" height="84" rx="8" fill="#ffffff" stroke="#0c223d" stroke-width="1.6"/>
-    <text x="220" y="114" text-anchor="middle" fill="#0c223d" font-size="10.8" font-weight="bold">Gmail 统一主邮箱</text>
-    <text x="220" y="131" text-anchor="middle" fill="#334155" font-size="8.4">your-lab@gmail.com</text>
-    <text x="220" y="147" text-anchor="middle" fill="#2563eb" font-size="7.8">本地别名 +01 ~ +26</text>
-    <text x="220" y="162" text-anchor="middle" fill="#009999" font-size="7.8">远程别名 +vlab01 ~ 04</text>
+    <rect x="8" y="104" width="122" height="90" rx="8" fill="#ffffff" stroke="#0c223d" stroke-width="1.6"/>
+    <text x="69" y="124" text-anchor="middle" fill="#0c223d" font-size="10" font-weight="bold">Gmail 统一主邮箱</text>
+    <text x="69" y="139" text-anchor="middle" fill="#334155" font-size="7.9">your-lab@gmail.com</text>
+    <text x="69" y="156" text-anchor="middle" fill="#2563eb" font-size="7.6" font-weight="bold">本地 +01 ~ +26</text>
+    <text x="69" y="170" text-anchor="middle" fill="#009999" font-size="7.6" font-weight="bold">云端 +vlab01 ~ 04</text>
+    <text x="69" y="185" text-anchor="middle" fill="#64748b" font-size="7.2">（第 2 章配置）</text>
 
-    <!-- Branch A Arrow (Top: Local Classroom) -->
-    <path d="M 286 112 L 314 112 L 314 52 L 340 52" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrBlue)"/>
-    <text x="314" y="34" text-anchor="middle" fill="#1d4ed8" font-size="7.8" font-weight="bold">过滤器转发</text>
+    <!-- Arrow: Gmail -> Local Classroom Filter (Top blue path) -->
+    <path d="M 130 120 L 160 120 L 160 44 L 352 44" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arrBlue)"/>
+    <text x="248" y="37" text-anchor="middle" fill="#1d4ed8" font-size="7.8" font-weight="bold">验证码通道：Gmail 过滤器按教室转发 (+01~13 / +14~26)</text>
 
-    <!-- Branch A Container: Offline Local Classroom -->
-    <rect x="344" y="8" width="388" height="88" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
-    <text x="538" y="26" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="bold">场景 A：本地教室 PC 机 / 虚拟机（按区域自动分流，第 2 章即可完成）</text>
+    <!-- Arrow: Gmail -> AWS Hub (Middle teal IMAP IDLE) -->
+    <line x1="130" y1="164" x2="174" y2="164" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="152" y="156" text-anchor="middle" fill="#0f5f5f" font-size="7.2" font-weight="bold">IMAP</text>
+    <text x="152" y="177" text-anchor="middle" fill="#64748b" font-size="7">IDLE</text>
 
-    <rect x="356" y="35" width="112" height="50" rx="6" fill="#ffffff" stroke="#60a5fa" stroke-width="1.2"/>
-    <text x="412" y="53" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">按教室过滤器</text>
-    <text x="412" y="67" text-anchor="middle" fill="#475569" font-size="7.6">+01~13 → 标签 PEK</text>
-    <text x="412" y="79" text-anchor="middle" fill="#475569" font-size="7.6">+14~26 → 标签 SHA</text>
+    <!-- Column 2: Central Highlight — AWS Unified Password & OTP Hub (Chapter 3) -->
+    <rect x="178" y="96" width="148" height="148" rx="10" fill="#0c223d" stroke="#00c4b3" stroke-width="2"/>
+    <rect x="190" y="105" width="124" height="19" rx="9" fill="rgba(0,196,179,0.2)" stroke="#00c4b3" stroke-width="0.9"/>
+    <text x="252" y="118" text-anchor="middle" fill="#5eead4" font-size="8" font-weight="bold">第 3 章 · 核心云端中枢</text>
+    <text x="252" y="140" text-anchor="middle" fill="#ffffff" font-size="10.2" font-weight="bold">AWS 统一管理平台</text>
+    <text x="252" y="155" text-anchor="middle" fill="#94a3b8" font-size="7.6">server.py v3.3 + NPM HTTPS</text>
+    <line x1="192" y1="164" x2="312" y2="164" stroke="rgba(148,163,184,0.3)" stroke-width="1"/>
+    <text x="252" y="180" text-anchor="middle" fill="#93c5fd" font-size="7.8" font-weight="bold">① 教室云端密码托管保护</text>
+    <text x="252" y="193" text-anchor="middle" fill="#cbd5e1" font-size="7.2">/api/classroom/pwd · 一键改密</text>
+    <text x="252" y="211" text-anchor="middle" fill="#5eead4" font-size="7.8" font-weight="bold">② 阿里云验签 + 实时收码</text>
+    <text x="252" y="224" text-anchor="middle" fill="#cbd5e1" font-size="7.2">PKCS#7 验签 + 密码/OTP 分发</text>
+    <text x="252" y="238" text-anchor="middle" fill="#fde68a" font-size="7.2">共用同一 MasterToken &amp; 域名</text>
 
-    <line x1="468" y1="60" x2="486" y2="60" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+    <!-- Arrow: AWS Hub -> Branch A Classroom Helper (Password Protection Channel) -->
+    <path d="M 326 140 L 342 140 L 342 114 L 352 114" fill="none" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)"/>
 
-    <rect x="490" y="35" width="112" height="50" rx="6" fill="#ffffff" stroke="#60a5fa" stroke-width="1.2"/>
-    <text x="546" y="53" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">各区域讲师邮箱</text>
-    <text x="546" y="67" text-anchor="middle" fill="#475569" font-size="7.6">企业邮箱国内直收</text>
-    <text x="546" y="79" text-anchor="middle" fill="#059669" font-size="7.6">免登录主 Gmail</text>
+    <!-- Branch A Container (Top Right): Local Classroom PC / VMware (Chapter 4) -->
+    <rect x="356" y="10" width="376" height="136" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+    <text x="544" y="27" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">场景 A：本地教室 PC / VMware 单母盘（第 2 章 + 第 3 章 + 第 4 章）</text>
 
-    <line x1="602" y1="60" x2="620" y2="60" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+    <!-- Branch A Top Row: Gmail -> Trainer Email -->
+    <rect x="368" y="34" width="114" height="44" rx="6" fill="#ffffff" stroke="#60a5fa" stroke-width="1.2"/>
+    <text x="425" y="51" text-anchor="middle" fill="#1e3a8a" font-size="8.6" font-weight="bold">按教室过滤器</text>
+    <text x="425" y="64" text-anchor="middle" fill="#475569" font-size="7.3">PEK:+01~13 · SHA:+14~26</text>
 
-    <rect x="624" y="35" width="98" height="50" rx="6" fill="#1e3a8a"/>
-    <text x="673" y="53" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="bold">本地教学机</text>
-    <text x="673" y="67" text-anchor="middle" fill="#ffffff" font-size="7.6">预绑教学账号</text>
-    <text x="673" y="79" text-anchor="middle" fill="#cbd5e1" font-size="7.6">学员直接上课</text>
+    <line x1="482" y1="56" x2="500" y2="56" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrBlue)"/>
 
-    <!-- Branch B Arrow (Bottom: Remote Cloud Lab) -->
-    <path d="M 286 152 L 314 152 L 314 152 L 340 152" fill="none" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)"/>
-    <text x="314" y="142" text-anchor="middle" fill="#0f5f5f" font-size="7.6" font-weight="bold">IMAP IDLE</text>
-    <text x="314" y="166" text-anchor="middle" fill="#64748b" font-size="7.4">实时抓取</text>
+    <rect x="504" y="34" width="112" height="44" rx="6" fill="#ffffff" stroke="#60a5fa" stroke-width="1.2"/>
+    <text x="560" y="51" text-anchor="middle" fill="#1e3a8a" font-size="8.6" font-weight="bold">区域讲师企业邮箱</text>
+    <text x="560" y="64" text-anchor="middle" fill="#059669" font-size="7.3">企业邮箱直收 · 免登 Gmail</text>
 
-    <!-- Branch B Container: Remote Cloud Lab -->
-    <rect x="344" y="108" width="388" height="174" rx="9" fill="#f0fdfa" stroke="#009999" stroke-width="1.6"/>
-    <text x="538" y="126" text-anchor="middle" fill="#000f26" font-size="10.5" font-weight="bold">场景 B：远程云端实验室（阿里云 ECS + RemoteLab，第 3～4 章）</text>
+    <line x1="616" y1="56" x2="634" y2="56" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrBlue)"/>
 
-    <!-- AWS Row inside Branch B -->
-    <rect x="358" y="135" width="168" height="52" rx="6" fill="#0c223d"/>
-    <text x="442" y="153" text-anchor="middle" fill="#00c4b3" font-size="9.4" font-weight="bold">AWS Ubuntu (server.py)</text>
-    <text x="442" y="167" text-anchor="middle" fill="#e2e8f0" font-size="7.8">直连 Gmail · 监听 8085</text>
-    <text x="442" y="179" text-anchor="middle" fill="#94a3b8" font-size="7.5">OpenSSL 验签 + 密码托管</text>
+    <!-- Branch A Right: Eigen inside VMware -->
+    <rect x="638" y="34" width="84" height="102" rx="6" fill="#1e3a8a"/>
+    <text x="680" y="64" text-anchor="middle" fill="#93c5fd" font-size="9.2" font-weight="bold">VMware 内</text>
+    <text x="680" y="80" text-anchor="middle" fill="#ffffff" font-size="9.2" font-weight="bold">Eigen</text>
+    <text x="680" y="98" text-anchor="middle" fill="#cbd5e1" font-size="7.3">单母盘统一部署</text>
+    <text x="680" y="111" text-anchor="middle" fill="#5eead4" font-size="7.3">零明文直填密</text>
+    <text x="680" y="124" text-anchor="middle" fill="#fde68a" font-size="7.1">邮箱二次验证</text>
 
-    <line x1="526" y1="161" x2="554" y2="161" stroke="#009999" stroke-width="1.5" marker-end="url(#arr)"/>
+    <!-- Branch A Bottom Row: AWS Password -> schhelper -->
+    <rect x="368" y="88" width="248" height="48" rx="6" fill="#0c223d" stroke="#00c4b3" stroke-width="1.2"/>
+    <text x="492" y="106" text-anchor="middle" fill="#00c4b3" font-size="8.8" font-weight="bold">schhelper (25KB · EigenClassroomHelper_v3.3)</text>
+    <text x="492" y="120" text-anchor="middle" fill="#e2e8f0" font-size="7.4">开机隐藏自启 · 本地零密码落盘 · 从 AWS 实时拉密</text>
+    <text x="492" y="131" text-anchor="middle" fill="#fde68a" font-size="7.1">UIAutomation 零剪贴板直填 Eigen 密码框（绝不暴露明文）</text>
 
-    <rect x="558" y="135" width="160" height="52" rx="6" fill="#ffffff" stroke="#009999" stroke-width="1.2"/>
-    <text x="638" y="153" text-anchor="middle" fill="#0c223d" font-size="9.4" font-weight="bold">Nginx Proxy Manager</text>
-    <text x="638" y="167" text-anchor="middle" fill="#009999" font-size="7.9">HTTPS 443 加密反代</text>
-    <text x="638" y="179" text-anchor="middle" fill="#475569" font-size="7.5">你的专属中转域名</text>
+    <line x1="616" y1="112" x2="634" y2="112" stroke="#009999" stroke-width="1.6" marker-end="url(#arr)"/>
 
-    <!-- HTTPS Arrow down to ECS -->
-    <line x1="638" y1="187" x2="638" y2="215" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
-    <text x="628" y="205" text-anchor="end" fill="#0f5f5f" font-size="7.8" font-weight="bold">IMDSv2 硬件验签 + Demo名匹配 + 10s 长轮询拉码</text>
+    <!-- Arrow: AWS Hub -> Branch B RemoteLab -->
+    <path d="M 326 210 L 352 210" fill="none" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)"/>
 
-    <!-- Aliyun ECS Row inside Branch B -->
-    <rect x="358" y="219" width="114" height="54" rx="6" fill="#fef7e6" stroke="#d97706" stroke-width="1.2"/>
-    <text x="415" y="236" text-anchor="middle" fill="#92400e" font-size="8.8" font-weight="bold">阿里云 IMDSv2</text>
-    <text x="415" y="250" text-anchor="middle" fill="#78350f" font-size="7.5">100.100.100.200</text>
-    <text x="415" y="263" text-anchor="middle" fill="#78350f" font-size="7.2">签发官方硬件身份</text>
+    <!-- Branch B Container (Bottom Right): Remote Cloud Lab (Chapter 5) -->
+    <rect x="356" y="158" width="376" height="148" rx="9" fill="#f0fdfa" stroke="#009999" stroke-width="1.6"/>
+    <text x="544" y="176" text-anchor="middle" fill="#000f26" font-size="10" font-weight="bold">场景 B：远程云端实验室（阿里云 ECS + RemoteLab，第 3 章 + 第 5 章）</text>
 
-    <line x1="472" y1="246" x2="488" y2="246" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrGray)"/>
+    <rect x="368" y="186" width="110" height="58" rx="6" fill="#fef7e6" stroke="#d97706" stroke-width="1.2"/>
+    <text x="423" y="204" text-anchor="middle" fill="#92400e" font-size="8.6" font-weight="bold">阿里云 IMDSv2</text>
+    <text x="423" y="218" text-anchor="middle" fill="#78350f" font-size="7.4">100.100.100.200</text>
+    <text x="423" y="232" text-anchor="middle" fill="#78350f" font-size="7.2">签发 PKCS#7 硬件身份</text>
 
-    <rect x="492" y="219" width="124" height="54" rx="6" fill="#0c223d"/>
-    <text x="554" y="236" text-anchor="middle" fill="#00c4b3" font-size="8.8" font-weight="bold">svlhelper (35KB)</text>
-    <text x="554" y="250" text-anchor="middle" fill="#e2e8f0" font-size="7.5">开机隐藏自启</text>
-    <text x="554" y="263" text-anchor="middle" fill="#94a3b8" font-size="7.2">自动弹窗 · 内存存密</text>
+    <line x1="478" y1="215" x2="494" y2="215" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrGray)"/>
 
-    <line x1="616" y1="246" x2="630" y2="246" stroke="#009999" stroke-width="1.4" marker-end="url(#arr)"/>
+    <rect x="498" y="186" width="132" height="58" rx="6" fill="#0c223d"/>
+    <text x="564" y="203" text-anchor="middle" fill="#00c4b3" font-size="8.6" font-weight="bold">svlhelper (43.5KB)</text>
+    <text x="564" y="217" text-anchor="middle" fill="#e2e8f0" font-size="7.3">EigenVLabHelper_v3.3</text>
+    <text x="564" y="231" text-anchor="middle" fill="#fde68a" font-size="7.1">零剪贴板填密 + 2~10s 弹码</text>
 
-    <rect x="634" y="219" width="84" height="54" rx="6" fill="#ffffff" stroke="#009999" stroke-width="1.2"/>
-    <text x="676" y="238" text-anchor="middle" fill="#0c223d" font-size="8.8" font-weight="bold">Eigen</text>
-    <text x="676" y="252" text-anchor="middle" fill="#475569" font-size="7.4">打开即浮现</text>
-    <text x="676" y="264" text-anchor="middle" fill="#009999" font-size="7.4">一键登录</text>
+    <line x1="630" y1="215" x2="644" y2="215" stroke="#009999" stroke-width="1.5" marker-end="url(#arr)"/>
 
-    <!-- RemoteLab Query Box on Bottom Left -->
-    <rect x="8" y="218" width="278" height="56" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
-    <text x="147" y="238" text-anchor="middle" fill="#0c223d" font-size="9.5" font-weight="bold">西门子 RemoteLab 平台（自动匹配实验台）</text>
-    <text x="147" y="253" text-anchor="middle" fill="#475569" font-size="7.8">VideoPlatformService/GetUserInfo 接口</text>
-    <text x="147" y="266" text-anchor="middle" fill="#009999" font-size="7.8">按本机公网 IP 自动返回当前预约的 Eigen_Demo1 ~ 4</text>
+    <rect x="648" y="186" width="74" height="58" rx="6" fill="#ffffff" stroke="#009999" stroke-width="1.3"/>
+    <text x="685" y="207" text-anchor="middle" fill="#0c223d" font-size="8.8" font-weight="bold">Eigen</text>
+    <text x="685" y="221" text-anchor="middle" fill="#475569" font-size="7.3">打开即浮现</text>
+    <text x="685" y="234" text-anchor="middle" fill="#009999" font-size="7.3">全自动登录</text>
 
-    <path d="M 554 273 L 554 295 L 147 295 L 147 276" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrGray)"/>
-    <text x="352" y="311" text-anchor="middle" fill="#475569" font-size="8">开机自动查询实验台名，全站共用同一条安装命令</text>
+    <rect x="368" y="254" width="354" height="42" rx="6" fill="#ffffff" stroke="#009999" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="545" y="271" text-anchor="middle" fill="#0f5f5f" font-size="8.2" font-weight="bold">IMDSv2 硬件验签 + 自动识别 Demo 名 / Image ID + 10s 长轮询实时拉码</text>
+    <text x="545" y="286" text-anchor="middle" fill="#475569" font-size="7.4">所有实验镜像共用同一条安装命令 · 不超时自动消失（关 Eigen 或点 × 才收起）</text>
+
+    <!-- Bottom Left: RemoteLab Query Box -->
+    <rect x="8" y="264" width="318" height="54" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+    <text x="167" y="283" text-anchor="middle" fill="#0c223d" font-size="9.2" font-weight="bold">西门子 RemoteLab 平台（云端席位自动匹配）</text>
+    <text x="167" y="297" text-anchor="middle" fill="#475569" font-size="7.6">VideoPlatformService/GetUserInfo 接口</text>
+    <text x="167" y="310" text-anchor="middle" fill="#009999" font-size="7.6">按 ECS 公网 IP 自动返回预约的 Eigen_Demo1 ~ 4</text>
+
+    <path d="M 564 306 L 564 334 L 167 334 L 167 320" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrGray)"/>
+    <text x="380" y="344" text-anchor="middle" fill="#475569" font-size="7.7">阿里云实验台开机自动查询预约席位，自动绑定对应 vlab01~04 账号</text>
   </svg>
-  <div class="diagram-caption">图 1-1：SIEMENS SITRAIN 本地教室 + 远程云端实验室（RemoteLab）Eigen 统一账号与验证码分发架构</div>
+  <div class="diagram-caption">图 1-1：SIEMENS SITRAIN v3.3 统一架构 — Gmail 主邮箱 + AWS 统一密码/验证码中枢同时赋能本地教室 VMware 与阿里云 RemoteLab</div>
 </div>
 
 <!-- ==================== CHAPTER 2 ==================== -->
@@ -1121,7 +1138,7 @@
   </div>
   <div class="mini-card">
     <h4><span class="badge teal">收益 3</span> 讲师零门槛收码、不共享主密码</h4>
-    <p>通过过滤器把对应号段自动转发到各位讲师的公司邮箱，讲师无需翻墙、无需登录主 Gmail，更不会看到其他教室邮件。</p>
+    <p>通过过滤器把对应号段自动转发到各位讲师的公司邮箱，讲师通过企业邮箱即可正常接收验证码、无需登录主 Gmail，更不会看到其他教室邮件。</p>
   </div>
   <div class="mini-card">
     <h4><span class="badge teal">收益 4</span> 线上自动分发与邮件抄送并行</h4>
@@ -1236,10 +1253,10 @@
   <div class="fig-cap">图 2-2：Gmail 过滤器创建与动作勾选实拍指引（PEK / SHA / VLAB 三组按此重复配置，已脱敏）</div>
 </div>
 
-<h2>2.3 开启两步验证并生成 16 位「应用专用密码」（线上 AWS 服务端必做）</h2>
-<p><em>仅线下教室人工转发可到此为止；若同时部署线上阿里云 VLab 自动分发，须为 AWS 生成 16 位应用专用密码（Google 已禁止程序用主密码登录 IMAP）：</em></p>
+<h2>2.3 开启两步验证并生成 16 位「应用专用密码」（对接第 3 章 AWS 中枢必做）</h2>
+<p><em>如需启用第 3 章 AWS 云端统一密码托管与验证码自动分发（本地教室零明文填密 + 阿里云自动取码均依赖 AWS 中枢），必须为主 Gmail 生成 16 位应用专用密码（Google 已禁止程序用主密码登录 IMAP）：</em></p>
 <ol>
-  <li>使用目标主 Gmail 登录 Google 账号安全页：<code>https://myaccount.google.com/security</code>（<strong>务必核对右上角头像确认没有切错账号，操作期间保持固定代理节点，避免触发 Google 风控</strong>）。</li>
+  <li>使用目标主 Gmail 登录 Google 账号安全页：<code>https://myaccount.google.com/security</code>（<strong>务必核对右上角头像确认没有切错账号，操作期间保持稳定网络环境，避免触发 Google 安全校验</strong>）。</li>
   <li>在左侧点击 <strong>「安全性与登录」</strong> → 找到并开启 <strong>「两步验证 (2-Step Verification)」</strong> 至绿色已启用状态（见 <strong>图 2-3</strong>；未开启时下一步会提示“您的账号不支持您正在尝试的设置”）。</li>
   <li>两步验证开启成功后，直接访问直达链接 <strong><code>https://myaccount.google.com/apppasswords</code></strong>（或在图 2-3 顶部搜索框中直接搜 <strong>「应用专用密码」</strong> 进入）。</li>
   <li>在页面底部「应用名称」框中填入 <code>eigen-otp</code> 并按回车创建（见 <strong>图 2-4</strong>），立即复制弹出的 <strong>16 位小写字母密码</strong>（形如 <code>xxxx xxxx xxxx xxxx</code>，后续填入 <code>config.json</code> 时保留或去空格均可）。</li>
@@ -1267,35 +1284,41 @@
 </div>
 
 <!-- ==================== CHAPTER 3 ==================== -->
-<h1 class="section-break"><span class="sec-num">第 3 章</span> 远程云端实验室机制与 AWS 服务端部署</h1>
+<h1 class="section-break"><span class="sec-num">第 3 章</span> AWS 云端统一密码与验证码管理平台部署（核心中枢）</h1>
 
-<h2>3.1 远程云端实验室运行机制与环境安全保障</h2>
-<p><em>* 本章及第 4 章仅面向<strong>远程云端实验室（阿里云 RemoteLab）</strong>部署；若当前区域仅部署本地教室 PC 机，完成第 2 章即可直接投入教学。</em></p>
-<p>云端实验台每次启动都会由平台重新分配公网 IP 与实例 ID，用完即销毁还原。为兼顾<strong>批量镜像免单独配置</strong>与<strong>教学账号环境安全</strong>，服务端与云端助手采用以下两套核心机制：</p>
+<h2>3.1 核心定位：本地教室与阿里云双场景的统一云端安全中枢</h2>
+<div class="callout info">
+  <div class="callout-title">★ 本方案最大亮点：一套 AWS 云端中枢，同时管住「本地教室密码」与「远程云端密码 + 验证码」</div>
+  <p style="margin-bottom:0;">
+    在 v3.3 统一架构中，AWS 上的 <code>server.py</code> 是整套教学环境的<strong>统一密码与验证码管理平台</strong>：<br>
+    • <strong>面向本地教室 PC / VMware（第 4 章）</strong>：提供 Eigen 密码的<strong>远端统一托管与零明文保护</strong>——本地 VMware 与物理 PC 上<strong>不存任何密码明文</strong>；后续需要修改教室统一密码时，只需在 AWS 的 <code>config.json</code> 改一行并重启服务，本区域所有教室终端即时生效，无需重做母盘。<br>
+    • <strong>面向远程云端阿里云 VPS（第 5 章）</strong>：同时实现<strong>阿里云硬件身份验签 + 云端密码零剪贴板直填 + 2～10 秒实时邮件验证码自动弹窗</strong>，免疫动态 IP 与镜像销毁还原。
+  </p>
+</div>
 
 <div class="grid-3">
   <div class="mini-card">
-    <h4><span class="badge teal">安全 1</span> 阿里云硬件身份校验</h4>
-    <p>客户端连接前先向 AWS 申请 60 秒一次性 <code>nonce</code>，由阿里云 IMDSv2 用官方私钥签发 PKCS#7，AWS 使用 OpenSSL 严格验签，防止凭证伪造与抓包重放。</p>
+    <h4><span class="badge teal">核心 1</span> 全域密码只存云端</h4>
+    <p>本地 VMware 母盘与阿里云 VPS 镜像本地<strong>零密码落盘</strong>；统一通过 AWS 云端 <code>config.json</code> 集中托管，改密只需 10 秒。</p>
   </div>
   <div class="mini-card">
-    <h4><span class="badge teal">安全 2</span> 阿里云主账号 UID 绑定</h4>
-    <p>验签通过后强制核对签名文档中的 <code>owner-account-id</code> 是否属于本区域阿里云账号白名单，确保仅授权的云端教学实验台可以拉取凭证。</p>
+    <h4><span class="badge teal">核心 2</span> 双端零剪贴板直填</h4>
+    <p>客户端从 AWS 拉取密码至瞬时内存后，通过 UI Automation 仅向 <code>EigenEngineeringAgent</code> 密码框直填并提交，<strong>绝不进剪贴板</strong>。</p>
   </div>
   <div class="mini-card">
-    <h4><span class="badge teal">安全 3</span> 云端密码托管与精准过滤</h4>
-    <p>Gmail 与 Eigen 密码全部只存于 AWS 云端，验签后动态下发至客户端内存（镜像本地零密码落盘）；服务端仅解析 <code>login@siemens.com</code> 验证码邮件。</p>
+    <h4><span class="badge teal">核心 3</span> 阿里云官方硬件验签</h4>
+    <p>云端实验室额外叠加 60 秒 <code>nonce</code> + IMDSv2 PKCS#7 OpenSSL 验签 + 主账号 UID 白名单，确保仅授权实验台能取码。</p>
   </div>
 </div>
 
-<p><strong>零参数统一安装与双自动识别</strong>：所有云端镜像（<code>vlab01</code>～<code>vlab04</code> 乃至后续扩容镜像）共用同一条安装命令，开机后自动按以下优先级识别对应席位：</p>
+<p><strong>双端共用同一套密钥与自动识别</strong>：本区域的<strong>本地教室 VMware 母盘</strong>与<strong>所有阿里云 VPS 镜像</strong>共用同一个 HTTPS 域名与同一个 <code>vps_master_token</code>；其中阿里云实验台开机后还支持按以下优先级自动识别席位：</p>
 <ol>
   <li><strong>优先级 1 — 阿里云签名 <code>image_id</code> 匹配</strong>：比对已验签的 <code>document["image-id"]</code> 与 <code>config.json</code> 中的 <code>image_ids</code>（可选配置，适合不经预约直接开机测试镜像）。</li>
   <li><strong>优先级 2 — 西门子 RemoteLab <code>pO_DNAME</code>（Demo 名）匹配</strong>：客户端按本机公网 IP 调用 RemoteLab <code>GetUserInfo</code> 接口读取当前预约实验台名（如 <code>Eigen_Demo1</code>～<code>Eigen_Demo4</code>），AWS 自动匹配对应席位，更新镜像后也无缝生效。</li>
 </ol>
 
 <h2>3.2 服务器要求、创建目录与上传服务端文件</h2>
-<p>准备一台海外 <strong>Ubuntu 20.04 / 22.04 / 24.04</strong> 服务器（自带 Python 3.8+ 与 <code>openssl</code>，零第三方 pip 依赖；程序默认监听 <code>0.0.0.0:8085</code>，由同机 Docker 中的 <strong>Nginx Proxy Manager</strong> 反代 443 端口，<strong>无需对公网开放 8085</strong>）。</p>
+<p>准备一台可正常连接 Gmail IMAP 服务的 <strong>Ubuntu 20.04 / 22.04 / 24.04</strong> 云服务器（如 AWS EC2；自带 Python 3.8+ 与 <code>openssl</code>，零第三方 pip 依赖；程序默认监听 <code>0.0.0.0:8085</code>，由同机 Docker 中的 <strong>Nginx Proxy Manager</strong> 反代 443 端口，<strong>无需对公网开放 8085</strong>）。</p>
 <div style="display:grid;grid-template-columns:1fr 142px;gap:12px;align-items:center;margin-bottom:6px;">
   <div>
     <p>通过 SSH / MobaXterm 以普通用户（如 <code>ubuntu</code>）登录 AWS 服务器，创建部署目录并赋予当前用户权限：</p>
@@ -1321,7 +1344,7 @@ python3 server.py --init-config --owner-account-id &lt;凭证②:你的阿里云
 <div class="callout warn">
   <div class="callout-title">必做：立即复制保存屏幕上打印的 vps_master_token（【凭证 ③】）</div>
   <p style="margin-bottom:0;">
-    上述命令执行成功后，终端会直接打印一行 <code>vps_master_token = xxxxxxxx...</code>（32 位随机串）。请<strong>立刻复制记下该值</strong>，第 4.2 节安装所有阿里云 VPS 镜像时将直接使用（若后续遗忘，可随时运行 <code>python3 /opt/eigen-otp/server.py --show-urls</code> 再次查看）。
+    上述命令执行成功后，终端会直接打印一行 <code>vps_master_token = xxxxxxxx...</code>（32 位随机串）。请<strong>立刻复制记下该值</strong>，第 4.2 节（本地 VMware 母盘）与第 5.2 节（阿里云 VPS 镜像）将共用此密钥（若后续遗忘，可随时运行 <code>python3 /opt/eigen-otp/server.py --show-urls</code> 再次查看）。
   </p>
 </div>
 <div class="fig-box">
@@ -1334,7 +1357,7 @@ python3 server.py --init-config --owner-account-id &lt;凭证②:你的阿里云
       <div><span class="t-prompt">ubuntu@aws:/opt/eigen-otp$</span> <span class="t-cmd">python3 server.py --init-config --owner-account-id 1234567890123456</span></div>
       <div class="t-ok">[OK] Generated config.json (Aliyun attestation enabled for 1234567890123456).</div>
       <div style="color:#94a3b8;">=== 统一安装密钥（所有阿里云 VPS 共用同一条安装命令，自动识别 Demo ID / Image ID）===</div>
-      <div class="t-hl"><span class="pin amber">3</span><strong>vps_master_token = AbCdEfGh12345678IjKlMnOpQrStUvWx</strong> &nbsp;← 立即复制保存【凭证 ③】供第 4.2 节使用</div>
+      <div class="t-hl"><span class="pin amber">3</span><strong>vps_master_token = AbCdEfGh12345678IjKlMnOpQrStUvWx</strong> &nbsp;← 立即复制保存【凭证 ③】供第 4.2 / 5.2 节共用</div>
       <div style="color:#94a3b8;">=== 各账号自动映射配置 === &nbsp; [vlab01]~[vlab04] demo_names: Eigen_Demo1 ~ Eigen_Demo4</div>
     </div>
   </div>
@@ -1387,17 +1410,22 @@ python3 server.py --init-config --owner-account-id &lt;凭证②:你的阿里云
     <tr>
       <td><code>vps_master_token</code></td>
       <td><code>&lt;凭证③:32位随机串&gt;</code></td>
-      <td>已由步骤 2 自动生成，本区域所有云端 VPS 共用该安装密钥</td>
+      <td>已由步骤 2 自动生成，<strong>本区域所有本地 VMware 母盘与阿里云 VPS 共用该安装密钥</strong></td>
+    </tr>
+    <tr style="background:#f0fdfa;">
+      <td><code>classroom_login_password</code></td>
+      <td>本地教室统一 Eigen 密码</td>
+      <td><strong>v3.3 新增（本地教室必填）</strong>：供本地 VMware 助手通过 <code>/api/classroom/pwd</code> 拉取零明文直填；后续改密只需改此行并重启服务</td>
     </tr>
     <tr>
       <td><code>accounts.vlab0X.email</code></td>
       <td><code>your-lab+vlab0X@gmail.com</code></td>
-      <td><strong>必填修改</strong>：替换为各席位实际注册 Eigen 的 Gmail 别名</td>
+      <td><strong>必填修改</strong>：替换为阿里云各席位实际注册 Eigen 的 Gmail 别名</td>
     </tr>
     <tr>
       <td><code>accounts.vlab0X.login_password</code></td>
       <td>对应席位 Eigen 密码</td>
-      <td><strong>必填修改</strong>：仅存 AWS 云端，验签后动态下发至 VPS 内存</td>
+      <td><strong>必填修改</strong>：仅存 AWS 云端，验签后动态下发至 VPS 内存并零剪贴板直填</td>
     </tr>
     <tr>
       <td><code>accounts.vlab0X.demo_names</code></td>
@@ -1407,15 +1435,18 @@ python3 server.py --init-config --owner-account-id &lt;凭证②:你的阿里云
   </tbody>
 </table>
 
-<h2>3.4 自检与配置 systemd 开机常驻</h2>
-<pre><code><span class="cmd-comment"># 1. 自检 OpenSSL 与 Gmail IMAP 登录（需看到两个 [OK]）</span>
+<h2>3.4 自检、配置 systemd 开机常驻与日常重启</h2>
+<pre><code><span class="cmd-comment"># 1. 校验 config.json 语法（防多/少逗号）并自检 OpenSSL 与 Gmail IMAP 登录（需看到两个 [OK]）</span>
+python3 -m json.tool /opt/eigen-otp/config.json &gt; /dev/null &amp;&amp; echo "JSON OK"
 python3 /opt/eigen-otp/server.py --test-imap --config /opt/eigen-otp/config.json
-<span class="cmd-comment"># 2. 注册并启动后台常驻服务（自动适配当前登录用户名）</span>
+<span class="cmd-comment"># 2. 首次部署：注册并启动后台常驻服务（自动适配当前登录用户名）</span>
 sudo chown -R $(whoami):$(whoami) /opt/eigen-otp
 sed -i "s/^User=.*/User=$(whoami)/" /opt/eigen-otp/eigen-otp.service
 sudo cp /opt/eigen-otp/eigen-otp.service /etc/systemd/system/eigen-otp.service
 sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now eigen-otp
-<span class="cmd-comment"># 3. 验证服务运行状态、本机健康检查，并查看宿主机内网 IP（下一步 NPM 使用）</span>
+<span class="cmd-comment"># 3. 后续更新 config.json（如修改教室/VPS 密码）或覆盖新版 server.py 后，执行重启使其生效：</span>
+sudo systemctl restart eigen-otp
+<span class="cmd-comment"># 4. 验证服务运行状态、本机健康检查，并查看宿主机内网 IP（下一步 NPM 使用）</span>
 sudo systemctl status eigen-otp --no-pager
 curl -s http://127.0.0.1:8085/health; echo
 hostname -I   <span class="cmd-comment"># 记下输出的第一个内网 IP（如 172.xx.xx.xx）</span></code></pre>
@@ -1468,7 +1499,7 @@ hostname -I   <span class="cmd-comment"># 记下输出的第一个内网 IP（�
 </div>
 
 <h2>3.6 服务端上线验收</h2>
-<p>在任意浏览器打开 <code>https://&lt;凭证④:你的HTTPS域名&gt;/health</code>，确认返回如下 JSON 且 3 个关键字段均为 <code>true</code>，即表示 HTTPS 域名、反代与 Gmail IMAP 监听全部就绪，可进入第 4 章配置阿里云实验镜像：</p>
+<p>在任意浏览器打开 <code>https://&lt;凭证④:你的HTTPS域名&gt;/health</code>，确认返回如下 JSON 且 3 个关键字段均为 <code>true</code>（同时可检查 <code>sudo journalctl -u eigen-otp -n 10</code> 确认日志显示 <code>classroom_pwd=enabled</code>），即表示云端中枢全部就绪，可分别进入 <strong>第 4 章（本地 VMware）</strong> 与 <strong>第 5 章（阿里云 VPS）</strong> 部署客户端：</p>
 <div class="fig-box" style="padding:8px 10px;">
   <div class="term-win">
     <div class="term-bar"><span><span class="pin green">✓</span> 浏览器外网健康检查：<code>https://&lt;凭证④:你的HTTPS域名&gt;/health</code></span><span class="t-ok">HTTP 200 OK</span></div>
@@ -1479,49 +1510,115 @@ hostname -I   <span class="cmd-comment"># 记下输出的第一个内网 IP（�
   <div class="fig-cap">图 3-6：外网 HTTPS 域名健康检查正常返回示意</div>
 </div>
 
-<!-- ==================== CHAPTER 4 ==================== -->
-<h1 class="section-break"><span class="sec-num">第 4 章</span> 阿里云 Windows 实验镜像配置与安装 SOP</h1>
+<!-- ==================== CHAPTER 4 (NEW STANDALONE: LOCAL CLASSROOM VMWARE) ==================== -->
+<h1 class="section-break"><span class="sec-num">第 4 章</span> 本地教室 VMware 统一母盘「零明文填密」部署 SOP</h1>
 
-<h2>4.1 必做前提：Eigen 镜像首次登录预处理</h2>
+<h2>4.1 本地教室部署架构与核心特性</h2>
+<p>
+  面向 SITRAIN 线下本地教室 VMware 教学环境，v3.3 提供与阿里云实验台同源的轻量级密码助手 <code>EigenClassroomHelper_v3.3.exe</code>（25 KB），实现全区域单母盘标准化部署与密码集中保护：
+</p>
+<div class="grid-3">
+  <div class="mini-card">
+    <h4><span class="badge teal">特性 1</span> 单母盘标准化部署</h4>
+    <p>各区域本地教室仅需维护 <strong>1 份通用 VMware 母盘</strong>；助手在系统后台静默常驻，仅在启动 Eigen 时自动浮现，对其他课程软件零干扰。</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">特性 2</span> 本地零落盘、云端统一改密</h4>
+    <p>教室统一的 Eigen 密码仅托管于 AWS 的 <code>classroom_login_password</code>；后续定期轮换密码只需修改 AWS 一行配置并重启服务，<strong>无需重做母盘</strong>。</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">特性 3</span> 零剪贴板直填防明文泄露</h4>
+    <p>客户端从 AWS 实时拉取密码至瞬时内存，通过 UI Automation 直接注入 <code>EigenEngineeringAgent</code> 密码框并提交，<strong>绝不写入剪贴板</strong>。</p>
+  </div>
+</div>
+
+<h2>4.2 一键隐藏安装、原地升级与卸载 SOP（VMware 虚拟机内执行）</h2>
+<p>
+  确认第 3 章 AWS 服务端 <code>config.json</code> 已填入 <code>classroom_login_password</code> 并重启生效后，将 <code>classroom-client/</code> 目录中的 <strong>2 个文件</strong>（<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenClassroomHelper_v3.3.exe"><code>EigenClassroomHelper_v3.3.exe</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_classroom.ps1"><code>install_classroom.ps1</code></a>）临时拷入唯一 VMware 母盘的 <code>C:\Temp\</code>，以<strong>管理员身份</strong>打开 PowerShell 运行（与阿里云共用同一域名与同一 Master Token）：
+</p>
+<pre><code>cd C:\Temp
+<span class="cmd-comment"># 1. 全新安装 / 卸载后重装（必须同时传入域名与 MasterToken）：</span>
+powershell -ExecutionPolicy Bypass -File .\install_classroom.ps1 -ServerUrl "https://&lt;凭证④:你的HTTPS域名&gt;" -MasterToken "&lt;凭证③:vps_master_token&gt;"
+
+<span class="cmd-comment"># 2. 如已安装过一次且未卸载，后续更新了新版 exe 后可直接原地升级（自动沿用原配置）：</span>
+powershell -ExecutionPolicy Bypass -File .\install_classroom.ps1 -UpgradeInPlace
+
+<span class="cmd-comment"># 3. 如需彻底卸载（停止后台进程、删除开机自启任务与隐藏配置目录）：</span>
+powershell -ExecutionPolicy Bypass -File .\uninstall_classroom.ps1</code></pre>
+<p>
+  看到绿色 <code>[OK] Installed and started successfully!</code> 即完成隐藏部署：程序静默安装至隐藏目录 <code>C:\ProgramData\SiemensClassroomHelper\schhelper.exe</code>，并注册开机自启计划任务 <code>SiemensClassroomSessionHelper</code>（此后每次开机/重启永久自动后台启动，本地仅保存域名与 Token，<strong>绝不保存任何 Eigen 密码</strong>）。如需彻底卸载，管理员 PowerShell 运行 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_classroom.ps1"><code>uninstall_classroom.ps1</code></a> 即可。
+</p>
+
+<h2>4.3 学员端极简交互与零明文防拷验收</h2>
+<div class="fig-box" style="padding:8px 10px;">
+  <img class="real-img" src="assets/s14_classroom_helper.png" alt="本地教室 VMware 极简密码助手高清界面" style="max-width:348px;margin:0 auto;">
+  <div class="fig-cap">图 4-1：本地教室 VMware 内部极简密码助手（EigenClassroomHelper_v3.3.exe）高清界面 — 仅保护密码、零剪贴板直填</div>
+</div>
+
+<ol style="font-size:9pt;">
+  <li><strong>无打扰自动浮现</strong>：平时上非 Eigen 课程时完全隐身；当学员打开「Eigen工程智能体」（<code>EigenEngineeringAgent</code>）时，右下角自动浮出极简密码卡片（不显示邮箱、不显示验证码）。</li>
+  <li><strong>零剪贴板直填</strong>：学员输入老师分配的教室别名邮箱（如 <code>your-lab+05@gmail.com</code>）点「继续」进入密码页后，点击青色 <strong>「自动填密」</strong>——助手实时从 AWS 拉取密码到瞬时内存，经 Windows UI Automation 校验目标为 <code>EigenEngineeringAgent</code> 的 <code>IsPassword == true</code> 掩码框后直接注入并回车提交，<strong>用完即刻清零内存、绝不写入剪贴板</strong>。</li>
+  <li><strong>收码与智能收起</strong>：随后由对应教室负责讲师通过企业邮箱（第 2 章过滤器自动转发）提供 6 位验证码完成登录；卡片<strong>不会超时自动消失</strong>，仅在点右上角 <code>×</code> 或关闭 Eigen 时收起（随时按 <strong><code>Ctrl + Alt + E</code></strong> 可呼出/收起）。</li>
+</ol>
+
+<h2>4.4 本地教室 VMware 母盘封存前验收清单</h2>
+<ul class="checklist">
+  <li>按 <code>Ctrl + Alt + E</code> 呼出极简卡片，打开 <code>EigenEngineeringAgent</code> 进入密码页点 <strong>「自动填密」</strong>，确认自动填入跳转，且打开记事本按 <code>Ctrl + V</code> <strong>粘不出任何密码明文</strong>。</li>
+  <li>关闭 <code>EigenEngineeringAgent</code>，确认右下角小卡片随之自动收起；重启一次虚拟机确认后台 <code>schhelper.exe</code> 自动拉起。</li>
+  <li><strong>彻底删除 <code>C:\Temp</code> 临时安装包目录</strong>并清空回收站，再关机封存母盘分发至各教室教学 PC。</li>
+  <li><strong>VMware 环境建议配置</strong>：虚拟机网络优先选 <strong>NAT 模式</strong>复用宿主机网络；并在 VMware Tools 选项中勾选<strong>「将客户机时间与主机同步」</strong>，避免快照恢复后系统时钟偏差导致登录校验失败。</li>
+</ul>
+
+<!-- ==================== CHAPTER 5 (FORMERLY CHAPTER 4: ALIYUN REMOTELAB) ==================== -->
+<h1 class="section-break"><span class="sec-num">第 5 章</span> 阿里云 Windows 实验镜像配置与安装 SOP</h1>
+
+<h2>5.1 必做前提：Eigen 镜像首次登录预处理</h2>
 <div class="callout danger">
   <div class="callout-title">关键机制提醒（影响能否使用邮件验证码）</div>
   <p style="margin-bottom:0;">
     Siemens ID 在一台全新设备/镜像上<strong>首次</strong>登录某个账号时，默认只允许「其他身份验证应用 (Authenticator)」或「恢复代码」，不提供电子邮件验证。因此制作 <code>vlab01</code>～<code>vlab04</code> 四个镜像时，<strong>必须按以下顺序预处理</strong>：<br>
-    <strong>①</strong> 在对应镜像中打开 Eigen，使用对应席位邮箱（<code>&lt;你的主邮箱&gt;+vlab0X@gmail.com</code>）登录并完成一次 Authenticator 验证 → <strong>②</strong> 登录成功进入主界面后按 <strong>图 4-1</strong> 点击 <strong>「退出登录」</strong> → <strong>③</strong> 再按 4.2 节安装本登录助手并保存阿里云镜像。<br>
+    <strong>①</strong> 在对应镜像中打开 Eigen，使用对应席位邮箱（<code>&lt;你的主邮箱&gt;+vlab0X@gmail.com</code>）登录并完成一次 Authenticator 验证 → <strong>②</strong> 登录成功进入主界面后按 <strong>图 5-1</strong> 点击 <strong>「退出登录」</strong> → <strong>③</strong> 再按 5.2 节安装本登录助手并保存阿里云镜像。<br>
     此后每次还原镜像启动，登录该账号时即可点击「尝试其他方法 → 电子邮件」触发邮件验证码。
   </p>
 </div>
 <div class="fig-box">
-  <img class="real-img" src="assets/s11_eigen_logoff.png" alt="Eigen 退出登录操作路径实拍" style="max-height:260px;width:auto;margin:0 auto;">
-  <div class="fig-cap">图 4-1：Eigen 首次验证成功后的「退出登录」路径实拍（① 左下角齿轮设置 → ② 个人资料和许可证 → ③ 退出登录）</div>
+  <img class="real-img" src="assets/s11_eigen_logoff.png" alt="Eigen 退出登录操作路径实拍" style="max-height:255px;width:auto;margin:0 auto;">
+  <div class="fig-cap">图 5-1：Eigen 首次验证成功后的「退出登录」路径实拍（① 左下角齿轮设置 → ② 个人资料和许可证 → ③ 退出登录）</div>
 </div>
 
-<h2>4.2 一键统一隐藏安装步骤（每台镜像命令完全相同）</h2>
-<p>将 <code>vps-client/</code> 目录中的 <strong>2 个文件</strong>（<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_vps.ps1"><code>install_vps.ps1</code></a>）临时拷入阿里云 VPS（例如 <code>C:\Temp\</code>），以<strong>管理员身份</strong>打开 PowerShell，填入 <strong>第 3.5 节配置的 HTTPS 域名（【凭证 ④】）</strong> 与 <strong>第 3.3 节记下的 <code>vps_master_token</code>（【凭证 ③】）</strong> 并执行：</p>
+<h2>5.2 一键统一隐藏安装、原地升级与卸载步骤（每台镜像命令完全相同）</h2>
+<p>将 <code>vps-client/</code> 目录中的 <strong>2 个文件</strong>（<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_vps.ps1"><code>install_vps.ps1</code></a>）临时拷入阿里云 VPS（例如 <code>C:\Temp\</code>），以<strong>管理员身份</strong>打开 PowerShell，填入 <strong>第 3.5 节 HTTPS 域名（【凭证 ④】）</strong> 与 <strong>第 3.3 节 <code>vps_master_token</code>（【凭证 ③】）</strong> 并执行：</p>
 <pre><code>cd C:\Temp
-powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -ServerUrl "https://&lt;凭证④:你的HTTPS域名&gt;" -MasterToken "&lt;凭证③:vps_master_token&gt;"</code></pre>
-<p>脚本执行完毕看到绿色 <code>[OK] Installed and started successfully!</code> 即表示已完成隐藏部署（程序与配置写入隐藏目录 <code>C:\ProgramData\SiemensVLabHelper\</code>、注册系统登录自启计划任务 <code>SiemensVLabSessionHelper</code>，并已在当前桌面后台启动，本地不保存任何密码）。</p>
+<span class="cmd-comment"># 1. 全新安装 / 卸载后重装（必须同时传入域名与 MasterToken）：</span>
+powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -ServerUrl "https://&lt;凭证④:你的HTTPS域名&gt;" -MasterToken "&lt;凭证③:vps_master_token&gt;"
 
-<h2>4.3 学员端交互界面与防呆流程</h2>
+<span class="cmd-comment"># 2. 如已安装过一次且未卸载，后续更新了新版 exe 后可直接原地升级（自动沿用原配置）：</span>
+powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -UpgradeInPlace
+
+<span class="cmd-comment"># 3. 如需彻底卸载（停止后台进程、删除开机自启任务与隐藏配置目录）：</span>
+powershell -ExecutionPolicy Bypass -File .\uninstall_vps.ps1</code></pre>
+<p>脚本执行完毕看到绿色 <code>[OK] Installed and started successfully!</code> 即表示已完成隐藏部署（程序与配置写入隐藏目录 <code>C:\ProgramData\SiemensVLabHelper\svlhelper.exe</code>、注册开机自启计划任务 <code>SiemensVLabSessionHelper</code>，本地不保存任何密码）。</p>
+
+<h2>5.3 学员端交互界面与防呆流程</h2>
 <div class="fig-box" style="padding:7px 10px;">
   <div class="eigen-pair">
     <div class="eigen-shot" style="max-width:262px;">
-      <img src="assets/s13_wait.png" alt="登录助手等待触发状态实拍">
+      <img src="assets/s13_wait.png" alt="登录助手等待触发状态高清界面">
       <div class="eigen-shot-lbl" style="font-size:7.6pt;"><span class="pin">1</span> 自动浮出：复制邮箱与零明文自动填密</div>
     </div>
     <div class="eigen-arrow">➜</div>
     <div class="eigen-shot" style="max-width:262px;">
-      <img src="assets/s13_otp.png" alt="登录助手收到6位验证码实拍">
+      <img src="assets/s13_otp.png" alt="登录助手收到6位验证码高清界面">
       <div class="eigen-shot-lbl" style="font-size:7.6pt;"><span class="pin green">2</span> 2～10 秒自动弹码（大字号手输）</div>
     </div>
   </div>
-  <div class="fig-cap">图 4-2：EigenVLabHelper_v3.3.exe 真实运行界面实拍对比（等待态 ➜ 收码态，邮箱已脱敏）</div>
+  <div class="fig-cap">图 5-2：EigenVLabHelper_v3.3.exe 高清运行界面对比（等待态 ➜ 收码态，邮箱已脱敏）</div>
 </div>
 
 <ol style="font-size:9pt;">
   <li><strong>启动感知</strong>：学员打开「Eigen工程智能体」（进程名 <code>EigenEngineeringAgent</code>）后，右下角自动浮出登录助手卡片（不抢焦点、顶部可拖动）。</li>
-  <li><strong>邮箱复制 + 零明文自动填密</strong>：点「复制邮箱」粘贴进 Eigen 进入密码页，再点「自动填密」直接向 Eigen 密码框注入并提交（全程不经过剪贴板，彻底防止粘贴泄露明文）。</li>
-  <li><strong>防呆引导</strong>：卡片琥珀色提示条引导学员在 Eigen 中依次点击<strong>「尝试其他方法」→「电子邮件」</strong>以触发西门子发码（见 <strong>图 4-3</strong> 实拍指引）。</li>
+  <li><strong>邮箱复制 + 零明文自动填密</strong>：点「复制邮箱」粘贴进 Eigen 进入密码页，再点青色 <strong>「自动填密」</strong> 直接向 Eigen 密码框注入并提交（全程不经过剪贴板，彻底防止粘贴记事本泄露明文）。</li>
+  <li><strong>防呆引导</strong>：卡片琥珀色提示条引导学员在 Eigen 中依次点击<strong>「尝试其他方法」→「电子邮件」</strong>以触发西门子发码（见 <strong>图 5-3</strong> 实拍指引）。</li>
   <li><strong>实时弹码手输</strong>：2～10 秒内卡片青色边框闪烁并显示大字号分组 6 位数字与精确到达时间，学员直接手输入 Eigen 即可。</li>
   <li><strong>智能收起（不超时自动消失）</strong>：打开 Eigen 自动弹出并常驻右下角，仅在手动点「收起 ×」或关闭 Eigen 时收起；随时按 <strong><code>Ctrl + Alt + E</code></strong> 可呼出/收起。</li>
 </ol>
@@ -1538,53 +1635,22 @@ powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -ServerUrl "https://&
       <div class="eigen-shot-lbl" style="font-size:7.6pt;"><span class="pin">2</span> 选「电子邮件」触发发码</div>
     </div>
   </div>
-  <div class="fig-cap">图 4-3：Eigen Engineering Agent 界面实拍指引 — 触发邮件验证码的两步操作（客户端已内置文字防呆提示）</div>
+  <div class="fig-cap">图 5-3：Eigen Engineering Agent 界面实拍指引 — 触发邮件验证码的两步操作（客户端已内置文字防呆提示）</div>
 </div>
 
-<h2>4.4 保存阿里云镜像前必做验收清单</h2>
+<h2>5.4 保存阿里云镜像前必做验收清单</h2>
 <ul class="checklist">
   <li>按 <code>Ctrl + Alt + E</code> 呼出卡片，确认右上角绿色显示 <strong><code>● 安全就绪</code></strong>，左上角显示正确席位（如 <code>Eigen_vlab01</code>）。</li>
-  <li>关闭再重新打开一次「Eigen工程智能体」，确认右下角<strong>自动弹出卡片</strong>。</li>
-  <li>点「复制邮箱」进入 Eigen 密码页后点击青色 <strong>「自动填密」</strong>（确认密码直接注入提交且记事本 <code>Ctrl + V</code> 粘不出明文），点击「尝试其他方法 → 电子邮件」，实测 2～10 秒弹出 6 位验证码并登录成功，随后<strong>退出登录 (Log off)</strong>。</li>
+  <li>关闭再重新打开一次「Eigen工程智能体」，确认右下角<strong>自动弹出卡片</strong>且关闭 Eigen 时自动收起。</li>
+  <li>点「复制邮箱」进入 Eigen 密码页后点击青色 <strong>「自动填密」</strong>（确认直接注入提交且记事本 <code>Ctrl + V</code> 粘不出明文），点击「尝试其他方法 → 电子邮件」，实测 2～10 秒弹出 6 位验证码并登录成功，随后<strong>退出登录 (Log off)</strong>。</li>
   <li><strong>彻底删除临时目录 <code>C:\Temp</code></strong>（确保桌面与磁盘无安装包残留），清空回收站。</li>
   <li>关机并在阿里云控制台创建自定义镜像；随后通过西门子 RemoteLab 平台预约测试一次全流程还原启动。</li>
 </ul>
 
-<h2 class="section-break">4.5 本地教室 VMware 统一母盘「零明文自动填密」部署（classroom-client）</h2>
-<p>
-  面向线下北京/上海等本地教室场景，为兼顾<strong>「全教室只维护 1 份统一 VMware 母盘、非 Eigen 课程零打扰、且学员绝对看不到统一登录密码明文」</strong>，v3.3 新增了与阿里云同源的轻量级教室密码助手 <code>EigenClassroomHelper_v3.3.exe</code>（25 KB）：
-</p>
-<ul>
-  <li><strong>单母盘免加密、跨课程零影响</strong>：不对 VMware 镜像本身加密，常规 5 天课程前 4 天半照常双击 VMware Player 开机使用；仅在第 5 天打开 <code>EigenEngineeringAgent</code> 时自动在右下角浮出极简密码卡片（不显示邮箱与验证码，邮箱继续由教室按 <code>+01~+26</code> 分配，验证码走第 2 章 Gmail 自动转发给各教室讲师）。</li>
-  <li><strong>复用同一台 AWS 与同一个 MasterToken</strong>：无需多开服务或端口，只需在 AWS 的 <code>/opt/eigen-otp/config.json</code> 中增加一行统一密码：
-    <pre style="margin:5px 0 4px 0;"><code>"classroom_login_password": "你的本地教室统一Eigen密码",</code></pre>
-    保存后执行 <code>sudo systemctl restart eigen-otp</code> 即可；以后全教室定期轮换密码，仅改 AWS 这一行即刻全局生效。
-  </li>
-  <li><strong>VMware 虚拟机内一键隐藏安装（与阿里云完全一致）</strong>：将 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenClassroomHelper_v3.3.exe"><code>EigenClassroomHelper_v3.3.exe</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_classroom.ps1"><code>install_classroom.ps1</code></a> 拷入唯一母盘的 <code>C:\Temp\</code>，管理员 PowerShell 运行：
-    <pre style="margin:5px 0 4px 0;"><code>cd C:\Temp
-powershell -ExecutionPolicy Bypass -File .\install_classroom.ps1 -ServerUrl "https://&lt;凭证④:你的HTTPS域名&gt;" -MasterToken "&lt;凭证③:vps_master_token&gt;"</code></pre>
-    安装完成后按黄色提示<strong>删除 <code>C:\Temp</code></strong>（已有旧版升级可直接加 <code>-UpgradeInPlace</code>），关机即可将这份唯一母盘分发至任意流动教室 PC。
-  </li>
-</ul>
+<!-- ==================== CHAPTER 6 (FORMERLY CHAPTER 5) ==================== -->
+<h1 class="section-break"><span class="sec-num">第 6 章</span> 跨区域复用、服务器迁移与团队独立建环指南</h1>
 
-<div class="fig-box" style="padding:8px 10px;">
-  <img class="real-img" src="assets/s14_classroom_helper.png" alt="本地教室 VMware 极简密码助手实拍" style="max-width:340px;margin:0 auto;">
-  <div class="fig-cap">图 4-4：本地教室 VMware 内部极简密码助手（EigenClassroomHelper_v3.3.exe）真实运行界面 — 零剪贴板自动填密</div>
-</div>
-
-<div class="callout info">
-  <div class="callout-title">本地教室 VMware 运维最佳实践补充</div>
-  <ul style="margin-bottom:0;">
-    <li><strong>防撞号</strong>：配 13 张可复用编号卡片（北京 <code>+01~+13</code>、上海 <code>+14~+26</code>）随堂发到桌面，替代口头顺号分配；</li>
-    <li><strong>防时间漂移与断网</strong>：VMware 网络优先选 <strong>NAT 模式</strong>，并在 VMware Tools 中勾选<strong>「将客户机时间与主机同步」</strong>，避免快照恢复后系统时钟漂移导致 Siemens ID 证书报错；</li>
-    <li><strong>防拷贝兜底</strong>：Eigen 本身强依赖教师邮箱二次验证且登录后 12 小时自动注销；配合零剪贴板直填（绝不写剪贴板、绝不落盘密码），即使镜像被带走也无法获取密码明文或长期使用。</li>
-  </ul>
-</div>
-
-<!-- ==================== CHAPTER 5 ==================== -->
-<h1 class="section-break"><span class="sec-num">第 5 章</span> 跨区域复用、服务器迁移与团队独立建环指南</h1>
-
-<h2>5.1 两种运维场景的文件分发与操作对比</h2>
+<h2>6.1 两种运维场景的文件分发与操作对比</h2>
 <p>请严格区分以下两种运维场景，<strong>切勿把包含本区域真实密码的 <code>config.json</code> 发给其他团队或上传至公共代码仓库</strong>：</p>
 
 <table class="data">
@@ -1597,72 +1663,73 @@ powershell -ExecutionPolicy Bypass -File .\install_classroom.ps1 -ServerUrl "htt
   </thead>
   <tbody>
     <tr>
-      <td><strong>场景一：<br>本区域更换 AWS 服务器迁移</strong><br><span class="badge teal">沿用现有 VPS 镜像</span></td>
+      <td><strong>场景一：<br>本区域更换 AWS 服务器迁移</strong><br><span class="badge teal">沿用现有双端镜像</span></td>
       <td><strong>3 个文件</strong>：<br>1. <code>server.py</code><br>2. <code>eigen-otp.service</code><br>3. 本区域私密备份的 <code>config.json</code></td>
       <td>
         1. 将这 3 个文件直接上传至新 AWS Ubuntu 的 <code>/opt/eigen-otp/</code> 并启动 <code>systemd</code>；<br>
         2. 在新服务器 NPM 配置同一中转域名指向 <code>8085</code>，DNS A 记录改指新服务器 IP；<br>
-        3. <strong>已有阿里云 VPS 镜像完全不用重做</strong>，重启后自动无缝连回新服务器！
+        3. <strong>已有本地 VMware 母盘与阿里云 VPS 镜像均完全不用重做</strong>，自动无缝连回新服务器！
       </td>
     </tr>
     <tr>
       <td><strong>场景二：<br>其他区域 SITRAIN 同事独立搭建新环境</strong><br><span class="badge red">严禁外发 config.json</span></td>
-      <td><strong>仅发无密部署文件</strong>：<br>1. <code>server.py</code> &amp; <code>eigen-otp.service</code><br>2. <code>EigenVLabHelper_v3.3.exe</code> &amp; <code>install_vps.ps1</code><br>3. （可选本地教室）<code>EigenClassroomHelper_v3.3.exe</code> &amp; <code>install_classroom.ps1</code></td>
+      <td><strong>仅发无密部署包</strong>（<code>Eigen_Deploy_Kit_v3.3.zip</code>）：<br>1. <code>server/</code>（2 文件）<br>2. <code>vps-client/</code>（3 文件）<br>3. <code>classroom-client/</code>（3 文件）</td>
       <td>
-        1. 若仅用于<strong>本地教室</strong>，同事准备本区域 Gmail 主邮箱，按本手册 <strong>第 2.1～2.2 节</strong> 即可完成上线；<br>
-        2. 若同时部署<strong>远程云端实验室</strong>，再准备海外 Ubuntu 服务器与专属 HTTPS 域名，按 <strong>第 2 章 → 第 3 章 → 第 4 章</strong> 顺序独立部署，自动生成全新的 <code>config.json</code> 与 <code>vps_master_token</code>，与原区域完全隔离。
+        1. 准备本区域主 Gmail 与可正常接收 Gmail 邮件的 Ubuntu 云服务器 + HTTPS 域名；<br>
+        2. 按 <strong>第 2 章（Gmail）→ 第 3 章（AWS 中枢）</strong> 顺序独立初始化，自动生成全新的 <code>config.json</code> 与 <code>vps_master_token</code>，与原区域完全隔离；<br>
+        3. 再按需分别执行 <strong>第 4 章（本地 VMware）</strong> 与 <strong>第 5 章（阿里云 VPS）</strong> 部署客户端即可。
       </td>
     </tr>
   </tbody>
 </table>
 
-<h2>5.2 灾备迁移与密钥安全管理规范</h2>
+<h2>6.2 灾备迁移与密钥安全管理规范</h2>
 <div class="callout info">
   <div class="callout-title">日常备份与应急换服 checklist</div>
   <ul style="margin-bottom:0;">
-    <li><strong>定期备份唯一有状态文件</strong>：整套云端服务只有 <code>/opt/eigen-otp/config.json</code> 包含密码与密钥；每次修改密码或扩容新席位后，建议立即通过 MobaXterm 下载副本保存至管理员加密盘或密码管理器。</li>
-    <li><strong>无缝换服关键</strong>：只要新 AWS 服务器沿用备份的 <code>config.json</code> 且 DNS 将同一中转域名指向新 IP，所有已封好的阿里云实验镜像无需任何修改，几分钟内即可恢复服务。</li>
-    <li><strong>若更换中转域名</strong>：在实验镜像中重新执行一次第 4.2 节安装命令（填入新域名）并重新创建镜像即可。</li>
+    <li><strong>定期备份唯一有状态文件</strong>：整套云端与本地密码托管只有 <code>/opt/eigen-otp/config.json</code> 包含密码与密钥；每次修改密码或扩容新席位后，建议立即通过 MobaXterm 下载副本保存至管理员加密盘或密码管理器。</li>
+    <li><strong>无缝换服关键</strong>：只要新 AWS 服务器沿用备份的 <code>config.json</code> 且 DNS 将同一中转域名指向新 IP，所有已封好的本地 VMware 母盘与阿里云实验镜像无需任何修改，几分钟内即可恢复服务。</li>
+    <li><strong>若更换中转域名</strong>：在对应镜像中重新执行一次第 4.2 节 / 第 5.2 节安装命令（填入新域名）并重新封存镜像即可。</li>
     <li><strong>跨区域隔离原则</strong>：各区域独立环境均应通过 <code>--init-config</code> 生成独立的 <code>vps_master_token</code> 与独立的 <code>aliyun_owner_account_ids</code>，实现区域间账号与权限完全隔离。</li>
   </ul>
 </div>
 
-<!-- ==================== CHAPTER 6 ==================== -->
-<h1 class="section-break"><span class="sec-num">第 6 章</span> 日常运维、扩容与故障排查手册</h1>
+<!-- ==================== CHAPTER 7 (FORMERLY CHAPTER 6) ==================== -->
+<h1 class="section-break"><span class="sec-num">第 7 章</span> 日常运维、密码轮换、扩容与故障排查手册</h1>
 
-<h2>6.1 高频日常运维命令速查（AWS 终端）</h2>
-<pre><code><span class="cmd-comment"># 查看当前 Master Token 与各席位 Demo / Image ID 映射关系</span>
+<h2>7.1 高频日常运维命令速查（AWS 终端）</h2>
+<pre><code><span class="cmd-comment"># 校验 config.json 语法（修改密码后必跑，避免多/少逗号导致 502）</span>
+python3 -m json.tool /opt/eigen-otp/config.json &gt; /dev/null &amp;&amp; echo "JSON OK"
+
+<span class="cmd-comment"># 查看当前 Master Token 与各席位 Demo / Image ID 映射关系</span>
 python3 /opt/eigen-otp/server.py --show-urls --config /opt/eigen-otp/config.json
 
-<span class="cmd-comment"># 实时追踪收码与阿里云验签日志（排查问题首选，按 Ctrl+C 退出查看）</span>
+<span class="cmd-comment"># 实时追踪收码、教室取密与阿里云验签日志（按 Ctrl+C 退出查看）</span>
 sudo journalctl -u eigen-otp -f
 
-<span class="cmd-comment"># 查看最近 50 行运行日志</span>
-sudo journalctl -u eigen-otp -n 50 --no-pager
-
-<span class="cmd-comment"># 修改 config.json 后使新配置生效</span>
-sudo systemctl restart eigen-otp</code></pre>
+<span class="cmd-comment"># 修改 config.json 后使新配置生效并快速自检</span>
+sudo systemctl restart eigen-otp &amp;&amp; curl -s http://127.0.0.1:8085/health; echo</code></pre>
 
 <div class="grid-2">
   <div class="mini-card">
-    <h4>操作 1：修改某个席位的 Eigen 登录密码</h4>
-    <p><strong>无需重做阿里云镜像！</strong>只需在 AWS 上 <code>nano /opt/eigen-otp/config.json</code> 修改对应 <code>vlab0X</code> 的 <code>login_password</code>，然后执行 <code>sudo systemctl restart eigen-otp</code>，所有 VPS 几秒内自动同步新密码。</p>
+    <h4>操作 1：统一修改本地教室或云端席位密码</h4>
+    <p><strong>本地 VMware 母盘与阿里云镜像均无需重做！</strong>只需在 AWS 上 <code>nano /opt/eigen-otp/config.json</code> 修改 <code>classroom_login_password</code>（本地全教室统一密码）或对应 <code>vlab0X.login_password</code>，校验 JSON 并重启 <code>eigen-otp</code>，全端瞬间生效。</p>
   </div>
   <div class="mini-card">
-    <h4>操作 2：扩容新席位（如新增 <code>vlab05</code>）</h4>
-    <p>1. 在 AWS <code>config.json</code> 的 <code>accounts</code> 下复制增加 <code>vlab05</code>（填入邮箱别名、随机 token、密码与 <code>"demo_names": ["Eigen_Demo5"]</code>），重启服务；<br>2. 新 VPS 镜像执行<strong>第 4.2 节完全相同的安装命令</strong>即可。</p>
+    <h4>操作 2：扩容阿里云新席位（如新增 <code>vlab05</code>）</h4>
+    <p>1. 在 AWS <code>config.json</code> 的 <code>accounts</code> 下复制增加 <code>vlab05</code>（填入邮箱别名、随机 token、密码与 <code>"demo_names": ["Eigen_Demo5"]</code>），重启服务；<br>2. 新 VPS 镜像执行<strong>第 5.2 节完全相同的安装命令</strong>即可。</p>
   </div>
   <div class="mini-card">
-    <h4>操作 3：无预约状态下临时开机自测</h4>
+    <h4>操作 3：无预约状态下临时开机自测阿里云镜像</h4>
     <p>若直接从阿里云控制台开测试机（无西门子预约，<code>GetUserInfo</code> 返回空），可查出该镜像的 <code>image-id</code>（如 <code>m-2ze...</code>）填入 AWS 对应席位的 <code>image_ids</code> 数组并重启服务，即可自动匹配。</p>
   </div>
   <div class="mini-card">
-    <h4>操作 4：在 VPS 上卸载客户端</h4>
-    <p>管理员 PowerShell 运行 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a>，或手工执行停止 <code>svlhelper</code> 进程、删除计划任务 <code>SiemensVLabSessionHelper</code> 并删除 <code>C:\ProgramData\SiemensVLabHelper</code>。</p>
+    <h4>操作 4：卸载客户端（云端 / 本地教室）</h4>
+    <p>阿里云 VPS 管理员 PowerShell 运行 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a>；本地 VMware 虚拟机运行 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_classroom.ps1"><code>uninstall_classroom.ps1</code></a>（注意：卸载后重装必须重新传入 <code>-ServerUrl</code>）。</p>
   </div>
 </div>
 
-<h2>6.2 常见故障排查速查表</h2>
+<h2>7.2 常见故障排查速查表</h2>
 <table class="data">
   <thead>
     <tr>
@@ -1673,9 +1740,19 @@ sudo systemctl restart eigen-otp</code></pre>
   </thead>
   <tbody>
     <tr>
-      <td>SFTP 上传报 <code>Permission denied</code></td>
-      <td>创建目录时在 <code>root</code> 身份下，目录归属 <code>root</code>，而 SFTP 是普通用户。</td>
-      <td>终端执行 <code>sudo chown -R $(whoami):$(whoami) /opt/eigen-otp</code> 后重传。</td>
+      <td>点击「自动填密」报 <code>HTTP 502</code></td>
+      <td>① 修改 <code>config.json</code> 时多/少逗号导致 <code>eigen-otp</code> 启动失败；② <code>ufw</code> 拦截了 Docker 访问宿主机 8085。</td>
+      <td>AWS 跑 <code>python3 -m json.tool /opt/eigen-otp/config.json</code> 定位语法错误行，修完重启 <code>eigen-otp</code>；若开了 ufw 放行 <code>172.16.0.0/12 → 8085</code>。</td>
+    </tr>
+    <tr>
+      <td>点击「自动填密」提示「请先进入密码页」</td>
+      <td>当前 <code>EigenEngineeringAgent</code> 还停在输入邮箱页或未打开，界面中不存在 <code>IsPassword</code> 密码框。</td>
+      <td>先在 Eigen 输入邮箱点击「继续」进入密码输入框画面，再点击「自动填密」（防误填到记事本/其他窗口）。</td>
+    </tr>
+    <tr>
+      <td>卸载后重装提示缺少 <code>-ServerUrl</code></td>
+      <td>卸载脚本已删除原 <code>config.json</code>，标准安装脚本不包含预设域名。</td>
+      <td>全新安装或卸载后重装时补齐 <code>-ServerUrl "https://你的域名" -MasterToken "..."</code>；仅升级已有镜像可直接用 <code>-UpgradeInPlace</code>。</td>
     </tr>
     <tr>
       <td><code>--test-imap</code> 报 <code>Invalid credentials</code></td>
@@ -1683,24 +1760,14 @@ sudo systemctl restart eigen-otp</code></pre>
       <td>核对浏览器右上角确认为目标主 Gmail，开启两步验证后重新生成 16 位应用专用密码填入 <code>config.json</code>。</td>
     </tr>
     <tr>
-      <td>应用专用密码页提示“您的账号不支持”</td>
-      <td>该 Google 账号尚未开启「两步验证」。</td>
-      <td>先进入 Google 账号 → 安全性 → 开启「两步验证」，再刷新 <code>/apppasswords</code> 页面。</td>
-    </tr>
-    <tr>
-      <td>浏览器打开域名报 <code>502 Bad Gateway</code></td>
-      <td>① 服务端未启动或端口不是 8085；② Ubuntu <code>ufw</code> 拦截了 Docker 访问宿主机 8085。</td>
-      <td>查 <code>sudo systemctl status eigen-otp</code>；若开了 ufw 则放行内网：<code>sudo ufw allow from 172.16.0.0/12 to any port 8085 proto tcp</code>。</td>
-    </tr>
-    <tr>
       <td>卡片提示 <code>认证失败 / 403</code></td>
-      <td>① <code>-MasterToken</code> 与服务端不一致；② 当前 ECS 所属阿里云 UID 不在白名单中。</td>
-      <td>在 AWS 跑 <code>sudo journalctl -u eigen-otp -n 20</code> 查看拒绝原因，核对 <code>vps_master_token</code> 与 <code>aliyun_owner_account_ids</code>。</td>
+      <td>① <code>-MasterToken</code> 与服务端不一致；② 阿里云 ECS 所属 UID 不在白名单中。</td>
+      <td>AWS 跑 <code>sudo journalctl -u eigen-otp -n 20</code> 查看拒绝原因，核对 <code>vps_master_token</code> 与 <code>aliyun_owner_account_ids</code>。</td>
     </tr>
     <tr>
-      <td>卡片一直显示 <code>等待预约匹配</code></td>
+      <td>阿里云卡片一直显示 <code>等待预约匹配</code></td>
       <td>① 当前 VPS 无进行中的西门子平台预约；② 后台 Demo 名称与 <code>config.json</code> 中 <code>demo_names</code> 不一致。</td>
-      <td>在 AWS 跑 <code>sudo journalctl -u eigen-otp -n 20</code>，日志会直接打印未匹配到的 <code>image_id</code> 和 <code>demo_name</code>，补充到 <code>config.json</code> 并重启服务即可。</td>
+      <td>AWS 跑 <code>sudo journalctl -u eigen-otp -n 20</code>，日志会直接打印未匹配到的 <code>image_id</code> 和 <code>demo_name</code>，补充到 <code>config.json</code> 并重启即可。</td>
     </tr>
     <tr>
       <td>学员一直停在验证界面收不到码</td>
@@ -1708,9 +1775,9 @@ sudo systemctl restart eigen-otp</code></pre>
       <td>按卡片琥珀色指引框提示，在 Eigen 中依次点击 <strong>「尝试其他方法」→「电子邮件」</strong> 触发发码；必要时点卡片右上角「刷新」。</td>
     </tr>
     <tr>
-      <td>排查 VPS 本地客户端详细运行状态</td>
-      <td>需要查看客户端验签、Demo 名查询或长轮询报错详情。</td>
-      <td>查看隐藏日志文件：<code>C:\ProgramData\SiemensVLabHelper\helper.log</code>（日志已脱敏，不含任何密码和验证码）。</td>
+      <td>排查客户端本地详细运行日志</td>
+      <td>需要查看客户端验签、填密控件识别或网络报错详情。</td>
+      <td>查看隐藏脱敏日志（不含任何密码/验证码）：阿里云 <code>C:\ProgramData\SiemensVLabHelper\helper.log</code>；本地教室 <code>C:\ProgramData\SiemensClassroomHelper\helper.log</code>。</td>
     </tr>
   </tbody>
 </table>

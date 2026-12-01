@@ -16,4 +16,5 @@ __pycache__/
 *.pyc
 release/
 vps-client/helper.log
+classroom-client/helper.log
 vps-client/EigenVLabHelper.exe

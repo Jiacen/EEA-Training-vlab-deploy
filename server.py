@@ -2,7 +2,7 @@
 """
 Eigen Engineering Agent (Siemens ID) Gmail OTP Relay Server (Hardened v3)
 =========================================================================
-Zero-dependency Python 3 service for Ubuntu (AWS / overseas VPS).
+Zero-dependency Python 3 service for Ubuntu (AWS / cloud server with Gmail IMAP access).
 
 Features:
   - Direct Gmail IMAP SSL + IDLE real-time listener (~1-3s latency).

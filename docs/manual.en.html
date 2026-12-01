@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SIEMENS SITRAIN — Eigen Unified Training Environment Deployment & Login Guide (v3.3)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15.5mm 14.5mm 15.5mm 14.5mm;
+    @top-left {
+      content: "SIEMENS SITRAIN · Eigen Unified Deployment & Login Guide";
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+      border-bottom: 0.5pt solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      vertical-align: bottom;
+    }
+    @top-right {
+      content: "Classroom + RemoteLab Implementation Guide v3.3";
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+      border-bottom: 0.5pt solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      vertical-align: bottom;
+    }
+    @bottom-left {
+      content: "Internal Technical Guide (Sanitized)";
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+      border-top: 0.5pt solid #e2e8f0;
+      padding-top: 4px;
+      margin-top: 6px;
+      vertical-align: top;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+      border-top: 0.5pt solid #e2e8f0;
+      padding-top: 4px;
+      margin-top: 6px;
+      vertical-align: top;
+    }
+  }
+  @page :first {
+    size: A4;
+    margin: 0;
+    @top-left { content: none; border: none; }
+    @top-right { content: none; border: none; }
+    @bottom-left { content: none; border: none; }
+    @bottom-right { content: none; border: none; }
+  }
+
+  :root {
+    --navy: #000f26;
+    --navy-mid: #0c223d;
+    --teal: #009999;
+    --teal-bright: #00c4b3;
+    --teal-soft: #e6f7f6;
+    --amber: #d97706;
+    --amber-soft: #fef7e6;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --slate-900: #0f172a;
+    --slate-700: #334155;
+    --slate-500: #64748b;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.56;
+    color: var(--slate-900);
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------------- Cover Page ---------------- */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    background: linear-gradient(155deg, #000f26 0%, #09203a 58%, #073344 100%);
+    color: #ffffff;
+    padding: 24mm 20mm 20mm 20mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    top: -60mm;
+    right: -50mm;
+    width: 150mm;
+    height: 150mm;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 196, 179, 0.22) 0%, rgba(0, 196, 179, 0) 70%);
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-brand {
+    font-size: 13pt;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--teal-bright);
+  }
+  .cover-tag {
+    font-size: 9pt;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 196, 179, 0.55);
+    background: rgba(0, 196, 179, 0.14);
+    color: #b5fff7;
+    white-space: nowrap;
+  }
+  .cover-main {
+    margin-top: 22mm;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-kicker {
+    font-size: 10.5pt;
+    letter-spacing: 1.5px;
+    color: var(--teal-bright);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .cover-title {
+    font-size: 27pt;
+    font-weight: 700;
+    line-height: 1.28;
+    margin: 0 0 14px 0;
+    color: #ffffff;
+  }
+  .cover-subtitle {
+    font-size: 12.5pt;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin: 0 0 24px 0;
+    max-width: 160mm;
+  }
+  .cover-bar {
+    width: 56mm;
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal-bright), #38bdf8);
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .cover-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cover-pill {
+    font-size: 8.8pt;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+  }
+  .cover-bottom {
+    position: relative;
+    z-index: 1;
+  }
+  .cover-meta {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cover-meta td {
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 9.1pt;
+    vertical-align: top;
+  }
+  .cover-meta tr:last-child td { border-bottom: none; }
+  .cover-meta td.k {
+    width: 23%;
+    color: #94a3b8;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cover-meta td.v {
+    color: #f8fafc;
+  }
+  .meta-line {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    line-height: 1.65;
+  }
+  .meta-line + .meta-line {
+    margin-top: 4px;
+  }
+  .meta-role {
+    display: inline-block;
+    font-size: 7.8pt;
+    font-weight: 700;
+    padding: 0 6px;
+    border-radius: 4px;
+    line-height: 1.55;
+    flex-shrink: 0;
+  }
+  .meta-role.srv {
+    background: rgba(0, 196, 179, 0.16);
+    border: 1px solid rgba(0, 196, 179, 0.42);
+    color: #5eead4;
+  }
+  .meta-role.cli {
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: #7dd3fc;
+  }
+  .meta-role.pkg {
+    background: rgba(251, 191, 36, 0.15);
+    border: 1px solid rgba(251, 191, 36, 0.38);
+    color: #fde68a;
+  }
+  a.cover-dl {
+    text-decoration: none;
+    color: inherit;
+  }
+  a.cover-dl code {
+    border-color: rgba(94, 234, 212, 0.45);
+    color: #99f6e4;
+    padding: 1px 6px;
+  }
+  a.cover-dl code::after {
+    content: " ↓";
+    color: #2dd4bf;
+    font-weight: 700;
+  }
+  a.cover-pkg {
+    color: #5eead4;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(94, 234, 212, 0.55);
+    font-weight: 600;
+  }
+  a.body-dl {
+    text-decoration: none;
+    color: inherit;
+  }
+  a.body-dl code {
+    border-color: #99d5d5;
+    color: #0f5f5f;
+  }
+  a.body-dl code::after {
+    content: " ↓";
+    color: #009999;
+    font-weight: 700;
+  }
+  .cover-note {
+    margin-top: 12px;
+    font-size: 8.4pt;
+    color: #94a3b8;
+    text-align: right;
+  }
+
+  /* ---------------- Headings & Typography ---------------- */
+  .section-break { page-break-before: always; }
+  h1 {
+    font-size: 16pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 2.5px solid var(--teal);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    page-break-after: avoid;
+  }
+  .sec-num {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--teal-bright);
+    font-size: 10.5pt;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+  h2 {
+    font-size: 11.4pt;
+    font-weight: 700;
+    color: var(--navy-mid);
+    margin: 10px 0 5px 0;
+    padding-left: 9px;
+    border-left: 3.5px solid var(--teal);
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.3pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 13px 0 6px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 5.5px 0; }
+  ul, ol { margin: 2.5px 0 6px 0; padding-left: 19px; }
+  li { margin-bottom: 2px; }
+  strong { color: #0b1622; }
+
+  /* ---------------- TOC ---------------- */
+  .toc-box {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+  }
+  .toc-title {
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 10px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--slate-200);
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+  }
+  .toc-item {
+    font-size: 9.4pt;
+    color: var(--slate-700);
+    padding: 4px 0;
+    border-bottom: 1px dashed #cbd5e1;
+  }
+  .toc-item b { color: var(--teal); margin-right: 6px; }
+
+  /* ---------------- Callouts ---------------- */
+  .callout {
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin: 7px 0 9px 0;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 9.5pt;
+  }
+  .callout.info {
+    background: var(--teal-soft);
+    border-left: 4px solid var(--teal);
+  }
+  .callout.info .callout-title { color: #0f5f5f; }
+  .callout.warn {
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber);
+  }
+  .callout.warn .callout-title { color: #92400e; }
+  .callout.danger {
+    background: var(--red-soft);
+    border-left: 4px solid var(--red);
+  }
+  .callout.danger .callout-title { color: #991b1b; }
+
+  /* ---------------- Code & Inline Code ---------------- */
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.6pt;
+    background: var(--slate-100);
+    color: #0f4c5c;
+    padding: 1px 4px;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+    word-break: normal;
+    overflow-wrap: break-word;
+    white-space: nowrap;
+  }
+  .cover code {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #b5fff7;
+  }
+  .ui-mock code {
+    background: transparent;
+    border: none;
+    color: #eef5fa;
+    padding: 0;
+    font-size: 8.1pt;
+  }
+  table.data code {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  pre {
+    background: #0d1826;
+    color: #e2e8f0;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8pt;
+    line-height: 1.38;
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid #1e334a;
+    margin: 4.5px 0 7px 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    break-inside: avoid;
+  }
+  pre code {
+    background: transparent;
+    border: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+    white-space: pre-wrap;
+  }
+  .cmd-comment { color: #7dd3fc; }
+
+  /* ---------------- Tables ---------------- */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 9px 0;
+    font-size: 8.4pt;
+    break-inside: avoid;
+  }
+  table.data th {
+    background: var(--navy);
+    color: #ffffff;
+    text-align: left;
+    padding: 4px 6.5px;
+    font-weight: 600;
+    border: 1px solid var(--navy);
+  }
+  table.data td {
+    padding: 3.1px 6.5px;
+    border: 1px solid var(--slate-200);
+    vertical-align: top;
+  }
+  table.data tr:nth-child(even) td {
+    background: var(--slate-50);
+  }
+
+  /* ---------------- Diagram Cards ---------------- */
+  .diagram-card {
+    background: #f8fafc;
+    border: 1px solid var(--slate-200);
+    border-radius: 10px;
+    padding: 12px 10px;
+    margin: 10px 0 14px 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .diagram-caption {
+    font-size: 8.5pt;
+    color: var(--slate-500);
+    margin-top: 6px;
+  }
+
+  /* ---------------- Cards Grid ---------------- */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 6px 0 9px 0;
+    break-inside: avoid;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin: 6px 0 9px 0;
+    break-inside: avoid;
+  }
+  .mini-card {
+    border: 1px solid var(--slate-200);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #ffffff;
+  }
+  .mini-card h4 {
+    margin: 0 0 5px 0;
+    font-size: 9.6pt;
+    color: var(--navy);
+    border-bottom: 1px solid var(--slate-100);
+    padding-bottom: 4px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 7.8pt;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-right: 4px;
+  }
+  .badge.teal { background: var(--teal-soft); color: #0f5f5f; }
+  .badge.amber { background: var(--amber-soft); color: #92400e; }
+  .badge.red { background: var(--red-soft); color: #991b1b; }
+
+  /* ---------------- Checklist ---------------- */
+  .checklist {
+    list-style: none;
+    padding-left: 4px;
+  }
+  .checklist li::before {
+    content: "☐ ";
+    color: var(--teal);
+    font-weight: 700;
+    margin-right: 4px;
+  }
+
+  /* ---------------- Mock UI Preview ---------------- */
+  .ui-mock {
+    width: 318px;
+    margin: 4px auto;
+    background: #0e1b2a;
+    color: #eef5fa;
+    border: 1.5px solid #00c4b3;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: "Microsoft YaHei", sans-serif;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    break-inside: avoid;
+  }
+  .ui-mock-hdr {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.1pt;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #1e354d;
+    margin-bottom: 6px;
+  }
+  .ui-mock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #142538;
+    border: 1px solid #233e5c;
+    border-radius: 4px;
+    padding: 3px 7px;
+    font-size: 7.9pt;
+    margin-bottom: 5px;
+  }
+  .ui-mock-btn {
+    color: #00c4b3;
+    border: 1px solid #233e5c;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 7.5pt;
+  }
+  .ui-mock-guide {
+    background: #282112;
+    border: 1px solid #785818;
+    border-left: 3px solid #f59e0b;
+    padding: 4px 7px;
+    font-size: 7.4pt;
+    margin-bottom: 5px;
+    border-radius: 3px;
+  }
+  .ui-mock-otp {
+    background: #0a1420;
+    border: 1px solid #233e5c;
+    border-radius: 4px;
+    padding: 6px;
+    text-align: center;
+  }
+  .ui-mock-digits {
+    font-family: Consolas, monospace;
+    font-size: 16.5pt;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #ffffff;
+    margin: 2px 0;
+  }
+
+  /* ---------------- Annotated Visual Guide Frames ---------------- */
+  .fig-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 9px 11px 8px 11px;
+    margin: 7px 0 10px 0;
+    break-inside: avoid;
+  }
+  .fig-cap {
+    font-size: 8.2pt;
+    color: #475569;
+    text-align: center;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .pin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 7.5pt;
+    font-weight: 700;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .pin.green { background: #059669; }
+  .pin.amber { background: #d97706; }
+
+  /* Gmail Settings Mockup */
+  .gmail-win {
+    background: #ffffff;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 8pt;
+    color: #202124;
+  }
+  .gmail-tabs {
+    display: flex;
+    gap: 11px;
+    padding: 6px 12px 0 12px;
+    background: #f6f8fc;
+    border-bottom: 1px solid #dadce0;
+    font-size: 7.7pt;
+    color: #5f6368;
+  }
+  .gmail-tab-act {
+    color: #1a73e8;
+    font-weight: 700;
+    border-bottom: 2.5px solid #1a73e8;
+    padding-bottom: 5px;
+  }
+  .gmail-body { padding: 9px 12px; }
+  .red-ring {
+    display: inline-block;
+    border: 1.5px solid #dc2626;
+    background: #fef2f2;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin: 2px 0;
+  }
+  .g-btn {
+    display: inline-block;
+    background: #f1f3f4;
+    border: 1px solid #bdc1c6;
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-size: 7.7pt;
+    color: #202124;
+  }
+  .g-btn.primary {
+    background: #1a73e8;
+    border-color: #1a73e8;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .g-select {
+    display: inline-block;
+    border: 1px solid #bdc1c6;
+    border-radius: 3px;
+    padding: 1px 6px;
+    background: #ffffff;
+    font-size: 7.6pt;
+    color: #3c4043;
+  }
+  .g-filter-row {
+    border-top: 1px solid #e8eaed;
+    padding: 4.5px 0;
+    font-size: 7.5pt;
+    line-height: 1.42;
+  }
+  .g-filter-row:first-child { border-top: none; }
+  .g-filter-row code {
+    white-space: normal;
+    word-break: break-word;
+    font-size: 7.3pt;
+  }
+
+  /* Terminal Output Mockup */
+  .term-win {
+    background: #0b1420;
+    border: 1px solid #1e334a;
+    border-radius: 7px;
+    overflow: hidden;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.7pt;
+    line-height: 1.44;
+    color: #cbd5e1;
+  }
+  .term-bar {
+    background: #152233;
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 7.4pt;
+    color: #94a3b8;
+    border-bottom: 1px solid #1e334a;
+  }
+  .term-dots span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 4px;
+  }
+  .term-body { padding: 7px 10px; }
+  .term-win code {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #7dd3fc;
+    font-size: 7.1pt;
+    padding: 0 4px;
+  }
+  .term-win strong { color: #fde68a; }
+  .t-ok { color: #34d399; font-weight: 700; }
+  .t-cmd { color: #e2e8f0; }
+  .t-prompt { color: #38bdf8; }
+  .t-hl {
+    display: block;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1.2px solid #f59e0b;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin: 2px 0;
+    color: #fde68a;
+  }
+
+  /* NPM Dual Panel Mockup */
+  .npm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .npm-win {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 7.7pt;
+  }
+  .npm-hdr {
+    background: #1e293b;
+    color: #ffffff;
+    padding: 5px 10px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.8pt;
+  }
+  .npm-tabs {
+    display: flex;
+    gap: 10px;
+    padding: 4px 10px 0 10px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #cbd5e1;
+    font-size: 7.3pt;
+    color: #64748b;
+  }
+  .npm-tab-act {
+    color: #0f766e;
+    font-weight: 700;
+    border-bottom: 2px solid #0f766e;
+    padding-bottom: 3px;
+  }
+  .npm-body { padding: 7px 10px; }
+  .npm-field { margin-bottom: 5px; }
+  .npm-label { font-size: 7.1pt; color: #475569; font-weight: 600; margin-bottom: 2px; }
+  .npm-input {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 2.5px 6px;
+    font-family: Consolas, monospace;
+    font-size: 7.5pt;
+    color: #0f172a;
+  }
+  .npm-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.5px 5px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+    font-size: 7.4pt;
+  }
+  .pill-on {
+    background: #059669;
+    color: #fff;
+    font-size: 6.8pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+  .pill-off {
+    background: #dc2626;
+    color: #fff;
+    font-size: 6.8pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  /* Real Eigen Screenshots Pair */
+  .eigen-pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .eigen-shot {
+    flex: 1;
+    max-width: 270px;
+    background: #0e1726;
+    border: 1.5px solid #334155;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+  }
+  .eigen-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .eigen-shot-lbl {
+    background: #0c223d;
+    color: #e2e8f0;
+    font-size: 8pt;
+    padding: 5px 8px;
+    border-top: 1px solid #1e354d;
+    font-weight: 600;
+  }
+  .eigen-arrow {
+    font-size: 20pt;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  /* Real Annotated Screenshots */
+  .real-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  }
+  .shot-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .shot-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+  .shot-subcap {
+    font-size: 7.6pt;
+    color: #334155;
+    text-align: center;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<section class="cover">
+  <div class="cover-top">
+    <div class="cover-brand">SIEMENS SITRAIN · EIGEN</div>
+    <div class="cover-tag">Standard Implementation Guide · v3.3</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-kicker">EIGEN ENGINEERING AGENT · CLASSROOM &amp; REMOTE LAB GUIDE</div>
+    <h1 class="cover-title" style="border:none;color:#fff;padding:0;margin-bottom:14px;">
+      Eigen Training Environment<br>Unified Deployment &amp; Login Guide
+    </h1>
+    <p class="cover-subtitle">
+      Designed for SITRAIN Local Classroom VMware VMs and Alibaba Cloud RemoteLab:<br>
+      Centralized multi-seat account management via a single Gmail mailbox, unified AWS cloud password &amp; OTP hub,<br>
+      and zero-clipboard password auto-fill for a standardized, registration-free classroom experience.
+    </p>
+    <div class="cover-bar"></div>
+    <div class="cover-pills">
+      <span class="cover-pill">Local Classroom + RemoteLab Unified Architecture</span>
+      <span class="cover-pill">Single Gmail Plus-Addressing Routing</span>
+      <span class="cover-pill">AWS Central Password &amp; OTP Hub</span>
+      <span class="cover-pill">Zero-Clipboard Password Auto-Fill</span>
+      <span class="cover-pill">Alibaba Cloud IMDSv2 PKCS#7 Attestation</span>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <table class="cover-meta">
+      <tr>
+        <td class="k">Target Scenarios</td>
+        <td class="v">
+          <div class="meta-line"><span class="meta-role srv">Local Classroom</span><span>SITRAIN Classroom PCs / Golden VMware Image (Cloud password protection + trainer email OTP)</span></div>
+          <div class="meta-line"><span class="meta-role cli">Remote Cloud Lab</span><span>Alibaba Cloud RemoteLab Stations (Auto seat matching, zero-clipboard auto-fill &amp; live OTP popup)</span></div>
+        </td>
+      </tr>
+      <tr>
+        <td class="k">Component Versions</td>
+        <td class="v">
+          <div class="meta-line"><span class="meta-role srv">Cloud Server</span><span>Relay Service <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/server.py"><code>server.py</code></a> v3.3 (Aliyun Attestation + Classroom Password API)</span></div>
+          <div class="meta-line"><span class="meta-role cli">VPS Helper</span><span>Alibaba Cloud Lab <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a> (Zero-clipboard auto-fill + live OTP)</span></div>
+          <div class="meta-line"><span class="meta-role cli">Classroom Helper</span><span>Local VMware <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenClassroomHelper_v3.3.exe"><code>EigenClassroomHelper_v3.3.exe</code></a> (Minimal zero-clipboard auto-fill)</span></div>
+        </td>
+      </tr>
+      <tr>
+        <td class="k">Core Deliverables<br><span style="font-size:7.4pt;font-weight:400;color:#94a3b8;">Click to download directly</span></td>
+        <td class="v">
+          <div class="meta-line"><span class="meta-role srv">Server</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/server.py"><code>server.py</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/eigen-otp.service"><code>eigen-otp.service</code></a></span></div>
+          <div class="meta-line"><span class="meta-role cli">Aliyun VPS</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_vps.ps1"><code>install_vps.ps1</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a></span></div>
+          <div class="meta-line"><span class="meta-role cli">Classroom</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenClassroomHelper_v3.3.exe"><code>EigenClassroomHelper_v3.3.exe</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_classroom.ps1"><code>install_classroom.ps1</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_classroom.ps1"><code>uninstall_classroom.ps1</code></a></span></div>
+          <div class="meta-line"><span class="meta-role pkg">All-in-One</span><span><a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/Eigen_Deploy_Kit_v3.3.zip">Download Complete Deployment Kit (.zip) ↓</a> &nbsp;·&nbsp; <a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/tag/v3.3">GitHub Release v3.3</a></span></div>
+        </td>
+      </tr>
+      <tr>
+        <td class="k">Date &amp; Classification</td>
+        <td class="v">2026-12-01 · SITRAIN Internal Standard Implementation Guide (Sanitized — contains zero real accounts, passwords, or secrets)</td>
+      </tr>
+    </table>
+    <div class="cover-note">Prepared for SITRAIN regional teams worldwide to deploy, operate, and hand over Eigen training environments</div>
+  </div>
+</section>
+
+<!-- ==================== TOC & CHAPTER 1 ==================== -->
+<div class="toc-box">
+  <div class="toc-title">Table of Contents (v3.3 Unified Edition)</div>
+  <div class="toc-grid">
+    <div class="toc-item"><b>01</b> Solution Positioning &amp; Unified Architecture (v3.3)</div>
+    <div class="toc-item"><b>05</b> Alibaba Cloud Windows Lab Image Deployment SOP</div>
+    <div class="toc-item"><b>02</b> Single Gmail Plus-Addressing, Filters &amp; App Password</div>
+    <div class="toc-item"><b>06</b> Cross-Region Reuse, Migration &amp; Team Isolation</div>
+    <div class="toc-item"><b>03</b> AWS Central Password &amp; OTP Management Hub</div>
+    <div class="toc-item"><b>07</b> Daily Operations, Password Rotation &amp; Troubleshooting</div>
+    <div class="toc-item"><b>04</b> Local Classroom Golden VMware Image Deployment SOP</div>
+  </div>
+</div>
+
+<h1><span class="sec-num">Chapter 1</span> Solution Positioning &amp; Unified Architecture</h1>
+
+<h2>1.1 Training Challenges &amp; Core Value</h2>
+<p>
+  Siemens <strong>Eigen Engineering Agent</strong> (TIA Portal AI programming assistant) mandates Siemens ID authentication with Two-Factor Authentication (2FA). Release <strong>v3.3</strong> unifies <strong>SITRAIN Local Classroom VMware VMs</strong> and <strong>Alibaba Cloud RemoteLab</strong> onto a single cloud backbone, delivering a secure, standardized, and registration-free classroom experience:
+</p>
+<ul>
+  <li><strong>Single Gmail Mailbox for All Seats</strong>: Each SITRAIN region maintains only one master Gmail mailbox, using plus-addressing aliases (e.g., <code>+01</code>–<code>+26</code> for local classrooms and <code>+vlab01</code>–<code>+vlab04</code> for RemoteLab) so trainees use pre-bound training accounts without personal registration.</li>
+  <li><strong>AWS Central Cloud Password &amp; OTP Security Hub (Core Highlight)</strong>: All Eigen training passwords are <strong>hosted exclusively on an Ubuntu cloud server with direct Gmail IMAP access (e.g., AWS EC2)</strong> — zero plaintext passwords are stored on classroom PCs, VMware images, or Alibaba Cloud lab images. Rotating passwords requires editing only one line on AWS and restarting the service.</li>
+  <li><strong>Zero-Clipboard Password Auto-Fill</strong>: Both client helpers use Windows UI Automation to target only <code>EigenEngineeringAgent.exe</code>'s masked password input (<code>IsPassword == true</code>), injecting the password atomically and submitting immediately — <strong>never touching the Windows clipboard and impossible to paste into Notepad</strong>.</li>
+  <li><strong>Unified Operations Across Both Scenarios</strong>: Local classrooms maintain a single golden VMware image with a minimal password helper plus trainer inbox OTP forwarding; Alibaba Cloud lab stations auto-detect their assigned seat and combine zero-clipboard auto-fill with 2–10 second live OTP display.</li>
+</ul>
+
+<h2>1.2 End-to-End Unified Dual-Scenario Architecture (v3.3)</h2>
+<div class="diagram-card" style="padding:10px 8px;">
+  <svg viewBox="0 0 740 348" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Segoe UI',Arial,sans-serif;">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#009999"/>
+      </marker>
+      <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      </marker>
+      <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+    </defs>
+
+    <!-- Column 1: Siemens ID -> Gmail (Chapter 2) -->
+    <rect x="8" y="16" width="122" height="62" rx="8" fill="#0c223d" stroke="#00c4b3" stroke-width="1.5"/>
+    <text x="69" y="37" text-anchor="middle" fill="#00c4b3" font-size="10.2" font-weight="bold">Siemens ID</text>
+    <text x="69" y="52" text-anchor="middle" fill="#e2e8f0" font-size="8">login@siemens.com</text>
+    <text x="69" y="66" text-anchor="middle" fill="#94a3b8" font-size="7.2">Sends 2FA OTP Emails</text>
+
+    <line x1="69" y1="78" x2="69" y2="100" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="8" y="104" width="122" height="90" rx="8" fill="#ffffff" stroke="#0c223d" stroke-width="1.6"/>
+    <text x="69" y="123" text-anchor="middle" fill="#0c223d" font-size="9.5" font-weight="bold">Master Gmail Hub</text>
+    <text x="69" y="138" text-anchor="middle" fill="#334155" font-size="7.8">your-lab@gmail.com</text>
+    <text x="69" y="155" text-anchor="middle" fill="#2563eb" font-size="7.4" font-weight="bold">Local +01 ~ +26</text>
+    <text x="69" y="169" text-anchor="middle" fill="#009999" font-size="7.4" font-weight="bold">Cloud +vlab01 ~ 04</text>
+    <text x="69" y="185" text-anchor="middle" fill="#64748b" font-size="7">(Chapter 2 Setup)</text>
+
+    <!-- Arrow: Gmail -> Local Classroom Filter -->
+    <path d="M 130 120 L 160 120 L 160 44 L 352 44" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arrBlue)"/>
+    <text x="246" y="37" text-anchor="middle" fill="#1d4ed8" font-size="7.4" font-weight="bold">OTP Channel: Gmail Filters (+01~13 / +14~26)</text>
+
+    <!-- Arrow: Gmail -> AWS Hub -->
+    <line x1="130" y1="164" x2="174" y2="164" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="152" y="156" text-anchor="middle" fill="#0f5f5f" font-size="7.2" font-weight="bold">IMAP</text>
+    <text x="152" y="177" text-anchor="middle" fill="#64748b" font-size="7">IDLE</text>
+
+    <!-- Column 2: AWS Central Hub (Chapter 3) -->
+    <rect x="178" y="96" width="148" height="148" rx="10" fill="#0c223d" stroke="#00c4b3" stroke-width="2"/>
+    <rect x="188" y="105" width="128" height="19" rx="9" fill="rgba(0,196,179,0.2)" stroke="#00c4b3" stroke-width="0.9"/>
+    <text x="252" y="118" text-anchor="middle" fill="#5eead4" font-size="7.6" font-weight="bold">Chapter 3 · Central Hub</text>
+    <text x="252" y="140" text-anchor="middle" fill="#ffffff" font-size="9.6" font-weight="bold">AWS Cloud Platform</text>
+    <text x="252" y="154" text-anchor="middle" fill="#94a3b8" font-size="7.3">server.py v3.3 + NPM HTTPS</text>
+    <line x1="192" y1="163" x2="312" y2="163" stroke="rgba(148,163,184,0.3)" stroke-width="1"/>
+    <text x="252" y="179" text-anchor="middle" fill="#93c5fd" font-size="7.4" font-weight="bold">1. Classroom Password Vault</text>
+    <text x="252" y="192" text-anchor="middle" fill="#cbd5e1" font-size="7">/api/classroom/pwd · 1-line edit</text>
+    <text x="252" y="210" text-anchor="middle" fill="#5eead4" font-size="7.4" font-weight="bold">2. Cloud Lab Auth &amp; OTP</text>
+    <text x="252" y="223" text-anchor="middle" fill="#cbd5e1" font-size="7">PKCS#7 Verify + Pwd/OTP Relay</text>
+    <text x="252" y="237" text-anchor="middle" fill="#fde68a" font-size="6.9">Shared MasterToken &amp; Domain</text>
+
+    <!-- Arrow: AWS Hub -> Branch A Classroom Helper -->
+    <path d="M 326 140 L 342 140 L 342 114 L 352 114" fill="none" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <!-- Branch A Container: Local Classroom (Chapter 4) -->
+    <rect x="356" y="10" width="376" height="136" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+    <text x="544" y="27" text-anchor="middle" fill="#1e3a8a" font-size="9.4" font-weight="bold">Scenario A: Local Classroom Golden VMware Image (Ch. 2 + Ch. 3 + Ch. 4)</text>
+
+    <rect x="368" y="34" width="114" height="44" rx="6" fill="#ffffff" stroke="#60a5fa" stroke-width="1.2"/>
+    <text x="425" y="51" text-anchor="middle" fill="#1e3a8a" font-size="8.2" font-weight="bold">Classroom Filters</text>
+    <text x="425" y="64" text-anchor="middle" fill="#475569" font-size="7">Room A:+01~13 · B:+14~26</text>
+
+    <line x1="482" y1="56" x2="500" y2="56" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+
+    <rect x="504" y="34" width="112" height="44" rx="6" fill="#ffffff" stroke="#60a5fa" stroke-width="1.2"/>
+    <text x="560" y="51" text-anchor="middle" fill="#1e3a8a" font-size="8.2" font-weight="bold">Trainer Corp Inbox</text>
+    <text x="560" y="64" text-anchor="middle" fill="#059669" font-size="7">Direct OTP · No Gmail Login</text>
+
+    <line x1="616" y1="56" x2="634" y2="56" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+
+    <rect x="638" y="34" width="84" height="102" rx="6" fill="#1e3a8a"/>
+    <text x="680" y="63" text-anchor="middle" fill="#93c5fd" font-size="8.6" font-weight="bold">VMware VM</text>
+    <text x="680" y="79" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">Eigen</text>
+    <text x="680" y="97" text-anchor="middle" fill="#cbd5e1" font-size="7">1 Golden Image</text>
+    <text x="680" y="110" text-anchor="middle" fill="#5eead4" font-size="7">Direct Auto-Fill</text>
+    <text x="680" y="123" text-anchor="middle" fill="#fde68a" font-size="7">Email 2FA OTP</text>
+
+    <rect x="368" y="88" width="248" height="48" rx="6" fill="#0c223d" stroke="#00c4b3" stroke-width="1.2"/>
+    <text x="492" y="105" text-anchor="middle" fill="#00c4b3" font-size="8.3" font-weight="bold">schhelper (25 KB · EigenClassroomHelper_v3.3)</text>
+    <text x="492" y="119" text-anchor="middle" fill="#e2e8f0" font-size="7.1">Silent auto-start · Zero password on disk · Cloud fetch</text>
+    <text x="492" y="130" text-anchor="middle" fill="#fde68a" font-size="6.9">UIAutomation zero-clipboard injection into Eigen password box</text>
+
+    <line x1="616" y1="112" x2="634" y2="112" stroke="#009999" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <!-- Arrow: AWS Hub -> Branch B RemoteLab -->
+    <path d="M 326 210 L 352 210" fill="none" stroke="#009999" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <!-- Branch B Container: Remote Cloud Lab (Chapter 5) -->
+    <rect x="356" y="158" width="376" height="148" rx="9" fill="#f0fdfa" stroke="#009999" stroke-width="1.6"/>
+    <text x="544" y="176" text-anchor="middle" fill="#000f26" font-size="9.4" font-weight="bold">Scenario B: Remote Cloud Lab (Alibaba Cloud ECS + RemoteLab, Ch. 3 + Ch. 5)</text>
+
+    <rect x="368" y="186" width="110" height="58" rx="6" fill="#fef7e6" stroke="#d97706" stroke-width="1.2"/>
+    <text x="423" y="204" text-anchor="middle" fill="#92400e" font-size="8.2" font-weight="bold">Aliyun IMDSv2</text>
+    <text x="423" y="218" text-anchor="middle" fill="#78350f" font-size="7.2">100.100.100.200</text>
+    <text x="423" y="232" text-anchor="middle" fill="#78350f" font-size="6.9">PKCS#7 Hardware Proof</text>
+
+    <line x1="478" y1="215" x2="494" y2="215" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrGray)"/>
+
+    <rect x="498" y="186" width="132" height="58" rx="6" fill="#0c223d"/>
+    <text x="564" y="203" text-anchor="middle" fill="#00c4b3" font-size="8.2" font-weight="bold">svlhelper (43.5 KB)</text>
+    <text x="564" y="217" text-anchor="middle" fill="#e2e8f0" font-size="7.1">EigenVLabHelper_v3.3</text>
+    <text x="564" y="231" text-anchor="middle" fill="#fde68a" font-size="6.9">Auto-Fill + 2~10s Live OTP</text>
+
+    <line x1="630" y1="215" x2="644" y2="215" stroke="#009999" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="648" y="186" width="74" height="58" rx="6" fill="#ffffff" stroke="#009999" stroke-width="1.3"/>
+    <text x="685" y="207" text-anchor="middle" fill="#0c223d" font-size="8.6" font-weight="bold">Eigen</text>
+    <text x="685" y="221" text-anchor="middle" fill="#475569" font-size="7">Auto-Popup</text>
+    <text x="685" y="234" text-anchor="middle" fill="#009999" font-size="7">Seamless Login</text>
+
+    <rect x="368" y="254" width="354" height="42" rx="6" fill="#ffffff" stroke="#009999" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="545" y="271" text-anchor="middle" fill="#0f5f5f" font-size="7.9" font-weight="bold">IMDSv2 PKCS#7 Verification + Auto Demo/Image Match + 10s Long-Poll OTP</text>
+    <text x="545" y="286" text-anchor="middle" fill="#475569" font-size="7.2">Single install command across all images · Stays visible until Eigen closes or × clicked</text>
+
+    <!-- Bottom Left: RemoteLab Query Box -->
+    <rect x="8" y="264" width="318" height="54" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+    <text x="167" y="283" text-anchor="middle" fill="#0c223d" font-size="8.9" font-weight="bold">Siemens RemoteLab Platform (Auto Seat Matching)</text>
+    <text x="167" y="297" text-anchor="middle" fill="#475569" font-size="7.4">VideoPlatformService/GetUserInfo API</text>
+    <text x="167" y="310" text-anchor="middle" fill="#009999" font-size="7.4">Returns active booking Eigen_Demo1 ~ 4 by ECS public IP</text>
+
+    <path d="M 564 306 L 564 334 L 167 334 L 167 320" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrGray)"/>
+    <text x="372" y="344" text-anchor="middle" fill="#475569" font-size="7.5">Alibaba Cloud lab auto-queries booking name at boot and maps to vlab01~04</text>
+  </svg>
+  <div class="diagram-caption">Figure 1-1: SIEMENS SITRAIN v3.3 Unified Architecture — Master Gmail + AWS Cloud Password &amp; OTP Hub powering both Local Classroom VMware and Alibaba Cloud RemoteLab</div>
+</div>
+
+<!-- ==================== CHAPTER 2 ==================== -->
+<h1 class="section-break"><span class="sec-num">Chapter 2</span> Single Gmail Plus-Addressing, Routing Filters &amp; App Password</h1>
+
+<h2>2.1 Why Single Gmail + Plus-Addressing?</h2>
+<p>
+  Siemens ID requires a <strong>unique email address for every Eigen seat</strong>. A single training region typically operates dozens of seats across offline classrooms and online cloud labs. Registering and maintaining 30+ standalone email accounts introduces phone verification limits, credential sprawl, and high operational overhead.
+</p>
+<p>
+  <strong>Gmail Plus-Addressing</strong> allows appending <code>+&lt;suffix&gt;</code> to a single master Gmail address (e.g., <code>your-lab+01@gmail.com</code>, <code>your-lab+vlab01@gmail.com</code> from <code>your-lab@gmail.com</code>). Siemens ID treats each alias as an independent account, while all OTP emails converge into the single master <code>INBOX</code> with the original recipient alias intact in the message headers for precise rule-based routing.
+</p>
+
+<div class="grid-2">
+  <div class="mini-card">
+    <h4><span class="badge teal">Benefit 1</span> Maintain Only 1 Master Mailbox</h4>
+    <p>Eliminates registering and maintaining dozens of separate accounts — only one regional master Gmail needs to be secured.</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">Benefit 2</span> Unified Online + Offline Naming</h4>
+    <p>Organize seats cleanly by suffix ranges; expand to new classrooms or cloud stations anytime simply by adding new <code>+suffix</code> aliases.</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">Benefit 3</span> Direct Corporate Inbox Delivery</h4>
+    <p>Filters route classroom OTP ranges straight to each trainer's corporate inbox — trainers receive codes normally without logging into the master Gmail.</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">Benefit 4</span> Parallel Cloud Relay &amp; Archiving</h4>
+    <p>Online <code>+vlab</code> messages stay in <code>INBOX</code> for AWS IMAP IDLE capture while optionally forwarding copies to an administrator.</p>
+  </div>
+</div>
+
+<p><strong>Recommended Seat Alias Allocation Plan:</strong></p>
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:20%;">Scenario</th>
+      <th style="width:32%;">Eigen Registered Email Alias</th>
+      <th style="width:14%;">Gmail Label</th>
+      <th style="width:34%;">OTP Delivery / Processing</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Master Mailbox</strong></td>
+      <td><code>your-lab@gmail.com</code></td>
+      <td><code>INBOX</code></td>
+      <td>Central inbox for all aliases; AWS IMAP login account</td>
+    </tr>
+    <tr>
+      <td><strong>Classroom A</strong></td>
+      <td><code>your-lab+01@gmail.com</code> – <code>+13</code></td>
+      <td><code>ROOM-A</code></td>
+      <td>Gmail filter forwards directly to Classroom A trainer's corporate email</td>
+    </tr>
+    <tr>
+      <td><strong>Classroom B</strong></td>
+      <td><code>your-lab+14@gmail.com</code> – <code>+26</code></td>
+      <td><code>ROOM-B</code></td>
+      <td>Gmail filter forwards directly to Classroom B trainer's corporate email</td>
+    </tr>
+    <tr>
+      <td><strong>Cloud RemoteLab</strong></td>
+      <td><code>your-lab+vlab01@gmail.com</code> – <code>+vlab04</code></td>
+      <td><code>VLAB</code></td>
+      <td>Kept in <code>INBOX</code> for AWS real-time relay (optional admin CC)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2.2 Multi-Recipient Rule-Based Forwarding SOP (Add → Disable Global → Create Filters)</h2>
+<p>Follow these <strong>3 sequential steps</strong> in Gmail Web Settings to prevent cross-classroom OTP leakage:</p>
+
+<p><strong>Step 1 — Add and verify all recipient forwarding addresses first</strong></p>
+<ol>
+  <li>Open Gmail Web → Settings gear → <strong>See all settings</strong> → <strong>Forwarding and POP/IMAP</strong> tab.</li>
+  <li>Click <strong>Add a forwarding address</strong>, enter the first trainer/admin corporate email (e.g., <code>trainer-a@company.com</code>), and proceed.</li>
+  <li>Have the recipient click the verification link sent by Google (or provide the confirmation code) to verify the address.</li>
+  <li>Repeat for every trainer/admin email address that will receive a seat range.</li>
+</ol>
+
+<div style="break-inside:avoid;">
+<p><strong>Step 2 — Select "Disable forwarding" and click "Save Changes" (Critical!)</strong></p>
+<div class="callout danger">
+  <div class="callout-title">Why you MUST select "Disable forwarding" after adding forwarding addresses</div>
+  <p style="margin-bottom:0;">
+    The radio button at the top of <strong>Forwarding and POP/IMAP</strong> controls <strong>global unconditional forwarding</strong>. Leaving it enabled forwards ALL 30 seats to one person!<br>
+    Select <strong>● Disable forwarding</strong> and click <strong>Save Changes</strong> at the bottom of the page. This disables only global forwarding while keeping your verified addresses available for Step 3 filters (which will display <code>(in use by a filter)</code> once active).
+  </p>
+</div>
+<div class="fig-box">
+  <img class="real-img" src="assets/s01_gmail_forwarding.png" alt="Gmail Forwarding and POP/IMAP Settings">
+  <div class="fig-cap">Figure 2-1: Gmail Forwarding &amp; POP/IMAP setup (① Add &amp; verify addresses → ② Select Disable forwarding → ③ Save Changes)</div>
+</div>
+</div>
+
+<p><strong>Step 3 — Create per-group Gmail Filters for auto-labeling and targeted forwarding</strong></p>
+<ol>
+  <li>Go to Settings → <strong>Filters and Blocked Addresses</strong> → click <strong>Create a new filter</strong>.</li>
+  <li>In the <strong>To</strong> field, list all aliases for the group using <strong>UPPERCASE <code>OR</code></strong> and <strong>straight ASCII double quotes <code>""</code></strong>:</li>
+</ol>
+<pre><code><span class="cmd-comment"># Group 1 (Classroom A +01..+13 -> Label + Forward to Classroom A Trainer)</span>
+"your-lab+01@gmail.com" OR "your-lab+02@gmail.com" OR ... OR "your-lab+13@gmail.com"
+<span class="cmd-comment"># Group 2 (Classroom B +14..+26 -> Label + Forward to Classroom B Trainer)</span>
+"your-lab+14@gmail.com" OR "your-lab+15@gmail.com" OR ... OR "your-lab+26@gmail.com"
+<span class="cmd-comment"># Group 3 (RemoteLab +vlab01..+vlab04 -> Label VLAB, optional admin CC)</span>
+"your-lab+vlab01@gmail.com" OR "your-lab+vlab02@gmail.com" OR "your-lab+vlab03@gmail.com" OR "your-lab+vlab04@gmail.com"</code></pre>
+<ol start="3">
+  <li>Click <strong>Create filter</strong> and configure the actions:
+    <ul>
+      <li><strong><code>☑ Apply the label</code></strong>: Select the corresponding group label (e.g., <code>ROOM-A</code> / <code>ROOM-B</code> / <code>VLAB</code>);</li>
+      <li><strong><code>☑ Forward it to:</code></strong> Select the verified recipient address for this group;</li>
+      <li><strong>NEVER check <code>☐ Skip the Inbox (Archive it)</code></strong>: Online <code>+vlab</code> messages must remain in <code>INBOX</code> for AWS IMAP IDLE detection.</li>
+    </ul>
+  </li>
+  <li>Click <strong>Create filter</strong> to save, repeat for each group, and test delivery from an external mailbox.</li>
+</ol>
+
+<div class="callout warn">
+  <div class="callout-title">3 Common Gmail Filter Syntax Pitfalls</div>
+  <p style="margin-bottom:0;">
+    ① Never separate aliases with commas <code>,</code> (treated as AND, always fails); ② Never use lowercase <code>or</code>; ③ Never use curly quotes <code>“ ”</code> (always use straight ASCII double quotes <code>""</code>).
+  </p>
+</div>
+
+<div class="fig-box">
+  <div class="shot-grid-2" style="align-items:center;">
+    <div>
+      <img class="real-img" src="assets/s02_gmail_filter_cond.png" alt="Gmail Create Filter Condition">
+      <div class="shot-subcap">Step A: Enter OR-separated aliases in "To" and click Create filter</div>
+    </div>
+    <div>
+      <img class="real-img" src="assets/s03_gmail_filter_act.png" alt="Gmail Filter Actions">
+      <div class="shot-subcap">Step B: Keep Inbox unchecked; select Label &amp; Forward target</div>
+    </div>
+  </div>
+  <div class="fig-cap">Figure 2-2: Gmail Filter creation and action configuration (desensitized reference)</div>
+</div>
+
+<h2>2.3 Enable 2-Step Verification &amp; Generate a 16-Char App Password (Required for Chapter 3)</h2>
+<p><em>Google blocks standard account passwords over IMAP. To connect the Chapter 3 AWS Central Hub (powering both Local Classroom password protection and Alibaba Cloud OTP relay), generate a dedicated 16-character App Password:</em></p>
+<ol>
+  <li>Sign in to Google Account Security with the master Gmail: <code>https://myaccount.google.com/security</code> (verify the top-right account avatar and maintain a stable network connection during setup).</li>
+  <li>Open <strong>Security</strong> → enable <strong>2-Step Verification</strong> (see <strong>Figure 2-3</strong>; App Passwords will not be available until 2-Step Verification is enabled).</li>
+  <li>Navigate directly to <strong><code>https://myaccount.google.com/apppasswords</code></strong> (or search <strong>App passwords</strong> in the top bar).</li>
+  <li>Enter app name <code>eigen-otp</code> and press Enter (see <strong>Figure 2-4</strong>), then immediately copy the generated <strong>16-character lowercase password</strong> (format <code>xxxx xxxx xxxx xxxx</code>).</li>
+  <li>Verify IMAP is enabled under Gmail Settings → <strong>Forwarding and POP/IMAP</strong>.</li>
+</ol>
+
+<div class="fig-box">
+  <div class="shot-grid-2" style="grid-template-columns:1.35fr 1fr;align-items:start;">
+    <div>
+      <img class="real-img" src="assets/s04_google_2fa.png" alt="Google 2-Step Verification">
+      <div class="shot-subcap">Figure 2-3: Enabling 2-Step Verification and searching App Passwords</div>
+    </div>
+    <div>
+      <img class="real-img" src="assets/s05_google_apppw.png" alt="Google App Passwords">
+      <div class="shot-subcap">Figure 2-4: Creating the 16-char App Password at myaccount.google.com/apppasswords</div>
+    </div>
+  </div>
+</div>
+
+<div class="callout info">
+  <div class="callout-title">Chapter 2 Output Credential (Used in Chapter 3)</div>
+  <p style="margin-bottom:0;">
+    <strong>[Credential ①] 16-Char Gmail App Password</strong>: Save this password securely; you will enter it into <code>gmail_app_password</code> in AWS <code>config.json</code> (Section 3.3).
+  </p>
+</div>
+
+<!-- ==================== CHAPTER 3 ==================== -->
+<h1 class="section-break"><span class="sec-num">Chapter 3</span> AWS Unified Cloud Password &amp; OTP Management Platform (Core Hub)</h1>
+
+<h2>3.1 Core Positioning: Unified Security Hub for Both Local &amp; Cloud Labs</h2>
+<div class="callout info">
+  <div class="callout-title">★ Key Architecture Highlight: One Cloud Hub Governing Both Classroom Passwords and RemoteLab Credentials + OTP</div>
+  <p style="margin-bottom:0;">
+    In v3.3, <code>server.py</code> deployed on a cloud Ubuntu server (e.g., AWS EC2) acts as the <strong>central password and OTP management platform</strong> for the entire region:<br>
+    • <strong>For Local Classroom PCs / VMware (Chapter 4)</strong>: Provides centralized cloud password custody and zero-plaintext protection — zero passwords are stored on classroom PCs or VMware images; rotating the classroom password requires editing one line in AWS <code>config.json</code> and restarting the service, taking effect across all classroom machines immediately.<br>
+    • <strong>For Alibaba Cloud RemoteLab VPS (Chapter 5)</strong>: Combines official Alibaba Cloud hardware attestation + zero-clipboard cloud password auto-fill + 2–10 second live email OTP popup, fully immune to dynamic IPs and image resets.
+  </p>
+</div>
+
+<div class="grid-3">
+  <div class="mini-card">
+    <h4><span class="badge teal">Core 1</span> Cloud-Only Password Custody</h4>
+    <p>Zero passwords stored on local VMware images or Alibaba Cloud lab images. All credentials reside exclusively in AWS <code>config.json</code>.</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">Core 2</span> Zero-Clipboard Auto-Fill</h4>
+    <p>Clients fetch credentials into transient memory and inject directly into <code>EigenEngineeringAgent</code>'s password field via UI Automation — never touching the clipboard.</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">Core 3</span> Aliyun Hardware Attestation</h4>
+    <p>RemoteLab requests enforce a 60-second one-time <code>nonce</code>, IMDSv2 PKCS#7 OpenSSL verification, and Alibaba Cloud Owner UID allowlisting.</p>
+  </div>
+</div>
+
+<p><strong>Shared Credentials &amp; Automatic Seat Mapping</strong>: Both the regional golden VMware image and all Alibaba Cloud VPS images share the same HTTPS domain and <code>vps_master_token</code>. Cloud lab stations automatically resolve their seat in priority order:</p>
+<ol>
+  <li><strong>Priority 1 — Signed Alibaba Cloud <code>image-id</code></strong>: Matches attested <code>document["image-id"]</code> against optional <code>image_ids</code> in <code>config.json</code>.</li>
+  <li><strong>Priority 2 — Siemens RemoteLab <code>pO_DNAME</code></strong>: Queries RemoteLab <code>GetUserInfo</code> by public IP to obtain the booked demo name (e.g., <code>Eigen_Demo1</code>–<code>Eigen_Demo4</code>) and maps to <code>vlab01</code>–<code>vlab04</code> automatically.</li>
+</ol>
+
+<h2>3.2 Server Prerequisites, Directory Setup &amp; File Upload</h2>
+<p>Prepare an <strong>Ubuntu 20.04 / 22.04 / 24.04</strong> cloud server with direct access to Gmail IMAP (e.g., AWS EC2; Python 3.8+ and <code>openssl</code> preinstalled, zero pip dependencies). The service listens on <code>0.0.0.0:8085</code> and is exposed over HTTPS (443) via <strong>Nginx Proxy Manager</strong> in Docker — <strong>port 8085 does not need to be opened to the public internet</strong>.</p>
+<div style="display:grid;grid-template-columns:1fr 142px;gap:12px;align-items:center;margin-bottom:6px;">
+  <div>
+    <p>SSH into the Ubuntu server as a standard user (e.g., <code>ubuntu</code>) and prepare the deployment directory:</p>
+    <pre><code>sudo mkdir -p /opt/eigen-otp
+sudo chown -R $(whoami):$(whoami) /opt/eigen-otp</code></pre>
+    <p>Upload the <strong>2 server files</strong> (<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/server.py"><code>server.py</code></a> and <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/eigen-otp.service"><code>eigen-otp.service</code></a>) into <code>/opt/eigen-otp/</code> via SFTP, then strip any Windows CRLF line endings:</p>
+    <pre><code>cd /opt/eigen-otp
+sed -i 's/\r$//' server.py eigen-otp.service</code></pre>
+  </div>
+  <div style="text-align:center;">
+    <img class="real-img" src="assets/s06_mobaxterm_sftp.png" alt="SFTP upload path" style="width:138px;margin:0 auto;">
+    <div class="shot-subcap" style="font-size:7pt;">Figure 3-1: SFTP Target Path</div>
+  </div>
+</div>
+
+<h2>3.3 Obtain Aliyun UID, Initialize Configuration &amp; Save Master Token</h2>
+<p><strong>Step 1 — Get Alibaba Cloud Owner UID ([Credential ②])</strong>: On any Windows ECS under your Alibaba Cloud account, run in PowerShell to read the official <code>owner-account-id</code> from IMDSv2:</p>
+<pre><code>$t = Invoke-RestMethod -Method PUT -Uri "http://100.100.100.200/latest/api/token" -Headers @{"X-aliyun-ecs-metadata-token-ttl-seconds"="60"}
+(Invoke-RestMethod -Uri "http://100.100.100.200/latest/dynamic/instance-identity/document" -Headers @{"X-aliyun-ecs-metadata-token"=$t})."owner-account-id"</code></pre>
+<p><strong>Step 2 — Initialize <code>config.json</code> and record <code>vps_master_token</code> ([Credential ③])</strong>:</p>
+<pre><code>cd /opt/eigen-otp
+python3 server.py --init-config --owner-account-id &lt;Credential②:ALIYUN_UID&gt;</code></pre>
+<div class="callout warn">
+  <div class="callout-title">Required: Immediately copy and save the printed vps_master_token ([Credential ③])</div>
+  <p style="margin-bottom:0;">
+    The command outputs a random 32-character <code>vps_master_token</code>. Save it now — both <strong>Section 4.2 (Local VMware Image)</strong> and <strong>Section 5.2 (Alibaba Cloud VPS Image)</strong> use this exact same token (you can re-display it anytime via <code>python3 /opt/eigen-otp/server.py --show-urls</code>).
+  </p>
+</div>
+<div class="fig-box">
+  <div class="term-win">
+    <div class="term-bar">
+      <div class="term-dots"><span style="background:#ef4444;"></span><span style="background:#f59e0b;"></span><span style="background:#10b981;"></span> AWS Ubuntu SSH Terminal</div>
+      <span>Initialization Output (Sanitized)</span>
+    </div>
+    <div class="term-body">
+      <div><span class="t-prompt">ubuntu@aws:/opt/eigen-otp$</span> <span class="t-cmd">python3 server.py --init-config --owner-account-id 1234567890123456</span></div>
+      <div class="t-ok">[OK] Generated config.json (Aliyun attestation enabled for 1234567890123456).</div>
+      <div style="color:#94a3b8;">=== Unified Master Token (Shared by all Aliyun VPS &amp; Local Classroom VMware images) ===</div>
+      <div class="t-hl"><span class="pin amber">3</span><strong>vps_master_token = AbCdEfGh12345678IjKlMnOpQrStUvWx</strong> &nbsp;← Save [Credential ③] for Sec. 4.2 &amp; 5.2</div>
+      <div style="color:#94a3b8;">=== Account Auto-Mapping === &nbsp; [vlab01]~[vlab04] demo_names: Eigen_Demo1 ~ Eigen_Demo4</div>
+    </div>
+  </div>
+  <div class="fig-cap">Figure 3-2: Expected --init-config output and location of [Credential ③] vps_master_token</div>
+</div>
+
+<div style="break-inside:avoid;">
+<p><strong>Step 3 — Edit <code>config.json</code> with your Gmail, classroom password, and RemoteLab seat credentials</strong>:</p>
+<pre><code>nano /opt/eigen-otp/config.json   <span class="cmd-comment"># Press Ctrl+O + Enter to save, Ctrl+X to exit</span></code></pre>
+</div>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:31%;"><code>config.json</code> Key</th>
+      <th style="width:24%;">Recommended Value</th>
+      <th style="width:45%;">Purpose &amp; Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>gmail_user</code></td>
+      <td><code>your-lab@gmail.com</code></td>
+      <td><strong>Required</strong>: Master Gmail address for this region</td>
+    </tr>
+    <tr>
+      <td><code>gmail_app_password</code></td>
+      <td><code>&lt;Cred①:16-char pw&gt;</code></td>
+      <td><strong>Required</strong>: 16-character Gmail App Password from Section 2.3</td>
+    </tr>
+    <tr>
+      <td><code>listen_host</code> / <code>listen_port</code></td>
+      <td><code>0.0.0.0</code> / <code>8085</code></td>
+      <td>Keep default for local Docker NPM reverse proxy</td>
+    </tr>
+    <tr>
+      <td><code>code_ttl_seconds</code> / <code>idle_refresh_seconds</code></td>
+      <td><code>300</code> / <code>10</code></td>
+      <td>Keep default: 5-min OTP TTL, 10s IMAP IDLE safety refresh</td>
+    </tr>
+    <tr>
+      <td><code>require_aliyun_attestation</code></td>
+      <td><code>true</code></td>
+      <td><strong>Keep true</strong>: Enforces Alibaba Cloud IMDSv2 PKCS#7 hardware verification</td>
+    </tr>
+    <tr>
+      <td><code>aliyun_owner_account_ids</code></td>
+      <td><code>["&lt;Cred②:UID&gt;"]</code></td>
+      <td>Auto-filled by Step 2; restricts RemoteLab OTP access to your Aliyun UID</td>
+    </tr>
+    <tr>
+      <td><code>vps_master_token</code></td>
+      <td><code>&lt;Cred③:32-char&gt;</code></td>
+      <td>Auto-generated by Step 2; <strong>shared by all Local Classroom VMware &amp; Aliyun VPS images</strong></td>
+    </tr>
+    <tr style="background:#f0fdfa;">
+      <td><code>classroom_login_password</code></td>
+      <td>Classroom Eigen Password</td>
+      <td><strong>New in v3.3 (Local Classroom)</strong>: Shared classroom password served via <code>/api/classroom/pwd</code> for zero-clipboard auto-fill; edit this line &amp; restart to rotate globally</td>
+    </tr>
+    <tr>
+      <td><code>accounts.vlab0X.email</code></td>
+      <td><code>your-lab+vlab0X@gmail.com</code></td>
+      <td><strong>Required (RemoteLab)</strong>: Registered Gmail alias for each cloud station</td>
+    </tr>
+    <tr>
+      <td><code>accounts.vlab0X.login_password</code></td>
+      <td>Seat Eigen Password</td>
+      <td><strong>Required (RemoteLab)</strong>: Stored on AWS only; delivered to memory for zero-clipboard auto-fill</td>
+    </tr>
+    <tr>
+      <td><code>accounts.vlab0X.demo_names</code></td>
+      <td><code>["Eigen_Demo1"]</code> etc.</td>
+      <td>Verify match against Siemens RemoteLab <code>pO_DNAME</code> station names</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3.4 Self-Check, systemd Persistence &amp; Service Restart</h2>
+<pre><code><span class="cmd-comment"># 1. Validate JSON syntax (prevent missing commas) and test OpenSSL + Gmail IMAP (expect two [OK]s)</span>
+python3 -m json.tool /opt/eigen-otp/config.json &gt; /dev/null &amp;&amp; echo "JSON OK"
+python3 /opt/eigen-otp/server.py --test-imap --config /opt/eigen-otp/config.json
+<span class="cmd-comment"># 2. First-time setup: register and start the systemd background service</span>
+sudo chown -R $(whoami):$(whoami) /opt/eigen-otp
+sed -i "s/^User=.*/User=$(whoami)/" /opt/eigen-otp/eigen-otp.service
+sudo cp /opt/eigen-otp/eigen-otp.service /etc/systemd/system/eigen-otp.service
+sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now eigen-otp
+<span class="cmd-comment"># 3. Whenever you later edit config.json (e.g. password updates) or upgrade server.py, restart the service:</span>
+sudo systemctl restart eigen-otp
+<span class="cmd-comment"># 4. Verify service status, local health endpoint, and host private IP (needed for NPM in Sec. 3.5)</span>
+sudo systemctl status eigen-otp --no-pager
+curl -s http://127.0.0.1:8085/health; echo
+hostname -I   <span class="cmd-comment"># Record the first private IPv4 address (e.g., 172.xx.xx.xx)</span></code></pre>
+
+<div class="fig-box">
+  <div class="term-win">
+    <div class="term-bar">
+      <div class="term-dots"><span style="background:#ef4444;"></span><span style="background:#f59e0b;"></span><span style="background:#10b981;"></span> AWS Ubuntu Verification Output</div>
+      <span>Expected Healthy State</span>
+    </div>
+    <div class="term-body" style="font-size:7.2pt;">
+      <div><span class="t-prompt">$</span> <span class="t-cmd">python3 /opt/eigen-otp/server.py --test-imap --config /opt/eigen-otp/config.json</span></div>
+      <div><span class="t-ok">[OK] OpenSSL found: /usr/bin/openssl</span> &nbsp;|&nbsp; <span class="t-ok">[OK] IMAP login OK (your-lab@gmail.com), mailbox 'INBOX'</span></div>
+      <div style="margin-top:3px;"><span class="t-prompt">$</span> <span class="t-cmd">sudo systemctl status eigen-otp --no-pager</span></div>
+      <div><span class="t-ok">● eigen-otp.service</span> — Active: <span class="t-ok">active (running)</span> &nbsp;|&nbsp; <span style="color:#94a3b8;">Connected to Gmail IMAP... Entering real-time IDLE mode.</span></div>
+      <div style="margin-top:3px;"><span class="t-prompt">$</span> <span class="t-cmd">hostname -I</span> &nbsp;→&nbsp; <strong style="color:#fde68a;">172.xx.xx.xx</strong> <span style="color:#94a3b8;">... &nbsp;← Use this private IP as Forward Hostname/IP in NPM</span></div>
+    </div>
+  </div>
+  <div class="fig-cap">Figure 3-3: Expected --test-imap, systemd active status, and private IP verification output</div>
+</div>
+
+<h2>3.5 Configure DNS &amp; Nginx Proxy Manager (HTTPS Reverse Proxy)</h2>
+<ol>
+  <li><strong>DNS A Record</strong>: Create a dedicated subdomain (e.g., <code>otp.your-domain.com</code>, recorded as <strong>[Credential ④]</strong>) pointing to the AWS server's public IPv4. Keep Cloudflare proxy set to <strong>DNS Only (grey cloud)</strong> for clean Let's Encrypt issuance (<strong>Figure 3-4</strong>).</li>
+</ol>
+<div class="fig-box">
+  <img class="real-img" src="assets/s08_cloudflare_dns.png" alt="Cloudflare DNS A record">
+  <div class="fig-cap">Figure 3-4: Adding the subdomain A record (① Type A → ② AWS Public IP → ③ DNS Only grey cloud)</div>
+</div>
+
+<ol start="2">
+  <li><strong>Nginx Proxy Manager (NPM)</strong>: Add a new Proxy Host following the three steps in <strong>Figure 3-5</strong> — forward to your private IP on port <code>8085</code> with <strong>Cache Assets OFF</strong> and <strong>Force SSL ON</strong>:</li>
+</ol>
+<div class="fig-box">
+  <div class="shot-grid-3">
+    <div>
+      <img class="real-img" src="assets/s09_npm_details.png" alt="NPM Details tab">
+      <div class="shot-subcap">① Details: Domain, Private IP, Port 8085, Cache OFF</div>
+    </div>
+    <div>
+      <img class="real-img" src="assets/s10_1_npm_ssl_cert.png" alt="NPM SSL Certificate">
+      <div class="shot-subcap">② SSL: Request Let's Encrypt / Wildcard Cert</div>
+    </div>
+    <div>
+      <img class="real-img" src="assets/s10_2_npm_ssl_force.png" alt="NPM Force SSL">
+      <div class="shot-subcap">③ SSL: Enable Force SSL and click Save</div>
+    </div>
+  </div>
+  <div class="fig-cap">Figure 3-5: Nginx Proxy Manager Proxy Host configuration (desensitized)</div>
+</div>
+
+<h2>3.6 Server Go-Live Health Verification</h2>
+<p>Open <code>https://&lt;Credential④:YOUR_HTTPS_DOMAIN&gt;/health</code> in any browser and confirm all 3 boolean flags return <code>true</code> (and verify <code>classroom_pwd=enabled</code> in <code>journalctl -u eigen-otp -n 10</code>). Your central hub is now ready for <strong>Chapter 4 (Local VMware)</strong> and <strong>Chapter 5 (Alibaba Cloud VPS)</strong>:</p>
+<div class="fig-box" style="padding:8px 10px;">
+  <div class="term-win">
+    <div class="term-bar"><span><span class="pin green">✓</span> Public HTTPS Health Check: <code>https://&lt;Credential④:YOUR_HTTPS_DOMAIN&gt;/health</code></span><span class="t-ok">HTTP 200 OK</span></div>
+    <div class="term-body" style="font-size:7.6pt;">
+      {"ok": <span class="t-ok">true</span>, "imap_connected": <span class="t-ok">true</span>, "aliyun_attestation_required": <span class="t-ok">true</span>, "accounts_count": 4}
+    </div>
+  </div>
+  <div class="fig-cap">Figure 3-6: Expected HTTPS /health response confirming IMAP IDLE and attestation readiness</div>
+</div>
+
+<!-- ==================== CHAPTER 4 (LOCAL CLASSROOM VMWARE) ==================== -->
+<h1 class="section-break"><span class="sec-num">Chapter 4</span> Local Classroom Golden VMware Image Deployment SOP</h1>
+
+<h2>4.1 Local Classroom Architecture &amp; Core Capabilities</h2>
+<p>
+  For offline SITRAIN classroom VMware environments, v3.3 provides a dedicated lightweight helper, <code>EigenClassroomHelper_v3.3.exe</code> (25 KB), enabling standardized single-image deployment and cloud-managed password protection:
+</p>
+<div class="grid-3">
+  <div class="mini-card">
+    <h4><span class="badge teal">Feature 1</span> Single Golden VMware Image</h4>
+    <p>Each region maintains only <strong>1 unified golden VMware image</strong>. The helper runs silently in the background and surfaces only when Eigen launches, with zero impact on other courses.</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">Feature 2</span> Zero Local Password Storage</h4>
+    <p>The shared classroom Eigen password lives only in AWS <code>classroom_login_password</code>. Rotating it requires editing one line on AWS and restarting — <strong>no image rebuild required</strong>.</p>
+  </div>
+  <div class="mini-card">
+    <h4><span class="badge teal">Feature 3</span> Zero-Clipboard Direct Fill</h4>
+    <p>Fetches the password into transient memory and injects directly into <code>EigenEngineeringAgent</code>'s masked password box via UI Automation — <strong>never touching the clipboard</strong>.</p>
+  </div>
+</div>
+
+<h2>4.2 Silent Installation, In-Place Upgrade &amp; Uninstall SOP (Inside VMware VM)</h2>
+<p>
+  After setting <code>classroom_login_password</code> in AWS <code>config.json</code> and restarting <code>eigen-otp</code>, copy the <strong>2 files</strong> from <code>classroom-client/</code> (<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenClassroomHelper_v3.3.exe"><code>EigenClassroomHelper_v3.3.exe</code></a> and <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_classroom.ps1"><code>install_classroom.ps1</code></a>) into <code>C:\Temp\</code> inside the golden VMware VM, then run in an <strong>elevated (Administrator) PowerShell</strong> using the exact same HTTPS domain and Master Token:
+</p>
+<pre><code>cd C:\Temp
+<span class="cmd-comment"># 1. Fresh install / reinstall after uninstall (both -ServerUrl and -MasterToken are required):</span>
+powershell -ExecutionPolicy Bypass -File .\install_classroom.ps1 -ServerUrl "https://&lt;Cred④:YOUR_HTTPS_DOMAIN&gt;" -MasterToken "&lt;Cred③:VPS_MASTER_TOKEN&gt;"
+
+<span class="cmd-comment"># 2. If already installed and not uninstalled, upgrade an updated .exe in-place (preserves existing config):</span>
+powershell -ExecutionPolicy Bypass -File .\install_classroom.ps1 -UpgradeInPlace
+
+<span class="cmd-comment"># 3. Complete uninstall (stops process, removes scheduled task and hidden config directory):</span>
+powershell -ExecutionPolicy Bypass -File .\uninstall_classroom.ps1</code></pre>
+<p>
+  A green <code>[OK] Installed and started successfully!</code> confirms deployment: the binary is installed silently into hidden folder <code>C:\ProgramData\SiemensClassroomHelper\schhelper.exe</code> with an <code>AtLogOn</code> scheduled task (<code>SiemensClassroomSessionHelper</code>) for permanent auto-start across reboots. Only the domain and Master Token are saved locally — <strong>zero Eigen passwords are stored on disk</strong>.
+</p>
+
+<h2>4.3 Trainee Experience &amp; Zero-Plaintext Verification</h2>
+<div class="fig-box" style="padding:8px 10px;">
+  <img class="real-img" src="assets/s14_classroom_helper.png" alt="Local Classroom Minimal Password Helper HD UI" style="max-width:348px;margin:0 auto;">
+  <div class="fig-cap">Figure 4-1: Minimal Local Classroom Password Helper (EigenClassroomHelper_v3.3.exe) — Zero-clipboard direct password auto-fill</div>
+</div>
+
+<ol style="font-size:9pt;">
+  <li><strong>Automatic Appearance</strong>: Remains completely hidden during non-Eigen sessions. When <code>EigenEngineeringAgent</code> launches, the minimal password card automatically appears at the bottom-right corner (no email or OTP clutter).</li>
+  <li><strong>Zero-Clipboard Auto-Fill</strong>: The trainee enters their assigned classroom alias email (e.g., <code>your-lab+05@gmail.com</code>), advances to the password page, and clicks the teal <strong>Auto-Fill</strong> button (<code>自动填密</code>). The helper fetches the password from AWS into transient memory, verifies the foreground window is <code>EigenEngineeringAgent</code> and the focused element has <code>IsPassword == true</code>, injects &amp; submits immediately, and zeroes memory.</li>
+  <li><strong>OTP &amp; Lifecycle Behavior</strong>: The classroom trainer provides the 6-digit OTP forwarded to their corporate email (Chapter 2). The card <strong>never disappears on a timeout</strong> — it hides only when clicking <code>×</code> or closing Eigen (press <strong><code>Ctrl + Alt + E</code></strong> anytime to toggle).</li>
+</ol>
+
+<h2>4.4 Pre-Distribution Acceptance Checklist (Local VMware Golden Image)</h2>
+<ul class="checklist">
+  <li>Press <code>Ctrl + Alt + E</code> to verify the card appears; open <code>EigenEngineeringAgent</code>, advance to the password screen, click <strong>Auto-Fill</strong>, confirm automatic submission, and verify pressing <code>Ctrl + V</code> in Notepad pastes <strong>zero password plaintext</strong>.</li>
+  <li>Close <code>EigenEngineeringAgent</code> and verify the card hides automatically; reboot the VM once to confirm <code>schhelper.exe</code> starts automatically in the background.</li>
+  <li><strong>Delete the temporary <code>C:\Temp</code> folder</strong> and empty the Recycle Bin before shutting down and distributing the golden VMware image.</li>
+  <li><strong>Recommended VMware Settings</strong>: Use <strong>NAT networking</strong> to share host network connectivity cleanly, and enable <strong>"Synchronize guest time with host"</strong> in VMware Tools to prevent clock drift after snapshot restores.</li>
+</ul>
+
+<!-- ==================== CHAPTER 5 (ALIBABA CLOUD REMOTELAB) ==================== -->
+<h1 class="section-break"><span class="sec-num">Chapter 5</span> Alibaba Cloud Windows Lab Image Deployment SOP</h1>
+
+<h2>5.1 Mandatory Prerequisite: Initial Eigen Login &amp; Log Off</h2>
+<div class="callout danger">
+  <div class="callout-title">Critical Requirement (Enables Email OTP Option on Cloud Images)</div>
+  <p style="margin-bottom:0;">
+    When Siemens ID signs into a brand-new image for the <strong>first time</strong>, it defaults only to Authenticator App or Recovery Code without showing the Email OTP option. Therefore, when preparing <code>vlab01</code>–<code>vlab04</code> images, <strong>follow this exact sequence</strong>:<br>
+    <strong>①</strong> Open Eigen on the image and complete one full sign-in with the assigned alias (<code>&lt;master&gt;+vlab0X@gmail.com</code>) using Authenticator → <strong>②</strong> Once logged in, click <strong>Log off</strong> as shown in <strong>Figure 5-1</strong> → <strong>③</strong> Install the v3.3 helper (Section 5.2) and save the Alibaba Cloud custom image.<br>
+    On every subsequent lab boot, trainees can click <strong>Try another way → Email</strong> to trigger email OTP delivery.
+  </p>
+</div>
+<div class="fig-box">
+  <img class="real-img" src="assets/s11_eigen_logoff.png" alt="Eigen Log Off Path" style="max-height:250px;width:auto;margin:0 auto;">
+  <div class="fig-cap">Figure 5-1: Required Log Off path after initial verification (① Bottom-left Settings gear → ② Profile &amp; License → ③ Log off)</div>
+</div>
+
+<h2>5.2 Silent Installation, In-Place Upgrade &amp; Uninstall SOP (Identical Across All Lab Images)</h2>
+<p>Copy the <strong>2 files</strong> from <code>vps-client/</code> (<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a> and <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_vps.ps1"><code>install_vps.ps1</code></a>) into <code>C:\Temp\</code> on the Alibaba Cloud VPS and run in an <strong>elevated (Administrator) PowerShell</strong>:</p>
+<pre><code>cd C:\Temp
+<span class="cmd-comment"># 1. Fresh install / reinstall after uninstall (both -ServerUrl and -MasterToken are required):</span>
+powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -ServerUrl "https://&lt;Cred④:YOUR_HTTPS_DOMAIN&gt;" -MasterToken "&lt;Cred③:VPS_MASTER_TOKEN&gt;"
+
+<span class="cmd-comment"># 2. If already installed and not uninstalled, upgrade an updated .exe in-place (preserves existing config):</span>
+powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -UpgradeInPlace
+
+<span class="cmd-comment"># 3. Complete uninstall (stops process, removes scheduled task and hidden config directory):</span>
+powershell -ExecutionPolicy Bypass -File .\uninstall_vps.ps1</code></pre>
+<p>Seeing green <code>[OK] Installed and started successfully!</code> confirms silent deployment into hidden folder <code>C:\ProgramData\SiemensVLabHelper\svlhelper.exe</code> with permanent <code>AtLogOn</code> auto-start (task <code>SiemensVLabSessionHelper</code>) and zero local passwords on disk.</p>
+
+<h2>5.3 Trainee Interactive UI &amp; Guided Login Flow</h2>
+<div class="fig-box" style="padding:7px 10px;">
+  <div class="eigen-pair">
+    <div class="eigen-shot" style="max-width:262px;">
+      <img src="assets/s13_wait.png" alt="VPS Helper Waiting State HD">
+      <div class="eigen-shot-lbl" style="font-size:7.4pt;"><span class="pin">1</span> Auto-Popup: Email Copy &amp; Zero-Clipboard Auto-Fill</div>
+    </div>
+    <div class="eigen-arrow">➜</div>
+    <div class="eigen-shot" style="max-width:262px;">
+      <img src="assets/s13_otp.png" alt="VPS Helper OTP Received State HD">
+      <div class="eigen-shot-lbl" style="font-size:7.4pt;"><span class="pin green">2</span> 2–10s Live 6-Digit OTP Display</div>
+    </div>
+  </div>
+  <div class="fig-cap">Figure 5-2: EigenVLabHelper_v3.3.exe High-DPI UI (Waiting State ➜ Live OTP Received State, desensitized)</div>
+</div>
+
+<ol style="font-size:9pt;">
+  <li><strong>Automatic Launch Detection</strong>: Opening <code>EigenEngineeringAgent</code> automatically pops up the floating card at the bottom-right corner without stealing window focus.</li>
+  <li><strong>Email Copy + Zero-Clipboard Auto-Fill</strong>: Click Copy Email to enter the account address in Eigen, advance to the password screen, and click the teal <strong>Auto-Fill</strong> button (<code>自动填密</code>) to inject and submit directly without touching the clipboard.</li>
+  <li><strong>Built-In 2FA Prompt</strong>: The amber banner guides trainees to click <strong>Try another way → Email</strong> in Eigen (see <strong>Figure 5-3</strong>).</li>
+  <li><strong>Live 6-Digit OTP</strong>: Within 2–10 seconds, the teal border flashes and displays the large grouped 6-digit OTP with exact arrival timestamp for manual entry into Eigen.</li>
+  <li><strong>Smart Visibility (No Timeout Auto-Hide)</strong>: Stays visible while Eigen runs; hides only when clicking <code>×</code> or exiting Eigen (press <strong><code>Ctrl + Alt + E</code></strong> anytime to toggle).</li>
+</ol>
+
+<div class="fig-box" style="padding:7px 10px;">
+  <div class="eigen-pair">
+    <div class="eigen-shot" style="max-width:232px;">
+      <img src="assets/eigen_step1_try_another.png" alt="Click Try another way">
+      <div class="eigen-shot-lbl" style="font-size:7.4pt;"><span class="pin">1</span> Click "Try another way"</div>
+    </div>
+    <div class="eigen-arrow">➜</div>
+    <div class="eigen-shot" style="max-width:232px;">
+      <img src="assets/eigen_step2_email.png" alt="Select Email">
+      <div class="eigen-shot-lbl" style="font-size:7.4pt;"><span class="pin">2</span> Select "Email" to send OTP</div>
+    </div>
+  </div>
+  <div class="fig-cap">Figure 5-3: Two-step Email OTP trigger inside Eigen Engineering Agent</div>
+</div>
+
+<h2>5.4 Pre-Capture Acceptance Checklist (Alibaba Cloud Image)</h2>
+<ul class="checklist">
+  <li>Press <code>Ctrl + Alt + E</code> and confirm green status (<code>● 安全就绪</code>) with the expected seat name (e.g., <code>Eigen_vlab01</code>).</li>
+  <li>Close and reopen <code>EigenEngineeringAgent</code> to verify automatic popup on launch and automatic hide on exit.</li>
+  <li>Test Copy Email → <strong>Auto-Fill</strong> on password screen (confirm Notepad <code>Ctrl + V</code> pastes nothing) → trigger Email OTP → verify 2–10s code arrival &amp; login, then <strong>Log off</strong>.</li>
+  <li><strong>Delete the temporary <code>C:\Temp</code> directory</strong> and empty the Recycle Bin.</li>
+  <li>Shut down the ECS, capture the Alibaba Cloud custom image, and verify one live RemoteLab booking boot.</li>
+</ul>
+
+<!-- ==================== CHAPTER 6 ==================== -->
+<h1 class="section-break"><span class="sec-num">Chapter 6</span> Cross-Region Reuse, Migration &amp; Team Isolation</h1>
+
+<h2>6.1 File Distribution Matrix by Operational Scenario</h2>
+<p>Strictly distinguish between migrating your own server versus enabling another SITRAIN region — <strong>never share a production <code>config.json</code> containing real passwords or tokens across regions or upload it to GitHub</strong>:</p>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:21%;">Scenario</th>
+      <th style="width:27%;">Files to Transfer / Share</th>
+      <th style="width:52%;">Execution Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Scenario 1:<br>Same-Region AWS Server Migration</strong><br><span class="badge teal">Reuse All Existing Images</span></td>
+      <td><strong>3 Files</strong>:<br>1. <code>server.py</code><br>2. <code>eigen-otp.service</code><br>3. Private backup of regional <code>config.json</code></td>
+      <td>
+        1. Upload these 3 files to <code>/opt/eigen-otp/</code> on the new Ubuntu server and start <code>systemd</code>;<br>
+        2. Configure the same HTTPS domain in NPM pointing to port <code>8085</code> and switch DNS A record to the new server IP;<br>
+        3. <strong>Zero changes needed on existing Local VMware or Alibaba Cloud images</strong> — all clients reconnect seamlessly!
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Scenario 2:<br>New SITRAIN Region Independent Setup</strong><br><span class="badge red">Never Share config.json</span></td>
+      <td><strong>Sanitized Kit Only</strong> (<code>Eigen_Deploy_Kit_v3.3.zip</code>):<br>1. <code>server/</code> (2 files)<br>2. <code>vps-client/</code> (3 files)<br>3. <code>classroom-client/</code> (3 files)</td>
+      <td>
+        1. Prepare a dedicated regional master Gmail, an Ubuntu cloud server with Gmail IMAP access, and an HTTPS domain;<br>
+        2. Follow <strong>Chapter 2 → Chapter 3</strong> to initialize an isolated <code>config.json</code> and unique <code>vps_master_token</code>;<br>
+        3. Deploy <strong>Chapter 4 (Local VMware)</strong> and/or <strong>Chapter 5 (Alibaba Cloud VPS)</strong> as required.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6.2 Backup, Disaster Recovery &amp; Isolation Guidelines</h2>
+<div class="callout info">
+  <div class="callout-title">Key Security &amp; Recovery Checklist</div>
+  <ul style="margin-bottom:0;">
+    <li><strong>Back up the single stateful file</strong>: <code>/opt/eigen-otp/config.json</code> is the only file containing credentials and keys; save an encrypted backup after any password change or seat expansion.</li>
+    <li><strong>Zero-downtime server replacement</strong>: Reusing the backed-up <code>config.json</code> and pointing the same HTTPS domain to a new Ubuntu host restores all existing classroom VMware and Alibaba Cloud images within minutes.</li>
+    <li><strong>Changing domains</strong>: Re-run the Section 4.2 / Section 5.2 install command with the new <code>-ServerUrl</code> and re-save the image.</li>
+    <li><strong>Regional isolation</strong>: Every SITRAIN region must run <code>--init-config</code> independently to generate unique <code>vps_master_token</code> and <code>aliyun_owner_account_ids</code> allowlists.</li>
+  </ul>
+</div>
+
+<!-- ==================== CHAPTER 7 ==================== -->
+<h1 class="section-break"><span class="sec-num">Chapter 7</span> Daily Operations, Password Rotation &amp; Troubleshooting</h1>
+
+<h2>7.1 Frequent AWS Server Maintenance Commands</h2>
+<pre><code><span class="cmd-comment"># Validate config.json syntax after any edit (prevents HTTP 502 from stray commas)</span>
+python3 -m json.tool /opt/eigen-otp/config.json &gt; /dev/null &amp;&amp; echo "JSON OK"
+
+<span class="cmd-comment"># Display current Master Token and all seat Demo / Image ID mappings</span>
+python3 /opt/eigen-otp/server.py --show-urls --config /opt/eigen-otp/config.json
+
+<span class="cmd-comment"># Stream live OTP, classroom password, and attestation logs (Ctrl+C to exit)</span>
+sudo journalctl -u eigen-otp -f
+
+<span class="cmd-comment"># Apply config.json changes and verify service health</span>
+sudo systemctl restart eigen-otp &amp;&amp; curl -s http://127.0.0.1:8085/health; echo</code></pre>
+
+<div class="grid-2">
+  <div class="mini-card">
+    <h4>Task 1: Rotate Classroom or Cloud Lab Passwords</h4>
+    <p><strong>No VMware or Alibaba Cloud image rebuild needed!</strong> Edit <code>classroom_login_password</code> (for all local classrooms) or <code>accounts.vlab0X.login_password</code> in AWS <code>config.json</code>, validate JSON, and run <code>sudo systemctl restart eigen-otp</code>.</p>
+  </div>
+  <div class="mini-card">
+    <h4>Task 2: Scale Up Cloud Lab Seats (e.g., Add <code>vlab05</code>)</h4>
+    <p>1. Duplicate an entry under <code>accounts</code> in AWS <code>config.json</code> with the new alias, random token, password, and <code>"demo_names": ["Eigen_Demo5"]</code>, then restart;<br>2. Run the <strong>identical Section 5.2 install command</strong> on the new VPS image.</p>
+  </div>
+  <div class="mini-card">
+    <h4>Task 3: Test a Cloud Image Without an Active Booking</h4>
+    <p>When booting an Alibaba Cloud ECS directly from console (<code>GetUserInfo</code> returns empty), add the image's <code>image-id</code> (e.g., <code>m-2ze...</code>) to <code>image_ids</code> in AWS <code>config.json</code> and restart.</p>
+  </div>
+  <div class="mini-card">
+    <h4>Task 4: Uninstall Client Helpers</h4>
+    <p>Run <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a> on Alibaba Cloud VPS or <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_classroom.ps1"><code>uninstall_classroom.ps1</code></a> in local VMware (note: reinstalling after uninstall requires passing <code>-ServerUrl</code> again).</p>
+  </div>
+</div>
+
+<h2>7.2 Troubleshooting Quick Reference</h2>
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:24%;">Symptom / Error</th>
+      <th style="width:32%;">Common Cause</th>
+      <th style="width:44%;">Resolution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Auto-Fill returns <code>HTTP 502</code></td>
+      <td>① JSON syntax error (missing/extra comma) prevented <code>eigen-otp</code> from starting; ② <code>ufw</code> blocks Docker-to-host port 8085.</td>
+      <td>Run <code>python3 -m json.tool /opt/eigen-otp/config.json</code> to locate the syntax error, fix and restart; if <code>ufw</code> is active, allow <code>172.16.0.0/12 → 8085/tcp</code>.</td>
+    </tr>
+    <tr>
+      <td>Auto-Fill says password box not found</td>
+      <td><code>EigenEngineeringAgent</code> is still on the email screen or not open, so no active <code>IsPassword</code> field exists.</td>
+      <td>Enter the email in Eigen and advance to the password input screen first, then click Auto-Fill (built-in anti-hijack protection).</td>
+    </tr>
+    <tr>
+      <td>Reinstall prompts for missing <code>-ServerUrl</code></td>
+      <td>Uninstalling removed the previous <code>config.json</code>, and standard install scripts do not hardcode any domain.</td>
+      <td>Pass both <code>-ServerUrl "https://&lt;your-domain&gt;"</code> and <code>-MasterToken "..."</code> on fresh install or reinstall; use <code>-UpgradeInPlace</code> only when upgrading an installed client.</td>
+    </tr>
+    <tr>
+      <td><code>--test-imap</code> returns <code>Invalid credentials</code></td>
+      <td>① Standard Gmail password used instead of 16-char App Password; ② App Password generated under the wrong Google account.</td>
+      <td>Confirm the active Google account avatar, enable 2-Step Verification, generate a fresh 16-char App Password, and update <code>config.json</code>.</td>
+    </tr>
+    <tr>
+      <td>Card shows <code>403 Forbidden</code></td>
+      <td>① Mismatched <code>-MasterToken</code>; ② Alibaba Cloud ECS Owner UID not in <code>aliyun_owner_account_ids</code>.</td>
+      <td>Inspect <code>sudo journalctl -u eigen-otp -n 20</code> on AWS to see the exact rejection reason and verify token/UID alignment.</td>
+    </tr>
+    <tr>
+      <td>Cloud card stuck on waiting for seat match</td>
+      <td>① No active RemoteLab booking for this ECS IP; ② <code>demo_names</code> mismatch in <code>config.json</code>.</td>
+      <td>Check <code>sudo journalctl -u eigen-otp -n 20</code> — the log prints the exact unmatched <code>image_id</code> and <code>demo_name</code>; add it to <code>config.json</code> and restart.</td>
+    </tr>
+    <tr>
+      <td>No OTP email arrives in Eigen</td>
+      <td>Eigen defaults to Authenticator App instead of Email verification.</td>
+      <td>Follow the amber card prompt: click <strong>Try another way → Email</strong> in Eigen; click Refresh on the card if needed.</td>
+    </tr>
+    <tr>
+      <td>Inspect local client diagnostic logs</td>
+      <td>Need details on attestation, UIA control detection, or network errors.</td>
+      <td>Check sanitized hidden logs (zero passwords/OTPs logged): Aliyun <code>C:\ProgramData\SiemensVLabHelper\helper.log</code>; Local Classroom <code>C:\ProgramData\SiemensClassroomHelper\helper.log</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
