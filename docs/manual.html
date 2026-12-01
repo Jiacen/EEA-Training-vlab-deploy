@@ -936,16 +936,16 @@
       <tr>
         <td class="k">系统组件版本</td>
         <td class="v">
-          <div class="meta-line"><span class="meta-role srv">服务端</span><span>云端中转服务 <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/server.py"><code>server.py</code></a> v3</span></div>
-          <div class="meta-line"><span class="meta-role cli">客户端</span><span>云端实验台助手 <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/raw/main/vps-client/EigenVLabHelper_v3.2.exe"><code>EigenVLabHelper_v3.2.exe</code></a></span></div>
+          <div class="meta-line"><span class="meta-role srv">服务端</span><span>云端中转服务 <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/server.py"><code>server.py</code></a> v3</span></div>
+          <div class="meta-line"><span class="meta-role cli">客户端</span><span>云端实验台助手 <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/EigenVLabHelper_v3.2.exe"><code>EigenVLabHelper_v3.2.exe</code></a></span></div>
         </td>
       </tr>
       <tr>
-        <td class="k">核心交付文件<br><span style="font-size:7.6pt;font-weight:400;color:#64748b;">点击文件名直接获取</span></td>
+        <td class="k">核心交付文件<br><span style="font-size:7.6pt;font-weight:400;color:#64748b;">点击文件名直接下载</span></td>
         <td class="v">
-          <div class="meta-line"><span class="meta-role srv">服务端</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/server.py"><code>server.py</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/eigen-otp.service"><code>eigen-otp.service</code></a></span></div>
-          <div class="meta-line"><span class="meta-role cli">客户端</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/raw/main/vps-client/EigenVLabHelper_v3.2.exe"><code>EigenVLabHelper_v3.2.exe</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/vps-client/install_vps.ps1"><code>install_vps.ps1</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/vps-client/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a></span></div>
-          <div class="meta-line"><span class="meta-role pkg">整包获取</span><span><a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/archive/refs/heads/main.zip">一键下载完整部署包 (.zip) ↓</a> &nbsp;·&nbsp; <a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy">访问 GitHub 仓库主页</a></span></div>
+          <div class="meta-line"><span class="meta-role srv">服务端</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/server.py"><code>server.py</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/eigen-otp.service"><code>eigen-otp.service</code></a></span></div>
+          <div class="meta-line"><span class="meta-role cli">客户端</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/EigenVLabHelper_v3.2.exe"><code>EigenVLabHelper_v3.2.exe</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/install_vps.ps1"><code>install_vps.ps1</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a></span></div>
+          <div class="meta-line"><span class="meta-role pkg">整包获取</span><span><a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/Eigen_Deploy_Kit_v3.2.zip">一键下载完整部署包 (.zip) ↓</a> &nbsp;·&nbsp; <a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/tag/v3.2">Release v3.2 发布页</a></span></div>
         </td>
       </tr>
       <tr>
@@ -1299,7 +1299,7 @@
     <p>通过 SSH / MobaXterm 以普通用户（如 <code>ubuntu</code>）登录 AWS 服务器，创建部署目录并赋予当前用户权限：</p>
     <pre><code>sudo mkdir -p /opt/eigen-otp
 sudo chown -R $(whoami):$(whoami) /opt/eigen-otp</code></pre>
-    <p>将交付包中的 <strong>2 个服务端文件</strong>（<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/server.py"><code>server.py</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/eigen-otp.service"><code>eigen-otp.service</code></a>）通过 MobaXterm 左侧 SFTP 拖入 <code>/opt/eigen-otp/</code>（如右图），随后清理 Windows 换行符：</p>
+    <p>将交付包中的 <strong>2 个服务端文件</strong>（<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/server.py"><code>server.py</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/eigen-otp.service"><code>eigen-otp.service</code></a>）通过 MobaXterm 左侧 SFTP 拖入 <code>/opt/eigen-otp/</code>（如右图），随后清理 Windows 换行符：</p>
     <pre><code>cd /opt/eigen-otp
 sed -i 's/\r$//' server.py eigen-otp.service</code></pre>
   </div>
@@ -1495,7 +1495,7 @@ hostname -I   <span class="cmd-comment"># 记下输出的第一个内网 IP（�
 </div>
 
 <h2>4.2 一键统一隐藏安装步骤（每台镜像命令完全相同）</h2>
-<p>将 <code>vps-client/</code> 目录中的 <strong>2 个文件</strong>（<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/raw/main/vps-client/EigenVLabHelper_v3.2.exe"><code>EigenVLabHelper_v3.2.exe</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/blob/main/vps-client/install_vps.ps1"><code>install_vps.ps1</code></a>）临时拷入阿里云 VPS（例如 <code>C:\Temp\</code>），以<strong>管理员身份</strong>打开 PowerShell，填入 <strong>第 3.5 节配置的 HTTPS 域名（【凭证 ④】）</strong> 与 <strong>第 3.3 节记下的 <code>vps_master_token</code>（【凭证 ③】）</strong> 并执行：</p>
+<p>将 <code>vps-client/</code> 目录中的 <strong>2 个文件</strong>（<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/EigenVLabHelper_v3.2.exe"><code>EigenVLabHelper_v3.2.exe</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/install_vps.ps1"><code>install_vps.ps1</code></a>）临时拷入阿里云 VPS（例如 <code>C:\Temp\</code>），以<strong>管理员身份</strong>打开 PowerShell，填入 <strong>第 3.5 节配置的 HTTPS 域名（【凭证 ④】）</strong> 与 <strong>第 3.3 节记下的 <code>vps_master_token</code>（【凭证 ③】）</strong> 并执行：</p>
 <pre><code>cd C:\Temp
 powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -ServerUrl "https://&lt;凭证④:你的HTTPS域名&gt;" -MasterToken "&lt;凭证③:vps_master_token&gt;"</code></pre>
 <p>脚本执行完毕看到绿色 <code>[OK] Installed and started successfully!</code> 即表示已完成隐藏部署（程序与配置写入隐藏目录 <code>C:\ProgramData\SiemensVLabHelper\</code>、注册系统登录自启计划任务 <code>SiemensVLabSessionHelper</code>，并已在当前桌面后台启动，本地不保存任何密码）。</p>
@@ -1625,7 +1625,7 @@ sudo systemctl restart eigen-otp</code></pre>
   </div>
   <div class="mini-card">
     <h4>操作 4：在 VPS 上卸载客户端</h4>
-    <p>管理员 PowerShell 运行 <code>uninstall_vps.ps1</code>，或手工执行停止 <code>svlhelper</code> 进程、删除计划任务 <code>SiemensVLabSessionHelper</code> 并删除 <code>C:\ProgramData\SiemensVLabHelper</code>。</p>
+    <p>管理员 PowerShell 运行 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a>，或手工执行停止 <code>svlhelper</code> 进程、删除计划任务 <code>SiemensVLabSessionHelper</code> 并删除 <code>C:\ProgramData\SiemensVLabHelper</code>。</p>
   </div>
 </div>
 

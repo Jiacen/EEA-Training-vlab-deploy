@@ -11,8 +11,9 @@ docs/prepare_screenshots.py
 # Unrelated internal files
 Eigen_A7811_G2M_业务模式图.jpg
 
-# Local build/test artifacts & legacy binaries
+# Local build/test artifacts, legacy binaries & release staging folder
 __pycache__/
 *.pyc
+release/
 vps-client/helper.log
 vps-client/EigenVLabHelper.exe
