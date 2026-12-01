@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>SIEMENS SITRAIN — Eigen 教学环境统一部署与登录指南 (v3.2)</title>
+<title>SIEMENS SITRAIN — Eigen 教学环境统一部署与登录指南 (v3.3)</title>
 <style>
   @page {
     size: A4;
@@ -18,7 +18,7 @@
       vertical-align: bottom;
     }
     @top-right {
-      content: "本地教室 + 远程实验室实施手册 v3.2";
+      content: "本地教室 + 远程实验室实施手册 v3.3";
       font-family: "Microsoft YaHei", sans-serif;
       font-size: 7.5pt;
       color: #64748b;
@@ -901,7 +901,7 @@
 <section class="cover">
   <div class="cover-top">
     <div class="cover-brand">SIEMENS SITRAIN · EIGEN</div>
-    <div class="cover-tag">标准实施指南 · v3.2</div>
+    <div class="cover-tag">标准实施指南 · v3.3</div>
   </div>
 
   <div class="cover-main">
@@ -936,16 +936,18 @@
       <tr>
         <td class="k">系统组件版本</td>
         <td class="v">
-          <div class="meta-line"><span class="meta-role srv">服务端</span><span>云端中转服务 <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/server.py"><code>server.py</code></a> v3</span></div>
-          <div class="meta-line"><span class="meta-role cli">客户端</span><span>云端实验台助手 <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/EigenVLabHelper_v3.2.exe"><code>EigenVLabHelper_v3.2.exe</code></a></span></div>
+          <div class="meta-line"><span class="meta-role srv">服务端</span><span>云端中转服务 <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/server.py"><code>server.py</code></a> v3.3（支持阿里云验签 + 教室云端取密）</span></div>
+          <div class="meta-line"><span class="meta-role cli">云端助手</span><span>阿里云实验台 <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a>（零剪贴板自动填密 + 实时弹码）</span></div>
+          <div class="meta-line"><span class="meta-role cli">教室助手</span><span>本地 VMware <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenClassroomHelper_v3.3.exe"><code>EigenClassroomHelper_v3.3.exe</code></a>（极简零剪贴板自动填密）</span></div>
         </td>
       </tr>
       <tr>
         <td class="k">核心交付文件<br><span style="font-size:7.6pt;font-weight:400;color:#64748b;">点击文件名直接下载</span></td>
         <td class="v">
-          <div class="meta-line"><span class="meta-role srv">服务端</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/server.py"><code>server.py</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/eigen-otp.service"><code>eigen-otp.service</code></a></span></div>
-          <div class="meta-line"><span class="meta-role cli">客户端</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/EigenVLabHelper_v3.2.exe"><code>EigenVLabHelper_v3.2.exe</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/install_vps.ps1"><code>install_vps.ps1</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a></span></div>
-          <div class="meta-line"><span class="meta-role pkg">整包获取</span><span><a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/Eigen_Deploy_Kit_v3.2.zip">一键下载完整部署包 (.zip) ↓</a> &nbsp;·&nbsp; <a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/tag/v3.2">Release v3.2 发布页</a></span></div>
+          <div class="meta-line"><span class="meta-role srv">服务端</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/server.py"><code>server.py</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/eigen-otp.service"><code>eigen-otp.service</code></a></span></div>
+          <div class="meta-line"><span class="meta-role cli">阿里云端</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_vps.ps1"><code>install_vps.ps1</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a></span></div>
+          <div class="meta-line"><span class="meta-role cli">本地教室</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenClassroomHelper_v3.3.exe"><code>EigenClassroomHelper_v3.3.exe</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_classroom.ps1"><code>install_classroom.ps1</code></a>、<a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_classroom.ps1"><code>uninstall_classroom.ps1</code></a></span></div>
+          <div class="meta-line"><span class="meta-role pkg">整包获取</span><span><a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/Eigen_Deploy_Kit_v3.3.zip">一键下载完整部署包 (.zip) ↓</a> &nbsp;·&nbsp; <a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/tag/v3.3">Release v3.3 发布页</a></span></div>
         </td>
       </tr>
       <tr>
@@ -980,7 +982,7 @@
   <li><strong>学员免注册、直接面向教学</strong>：学员进入教室或远程实验台即可直接使用教学环境预绑定的 Eigen 账号，无需使用个人邮箱注册和激活 Siemens ID，彻底简化课堂登录环节。</li>
   <li><strong>单邮箱多别名，一套体系覆盖本地 + 远程</strong>：每个区域仅需维护 1 个主 Gmail，通过加号别名（如 <code>+01</code>～<code>+26</code> 用于本地教室，<code>+vlab01</code>～<code>+vlab04</code> 用于远程云端）即可统一管理数十个独立教学席位。</li>
   <li><strong>本地教室讲师零门槛收码</strong>：通过 Gmail 过滤器按教室号段自动转发到负责讲师的企业邮箱，讲师无需登录主 Gmail 即可实时收到验证码协助学员登录。</li>
-  <li><strong>远程云端实验台全自动分发</strong>：结合海外 AWS 轻量中转服务与 Windows 隐身助手，自动识别当前实验台、一键复制预置账密并在 2～10 秒内自动浮现 6 位验证码，免疫阿里云动态 IP 与镜像还原机制。</li>
+  <li><strong>远程云端实验台全自动分发</strong>：结合海外 AWS 轻量中转服务与 Windows 隐身助手，自动识别当前实验台、一键复制邮箱与零剪贴板自动填密并在 2～10 秒内自动浮现 6 位验证码，免疫阿里云动态 IP 与镜像还原机制。</li>
 </ul>
 
 <h2>1.2 本地教室 + 远程云端双场景全链路架构</h2>
@@ -1299,7 +1301,7 @@
     <p>通过 SSH / MobaXterm 以普通用户（如 <code>ubuntu</code>）登录 AWS 服务器，创建部署目录并赋予当前用户权限：</p>
     <pre><code>sudo mkdir -p /opt/eigen-otp
 sudo chown -R $(whoami):$(whoami) /opt/eigen-otp</code></pre>
-    <p>将交付包中的 <strong>2 个服务端文件</strong>（<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/server.py"><code>server.py</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/eigen-otp.service"><code>eigen-otp.service</code></a>）通过 MobaXterm 左侧 SFTP 拖入 <code>/opt/eigen-otp/</code>（如右图），随后清理 Windows 换行符：</p>
+    <p>将交付包中的 <strong>2 个服务端文件</strong>（<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/server.py"><code>server.py</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/eigen-otp.service"><code>eigen-otp.service</code></a>）通过 MobaXterm 左侧 SFTP 拖入 <code>/opt/eigen-otp/</code>（如右图），随后清理 Windows 换行符：</p>
     <pre><code>cd /opt/eigen-otp
 sed -i 's/\r$//' server.py eigen-otp.service</code></pre>
   </div>
@@ -1495,7 +1497,7 @@ hostname -I   <span class="cmd-comment"># 记下输出的第一个内网 IP（�
 </div>
 
 <h2>4.2 一键统一隐藏安装步骤（每台镜像命令完全相同）</h2>
-<p>将 <code>vps-client/</code> 目录中的 <strong>2 个文件</strong>（<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/EigenVLabHelper_v3.2.exe"><code>EigenVLabHelper_v3.2.exe</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/install_vps.ps1"><code>install_vps.ps1</code></a>）临时拷入阿里云 VPS（例如 <code>C:\Temp\</code>），以<strong>管理员身份</strong>打开 PowerShell，填入 <strong>第 3.5 节配置的 HTTPS 域名（【凭证 ④】）</strong> 与 <strong>第 3.3 节记下的 <code>vps_master_token</code>（【凭证 ③】）</strong> 并执行：</p>
+<p>将 <code>vps-client/</code> 目录中的 <strong>2 个文件</strong>（<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_vps.ps1"><code>install_vps.ps1</code></a>）临时拷入阿里云 VPS（例如 <code>C:\Temp\</code>），以<strong>管理员身份</strong>打开 PowerShell，填入 <strong>第 3.5 节配置的 HTTPS 域名（【凭证 ④】）</strong> 与 <strong>第 3.3 节记下的 <code>vps_master_token</code>（【凭证 ③】）</strong> 并执行：</p>
 <pre><code>cd C:\Temp
 powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -ServerUrl "https://&lt;凭证④:你的HTTPS域名&gt;" -MasterToken "&lt;凭证③:vps_master_token&gt;"</code></pre>
 <p>脚本执行完毕看到绿色 <code>[OK] Installed and started successfully!</code> 即表示已完成隐藏部署（程序与配置写入隐藏目录 <code>C:\ProgramData\SiemensVLabHelper\</code>、注册系统登录自启计划任务 <code>SiemensVLabSessionHelper</code>，并已在当前桌面后台启动，本地不保存任何密码）。</p>
@@ -1505,7 +1507,7 @@ powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -ServerUrl "https://&
   <div class="eigen-pair">
     <div class="eigen-shot" style="max-width:262px;">
       <img src="assets/s13_wait.png" alt="登录助手等待触发状态实拍">
-      <div class="eigen-shot-lbl" style="font-size:7.6pt;"><span class="pin">1</span> 自动浮出：一键复制邮箱与密码</div>
+      <div class="eigen-shot-lbl" style="font-size:7.6pt;"><span class="pin">1</span> 自动浮出：复制邮箱与零明文自动填密</div>
     </div>
     <div class="eigen-arrow">➜</div>
     <div class="eigen-shot" style="max-width:262px;">
@@ -1513,15 +1515,15 @@ powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -ServerUrl "https://&
       <div class="eigen-shot-lbl" style="font-size:7.6pt;"><span class="pin green">2</span> 2～10 秒自动弹码（大字号手输）</div>
     </div>
   </div>
-  <div class="fig-cap">图 4-2：EigenVLabHelper_v3.2.exe 真实运行界面实拍对比（等待态 ➜ 收码态，邮箱已脱敏）</div>
+  <div class="fig-cap">图 4-2：EigenVLabHelper_v3.3.exe 真实运行界面实拍对比（等待态 ➜ 收码态，邮箱已脱敏）</div>
 </div>
 
 <ol style="font-size:9pt;">
   <li><strong>启动感知</strong>：学员打开「Eigen工程智能体」（进程名 <code>EigenEngineeringAgent</code>）后，右下角自动浮出登录助手卡片（不抢焦点、顶部可拖动）。</li>
-  <li><strong>账号密码一键粘贴</strong>：点「复制邮箱」与「复制密码」（星号遮挡防截屏外泄）粘贴到 Eigen 提交。</li>
+  <li><strong>邮箱复制 + 零明文自动填密</strong>：点「复制邮箱」粘贴进 Eigen 进入密码页，再点「自动填密」直接向 Eigen 密码框注入并提交（全程不经过剪贴板，彻底防止粘贴泄露明文）。</li>
   <li><strong>防呆引导</strong>：卡片琥珀色提示条引导学员在 Eigen 中依次点击<strong>「尝试其他方法」→「电子邮件」</strong>以触发西门子发码（见 <strong>图 4-3</strong> 实拍指引）。</li>
   <li><strong>实时弹码手输</strong>：2～10 秒内卡片青色边框闪烁并显示大字号分组 6 位数字与精确到达时间，学员直接手输入 Eigen 即可。</li>
-  <li><strong>自动隐身</strong>：点击「收起 ×」或无操作 90 秒后自动隐藏；关闭 Eigen 自动收起；随时按 <strong><code>Ctrl + Alt + E</code></strong> 可呼出/收起。</li>
+  <li><strong>智能收起（不超时自动消失）</strong>：打开 Eigen 自动弹出并常驻右下角，仅在手动点「收起 ×」或关闭 Eigen 时收起；随时按 <strong><code>Ctrl + Alt + E</code></strong> 可呼出/收起。</li>
 </ol>
 
 <div class="fig-box" style="padding:7px 10px;">
@@ -1543,10 +1545,41 @@ powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -ServerUrl "https://&
 <ul class="checklist">
   <li>按 <code>Ctrl + Alt + E</code> 呼出卡片，确认右上角绿色显示 <strong><code>● 安全就绪</code></strong>，左上角显示正确席位（如 <code>Eigen_vlab01</code>）。</li>
   <li>关闭再重新打开一次「Eigen工程智能体」，确认右下角<strong>自动弹出卡片</strong>。</li>
-  <li>用卡片复制账号和密码登录 Eigen，点击「尝试其他方法 → 电子邮件」，实测 2～10 秒弹出 6 位验证码并登录成功，随后<strong>退出登录 (Log off)</strong>。</li>
+  <li>点「复制邮箱」进入 Eigen 密码页后点击青色 <strong>「自动填密」</strong>（确认密码直接注入提交且记事本 <code>Ctrl + V</code> 粘不出明文），点击「尝试其他方法 → 电子邮件」，实测 2～10 秒弹出 6 位验证码并登录成功，随后<strong>退出登录 (Log off)</strong>。</li>
   <li><strong>彻底删除临时目录 <code>C:\Temp</code></strong>（确保桌面与磁盘无安装包残留），清空回收站。</li>
   <li>关机并在阿里云控制台创建自定义镜像；随后通过西门子 RemoteLab 平台预约测试一次全流程还原启动。</li>
 </ul>
+
+<h2 class="section-break">4.5 本地教室 VMware 统一母盘「零明文自动填密」部署（classroom-client）</h2>
+<p>
+  面向线下北京/上海等本地教室场景，为兼顾<strong>「全教室只维护 1 份统一 VMware 母盘、非 Eigen 课程零打扰、且学员绝对看不到统一登录密码明文」</strong>，v3.3 新增了与阿里云同源的轻量级教室密码助手 <code>EigenClassroomHelper_v3.3.exe</code>（25 KB）：
+</p>
+<ul>
+  <li><strong>单母盘免加密、跨课程零影响</strong>：不对 VMware 镜像本身加密，常规 5 天课程前 4 天半照常双击 VMware Player 开机使用；仅在第 5 天打开 <code>EigenEngineeringAgent</code> 时自动在右下角浮出极简密码卡片（不显示邮箱与验证码，邮箱继续由教室按 <code>+01~+26</code> 分配，验证码走第 2 章 Gmail 自动转发给各教室讲师）。</li>
+  <li><strong>复用同一台 AWS 与同一个 MasterToken</strong>：无需多开服务或端口，只需在 AWS 的 <code>/opt/eigen-otp/config.json</code> 中增加一行统一密码：
+    <pre style="margin:5px 0 4px 0;"><code>"classroom_login_password": "你的本地教室统一Eigen密码",</code></pre>
+    保存后执行 <code>sudo systemctl restart eigen-otp</code> 即可；以后全教室定期轮换密码，仅改 AWS 这一行即刻全局生效。
+  </li>
+  <li><strong>VMware 虚拟机内一键隐藏安装（与阿里云完全一致）</strong>：将 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenClassroomHelper_v3.3.exe"><code>EigenClassroomHelper_v3.3.exe</code></a> 与 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_classroom.ps1"><code>install_classroom.ps1</code></a> 拷入唯一母盘的 <code>C:\Temp\</code>，管理员 PowerShell 运行：
+    <pre style="margin:5px 0 4px 0;"><code>cd C:\Temp
+powershell -ExecutionPolicy Bypass -File .\install_classroom.ps1 -ServerUrl "https://&lt;凭证④:你的HTTPS域名&gt;" -MasterToken "&lt;凭证③:vps_master_token&gt;"</code></pre>
+    安装完成后按黄色提示<strong>删除 <code>C:\Temp</code></strong>（已有旧版升级可直接加 <code>-UpgradeInPlace</code>），关机即可将这份唯一母盘分发至任意流动教室 PC。
+  </li>
+</ul>
+
+<div class="fig-box" style="padding:8px 10px;">
+  <img class="real-img" src="assets/s14_classroom_helper.png" alt="本地教室 VMware 极简密码助手实拍" style="max-width:340px;margin:0 auto;">
+  <div class="fig-cap">图 4-4：本地教室 VMware 内部极简密码助手（EigenClassroomHelper_v3.3.exe）真实运行界面 — 零剪贴板自动填密</div>
+</div>
+
+<div class="callout info">
+  <div class="callout-title">本地教室 VMware 运维最佳实践补充</div>
+  <ul style="margin-bottom:0;">
+    <li><strong>防撞号</strong>：配 13 张可复用编号卡片（北京 <code>+01~+13</code>、上海 <code>+14~+26</code>）随堂发到桌面，替代口头顺号分配；</li>
+    <li><strong>防时间漂移与断网</strong>：VMware 网络优先选 <strong>NAT 模式</strong>，并在 VMware Tools 中勾选<strong>「将客户机时间与主机同步」</strong>，避免快照恢复后系统时钟漂移导致 Siemens ID 证书报错；</li>
+    <li><strong>防拷贝兜底</strong>：Eigen 本身强依赖教师邮箱二次验证且登录后 12 小时自动注销；配合零剪贴板直填（绝不写剪贴板、绝不落盘密码），即使镜像被带走也无法获取密码明文或长期使用。</li>
+  </ul>
+</div>
 
 <!-- ==================== CHAPTER 5 ==================== -->
 <h1 class="section-break"><span class="sec-num">第 5 章</span> 跨区域复用、服务器迁移与团队独立建环指南</h1>
@@ -1574,7 +1607,7 @@ powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -ServerUrl "https://&
     </tr>
     <tr>
       <td><strong>场景二：<br>其他区域 SITRAIN 同事独立搭建新环境</strong><br><span class="badge red">严禁外发 config.json</span></td>
-      <td><strong>仅发 4 个无密文件</strong>：<br>1. <code>server.py</code><br>2. <code>eigen-otp.service</code><br>3. <code>EigenVLabHelper_v3.2.exe</code><br>4. <code>install_vps.ps1</code>（+ 本手册）</td>
+      <td><strong>仅发无密部署文件</strong>：<br>1. <code>server.py</code> &amp; <code>eigen-otp.service</code><br>2. <code>EigenVLabHelper_v3.3.exe</code> &amp; <code>install_vps.ps1</code><br>3. （可选本地教室）<code>EigenClassroomHelper_v3.3.exe</code> &amp; <code>install_classroom.ps1</code></td>
       <td>
         1. 若仅用于<strong>本地教室</strong>，同事准备本区域 Gmail 主邮箱，按本手册 <strong>第 2.1～2.2 节</strong> 即可完成上线；<br>
         2. 若同时部署<strong>远程云端实验室</strong>，再准备海外 Ubuntu 服务器与专属 HTTPS 域名，按 <strong>第 2 章 → 第 3 章 → 第 4 章</strong> 顺序独立部署，自动生成全新的 <code>config.json</code> 与 <code>vps_master_token</code>，与原区域完全隔离。
@@ -1625,7 +1658,7 @@ sudo systemctl restart eigen-otp</code></pre>
   </div>
   <div class="mini-card">
     <h4>操作 4：在 VPS 上卸载客户端</h4>
-    <p>管理员 PowerShell 运行 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.2/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a>，或手工执行停止 <code>svlhelper</code> 进程、删除计划任务 <code>SiemensVLabSessionHelper</code> 并删除 <code>C:\ProgramData\SiemensVLabHelper</code>。</p>
+    <p>管理员 PowerShell 运行 <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a>，或手工执行停止 <code>svlhelper</code> 进程、删除计划任务 <code>SiemensVLabSessionHelper</code> 并删除 <code>C:\ProgramData\SiemensVLabHelper</code>。</p>
   </div>
 </div>
 

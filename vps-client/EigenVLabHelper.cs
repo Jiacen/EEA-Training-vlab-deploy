@@ -1,8 +1,10 @@
-// EigenVLabHelper.cs - Native .NET 4 Windows Hidden Auto-Popup Client (v3.1)
-// Updates in v3.1:
-//   - Removed OTP copy button (Eigen requires manual OTP typing); digits displayed extra-large & spaced ("2 8 5  3 8 1")
-//   - Added manual [刷新] button + exact arrival timestamp (HH:mm:ss) so users can verify fresh codes at a glance
-//   - Hardened HTTP networking (DefaultConnectionLimit=32, 10s long-poll, instant UI update on any code/status change)
+// EigenVLabHelper.cs - Native .NET 4 Windows Hidden Auto-Popup Client (v3.3)
+// Updates in v3.3:
+//   - Security: REMOVED password clipboard copy completely (students can NEVER paste password to Notepad)
+//   - Added Windows UI Automation zero-clipboard password autofill + auto-submit strictly locked to:
+//       (1) Foreground window owned by EigenEngineeringAgent.exe ONLY
+//       (2) Focused UIA element with IsPassword == true ONLY
+//       (3) Atomic SendInput Unicode injection + instant Enter/Submit (<20ms, zero clipboard, zero disk)
 
 using System;
 using System.Collections.Generic;
@@ -14,6 +16,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Web.Script.Serialization;
+using System.Windows.Automation;
 using System.Windows.Forms;
 
 namespace SiemensVLabHelper
@@ -56,6 +59,66 @@ namespace SiemensVLabHelper
         public const uint MOD_ALT = 0x0001;
         public const uint MOD_CONTROL = 0x0002;
         public const int SW_SHOWNOACTIVATE = 4;
+        public const int SW_RESTORE = 9;
+
+        public const uint INPUT_KEYBOARD = 1;
+        public const uint KEYEVENTF_KEYUP = 0x0002;
+        public const uint KEYEVENTF_UNICODE = 0x0004;
+        public const ushort VK_BACK = 0x08;
+        public const ushort VK_RETURN = 0x0D;
+        public const ushort VK_SHIFT = 0x10;
+        public const ushort VK_CONTROL = 0x11;
+        public const ushort VK_MENU = 0x12;
+        public const ushort VK_A = 0x41;
+
+        public delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct INPUT
+        {
+            public uint type;
+            public InputUnion u;
+        }
+
+        [StructLayout(LayoutKind.Explicit)]
+        public struct InputUnion
+        {
+            [FieldOffset(0)]
+            public MOUSEINPUT mi;
+            [FieldOffset(0)]
+            public KEYBDINPUT ki;
+            [FieldOffset(0)]
+            public HARDWAREINPUT hi;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct MOUSEINPUT
+        {
+            public int dx;
+            public int dy;
+            public uint mouseData;
+            public uint dwFlags;
+            public uint time;
+            public IntPtr dwExtraInfo;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct KEYBDINPUT
+        {
+            public ushort wVk;
+            public ushort wScan;
+            public uint dwFlags;
+            public uint time;
+            public IntPtr dwExtraInfo;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct HARDWAREINPUT
+        {
+            public uint uMsg;
+            public ushort wParamL;
+            public ushort wParamH;
+        }
 
         [DllImport("user32.dll")]
         public static extern bool SetProcessDPIAware();
@@ -74,6 +137,290 @@ namespace SiemensVLabHelper
 
         [DllImport("user32.dll")]
         public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+        [DllImport("user32.dll")]
+        public static extern bool IsIconic(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        public static extern bool IsWindowVisible(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        public static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
+
+        [DllImport("user32.dll")]
+        public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
+
+        [DllImport("user32.dll")]
+        public static extern bool SetForegroundWindow(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr GetForegroundWindow();
+
+        [DllImport("user32.dll", SetLastError = true)]
+        public static extern uint SendInput(uint nInputs, INPUT[] pInputs, int cbSize);
+
+        private static INPUT KeyEvent(ushort vk, ushort scan, uint flags)
+        {
+            INPUT inp = new INPUT();
+            inp.type = INPUT_KEYBOARD;
+            inp.u.ki.wVk = vk;
+            inp.u.ki.wScan = scan;
+            inp.u.ki.dwFlags = flags;
+            return inp;
+        }
+
+        public static void SendClearTypeAndSubmit(char[] passwordChars)
+        {
+            List<INPUT> inputs = new List<INPUT>(passwordChars.Length * 2 + 12);
+
+            // Release any held modifiers so Ctrl/Alt/Shift don't corrupt typed chars
+            inputs.Add(KeyEvent(VK_SHIFT, 0, KEYEVENTF_KEYUP));
+            inputs.Add(KeyEvent(VK_CONTROL, 0, KEYEVENTF_KEYUP));
+            inputs.Add(KeyEvent(VK_MENU, 0, KEYEVENTF_KEYUP));
+
+            // Clear any stray text in the password field: Ctrl+A then Backspace
+            inputs.Add(KeyEvent(VK_CONTROL, 0, 0));
+            inputs.Add(KeyEvent(VK_A, 0, 0));
+            inputs.Add(KeyEvent(VK_A, 0, KEYEVENTF_KEYUP));
+            inputs.Add(KeyEvent(VK_CONTROL, 0, KEYEVENTF_KEYUP));
+            inputs.Add(KeyEvent(VK_BACK, 0, 0));
+            inputs.Add(KeyEvent(VK_BACK, 0, KEYEVENTF_KEYUP));
+
+            // Inject Unicode password characters atomically (zero clipboard)
+            for (int i = 0; i < passwordChars.Length; i++)
+            {
+                char ch = passwordChars[i];
+                inputs.Add(KeyEvent(0, ch, KEYEVENTF_UNICODE));
+                inputs.Add(KeyEvent(0, ch, KEYEVENTF_UNICODE | KEYEVENTF_KEYUP));
+            }
+
+            // Immediately submit via Enter so there is no window to click any "reveal password" eye icon
+            inputs.Add(KeyEvent(VK_RETURN, 0, 0));
+            inputs.Add(KeyEvent(VK_RETURN, 0, KEYEVENTF_KEYUP));
+
+            SendInput((uint)inputs.Count, inputs.ToArray(), Marshal.SizeOf(typeof(INPUT)));
+        }
+    }
+
+    internal static class EigenPasswordAutofiller
+    {
+        private static readonly string[] SubmitButtonLabels = new[]
+        {
+            "log in", "login", "sign in", "continue", "next", "submit",
+            "登录", "登陆", "继续", "下一步", "提交"
+        };
+
+        public static bool TryFillPasswordIntoEigen(
+            string[] allowedProcessNames,
+            char[] passwordChars,
+            out string statusMsg)
+        {
+            statusMsg = "";
+            if (passwordChars == null || passwordChars.Length == 0)
+            {
+                statusMsg = "未配置密码";
+                return false;
+            }
+
+            HashSet<string> allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (allowedProcessNames != null)
+            {
+                foreach (string name in allowedProcessNames)
+                {
+                    if (!string.IsNullOrWhiteSpace(name))
+                    {
+                        allowed.Add(name.Trim().Replace(".exe", ""));
+                    }
+                }
+            }
+            if (allowed.Count == 0)
+            {
+                allowed.Add("EigenEngineeringAgent");
+            }
+
+            List<IntPtr> eigenWindows = FindVisibleProcessWindows(allowed);
+            if (eigenWindows.Count == 0)
+            {
+                SimpleLogger.Warn("Autofill aborted: no visible EigenEngineeringAgent window found.");
+                statusMsg = "未打开 Eigen";
+                return false;
+            }
+
+            // Up to 3 scans to wake up lazy Chromium/WebView2 UI Automation tree
+            IntPtr matchedTopHwnd = IntPtr.Zero;
+            AutomationElement matchedPwElem = null;
+
+            for (int attempt = 0; attempt < 3 && matchedPwElem == null; attempt++)
+            {
+                if (attempt > 0) Thread.Sleep(300);
+                foreach (IntPtr hWnd in eigenWindows)
+                {
+                    try
+                    {
+                        AutomationElement root = AutomationElement.FromHandle(hWnd);
+                        if (root == null) continue;
+
+                        Condition cond = new AndCondition(
+                            new PropertyCondition(AutomationElement.IsPasswordProperty, true),
+                            new PropertyCondition(AutomationElement.IsEnabledProperty, true),
+                            new PropertyCondition(AutomationElement.IsOffscreenProperty, false)
+                        );
+                        AutomationElement found = root.FindFirst(TreeScope.Descendants, cond);
+                        if (found != null)
+                        {
+                            matchedTopHwnd = hWnd;
+                            matchedPwElem = found;
+                            break;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        SimpleLogger.Warn("UIA scan attempt " + attempt + " error: " + ex.Message);
+                    }
+                }
+            }
+
+            if (matchedPwElem == null || matchedTopHwnd == IntPtr.Zero)
+            {
+                SimpleLogger.Warn("Autofill aborted: no active IsPassword box inside EigenEngineeringAgent.");
+                statusMsg = "请先进入密码页";
+                return false;
+            }
+
+            try
+            {
+                if (NativeMethods.IsIconic(matchedTopHwnd))
+                {
+                    NativeMethods.ShowWindow(matchedTopHwnd, NativeMethods.SW_RESTORE);
+                    Thread.Sleep(120);
+                }
+
+                NativeMethods.SetForegroundWindow(matchedTopHwnd);
+                Thread.Sleep(60);
+                matchedPwElem.SetFocus();
+                Thread.Sleep(90);
+
+                // STRICT ANTI-HIJACK VERIFICATION BEFORE TYPING A SINGLE CHARACTER:
+                // 1) Foreground window MUST belong to an allowed Eigen process (NEVER Notepad/Edge/Chrome)
+                IntPtr fgHwnd = NativeMethods.GetForegroundWindow();
+                if (!IsHwndInAllowedProcesses(fgHwnd, allowed))
+                {
+                    SimpleLogger.Warn("Autofill BLOCKED: foreground window is no longer EigenEngineeringAgent.");
+                    statusMsg = "窗口切换已拦截";
+                    return false;
+                }
+
+                // 2) Currently focused UIA element MUST be a masked password control (IsPassword == true)
+                AutomationElement focused = AutomationElement.FocusedElement;
+                if (focused == null || !focused.Current.IsPassword)
+                {
+                    SimpleLogger.Warn("Autofill BLOCKED: focused element IsPassword != true.");
+                    statusMsg = "焦点非密码框";
+                    return false;
+                }
+
+                SimpleLogger.Info(string.Format(
+                    "Autofill verified: ControlType={0}, Framework={1}. Injecting password without clipboard.",
+                    focused.Current.ControlType != null ? focused.Current.ControlType.ProgrammaticName : "?",
+                    focused.Current.FrameworkId ?? "?"));
+
+                // Atomic zero-clipboard injection + instant Enter submit
+                NativeMethods.SendClearTypeAndSubmit(passwordChars);
+
+                // Fallback submit click if Enter did not navigate away within 220ms
+                Thread.Sleep(220);
+                try
+                {
+                    if (!matchedPwElem.Current.IsOffscreen && matchedPwElem.Current.IsEnabled)
+                    {
+                        TryInvokeSubmitButton(matchedTopHwnd);
+                    }
+                }
+                catch
+                {
+                    // ElementAlreadyNotAvailable means Enter already navigated past password screen (ideal!)
+                }
+
+                statusMsg = "已填入 ✓";
+                return true;
+            }
+            catch (Exception ex)
+            {
+                SimpleLogger.Warn("Autofill failed: " + ex.Message);
+                statusMsg = "填入失败";
+                return false;
+            }
+        }
+
+        private static void TryInvokeSubmitButton(IntPtr eigenTopHwnd)
+        {
+            try
+            {
+                AutomationElement root = AutomationElement.FromHandle(eigenTopHwnd);
+                if (root == null) return;
+                Condition btnCond = new AndCondition(
+                    new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button),
+                    new PropertyCondition(AutomationElement.IsEnabledProperty, true),
+                    new PropertyCondition(AutomationElement.IsOffscreenProperty, false)
+                );
+                AutomationElementCollection buttons = root.FindAll(TreeScope.Descendants, btnCond);
+                if (buttons == null) return;
+
+                foreach (AutomationElement btn in buttons)
+                {
+                    string name = (btn.Current.Name ?? "").Trim().ToLowerInvariant();
+                    if (string.IsNullOrEmpty(name)) continue;
+                    foreach (string kw in SubmitButtonLabels)
+                    {
+                        if (name == kw || name.Contains(kw))
+                        {
+                            object patObj;
+                            if (btn.TryGetCurrentPattern(InvokePattern.Pattern, out patObj))
+                            {
+                                ((InvokePattern)patObj).Invoke();
+                                SimpleLogger.Info("Autofill fallback invoked submit button: " + btn.Current.Name);
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+            catch { }
+        }
+
+        private static List<IntPtr> FindVisibleProcessWindows(HashSet<string> allowedProcesses)
+        {
+            List<IntPtr> result = new List<IntPtr>();
+            NativeMethods.EnumWindows((hWnd, lParam) =>
+            {
+                if (!NativeMethods.IsWindowVisible(hWnd)) return true;
+                if (IsHwndInAllowedProcesses(hWnd, allowedProcesses))
+                {
+                    result.Add(hWnd);
+                }
+                return true;
+            }, IntPtr.Zero);
+            return result;
+        }
+
+        private static bool IsHwndInAllowedProcesses(IntPtr hWnd, HashSet<string> allowedProcesses)
+        {
+            if (hWnd == IntPtr.Zero) return false;
+            uint pid;
+            NativeMethods.GetWindowThreadProcessId(hWnd, out pid);
+            if (pid == 0) return false;
+            try
+            {
+                using (Process p = Process.GetProcessById((int)pid))
+                {
+                    return allowedProcesses.Contains(p.ProcessName ?? "");
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
     }
 
     internal static class SimpleLogger
@@ -364,7 +711,7 @@ namespace SiemensVLabHelper
             emailRow.Controls.Add(_btnCopyEmail);
             Controls.Add(emailRow);
 
-            // Row 2: Password (masked)
+            // Row 2: Password (masked, ZERO clipboard - direct UIA autofill into EigenEngineeringAgent)
             Panel pwdRow = MakeRowPanel(S(14), S(92), ClientSize.Width - S(28), S(36));
             Label lblPPrefix = new Label
             {
@@ -379,10 +726,13 @@ namespace SiemensVLabHelper
                 Text = "••••••••••••",
                 Font = _fontMono,
                 ForeColor = TextMuted,
-                Bounds = new Rectangle(S(46), S(10), S(238), S(20))
+                AutoEllipsis = true,
+                Bounds = new Rectangle(S(46), S(10), S(226), S(20))
             };
-            _btnCopyPwd = MakeMiniButton("复制密码", pwdRow.Width - S(84), S(5), S(76), S(26), _fontSmall);
-            _btnCopyPwd.Click += (s, e) => CopyWithFeedback(_state.LoginPassword, _btnCopyPwd, "复制密码");
+            _btnCopyPwd = MakeMiniButton("自动填密", pwdRow.Width - S(94), S(5), S(86), S(26), _fontSmall);
+            _btnCopyPwd.BackColor = Color.FromArgb(0, 128, 128);
+            _btnCopyPwd.ForeColor = Color.White;
+            _btnCopyPwd.Click += (s, e) => TriggerAutoFillPassword();
             pwdRow.Controls.Add(lblPPrefix);
             pwdRow.Controls.Add(_lblPwdMask);
             pwdRow.Controls.Add(_btnCopyPwd);
@@ -557,6 +907,70 @@ namespace SiemensVLabHelper
             return string.Join(" ", code.ToCharArray());
         }
 
+        private void TriggerAutoFillPassword()
+        {
+            string rawPwd = _state.LoginPassword;
+            if (string.IsNullOrEmpty(rawPwd)) return;
+
+            ExtendAutoHide(90);
+            _btnCopyPwd.Enabled = false;
+            _btnCopyPwd.Text = "定位中...";
+            _lblPwdMask.Text = "正在向 Eigen 密码框直填...";
+            _lblPwdMask.ForeColor = AccentTeal;
+
+            char[] pwdChars = rawPwd.ToCharArray();
+            string[] watchProcs = _cfg != null ? _cfg.watch_processes : null;
+
+            ThreadPool.QueueUserWorkItem(_ =>
+            {
+                string feedback = "";
+                bool ok = false;
+                try
+                {
+                    ok = EigenPasswordAutofiller.TryFillPasswordIntoEigen(watchProcs, pwdChars, out feedback);
+                }
+                catch (Exception ex)
+                {
+                    SimpleLogger.Warn("TriggerAutoFillPassword exception: " + ex.Message);
+                    feedback = "填入失败";
+                }
+                finally
+                {
+                    Array.Clear(pwdChars, 0, pwdChars.Length);
+                }
+
+                try
+                {
+                    BeginInvoke((Action)(() =>
+                    {
+                        if (IsDisposed) return;
+                        _btnCopyPwd.Enabled = !string.IsNullOrEmpty(_state.LoginPassword);
+                        _btnCopyPwd.Text = ok ? "已填入 ✓" : "自动填密";
+                        _lblPwdMask.Text = ok
+                            ? "已自动填入并提交"
+                            : (feedback + "，请确认停在密码页");
+                        _lblPwdMask.ForeColor = ok ? OkGreen : WarnAmber;
+
+                        System.Windows.Forms.Timer t = new System.Windows.Forms.Timer { Interval = 2600 };
+                        t.Tick += (ts, te) =>
+                        {
+                            t.Stop();
+                            t.Dispose();
+                            if (!IsDisposed)
+                            {
+                                _btnCopyPwd.Text = "自动填密";
+                                bool hasP = !string.IsNullOrEmpty(_state.LoginPassword);
+                                _lblPwdMask.Text = hasP ? "••••••••••••" : "（未配置登录密码）";
+                                _lblPwdMask.ForeColor = hasP ? TextPrimary : TextMuted;
+                            }
+                        };
+                        t.Start();
+                    }));
+                }
+                catch { }
+            });
+        }
+
         private void CopyWithFeedback(string text, Button btn, string originalText)
         {
             if (string.IsNullOrEmpty(text)) return;
@@ -661,12 +1075,8 @@ namespace SiemensVLabHelper
 
         private void ExtendAutoHide(int seconds)
         {
-            if (seconds <= 0) return;
-            DateTime candidate = DateTime.Now.AddSeconds(seconds);
-            if (_autoHideAt == DateTime.MaxValue || candidate > _autoHideAt)
-            {
-                _autoHideAt = candidate;
-            }
+            // Disabled in v3.3: card stays visible until user clicks close (×), toggles Ctrl+Alt+E, or closes EigenEngineeringAgent.
+            _autoHideAt = DateTime.MaxValue;
         }
 
         private void TriggerFlash()
@@ -1364,7 +1774,7 @@ namespace SiemensVLabHelper
                     }
                 }
 
-                SimpleLogger.Info("Started EigenVLabHelper v3.2 (demo=" + demoMode + ").");
+                SimpleLogger.Info("Started EigenVLabHelper v3.3 (demo=" + demoMode + ").");
                 Application.Run(new SilentAppContext(cfg, demoMode));
                 return 0;
             }

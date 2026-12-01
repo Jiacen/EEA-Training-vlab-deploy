@@ -286,6 +286,40 @@ class TestUnifiedAutoMappingAndAttestation(unittest.TestCase):
         self.assertEqual(st, 403)
         self.assertEqual(json.loads(body)["error"], "public_web_disabled")
 
+    def test_classroom_pwd_reuses_master_token(self) -> None:
+        # Not configured -> 404
+        st0, _, body0 = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/pwd",
+            headers={"Authorization": "Bearer MASTER_SECRET_KEY"},
+            body_obj={"hostname": "CLASS-VM-01"},
+        )
+        self.assertEqual(st0, 404)
+        self.assertEqual(json.loads(body0)["error"], "classroom_password_not_configured")
+
+        # Configured -> works with unified vps_master_token
+        self.srv.classroom_login_password = "SharedClassroomEigen#2026!"
+        st_bad, _, _ = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/pwd",
+            headers={"Authorization": "Bearer WRONG_TOKEN"},
+            body_obj={"hostname": "CLASS-VM-01"},
+        )
+        self.assertEqual(st_bad, 403)
+
+        st_ok, hdrs, body_ok = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/pwd",
+            headers={"Authorization": "Bearer MASTER_SECRET_KEY"},
+            body_obj={"hostname": "CLASS-VM-01"},
+        )
+        self.assertEqual(st_ok, 200)
+        self.assertIn("no-store", hdrs.get("Cache-Control", ""))
+        self.assertEqual(json.loads(body_ok)["login_password"], "SharedClassroomEigen#2026!")
+
     def test_long_poll_wakes_immediately(self) -> None:
         def _deliver() -> None:
             time.sleep(0.12)

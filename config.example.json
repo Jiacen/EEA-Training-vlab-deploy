@@ -22,6 +22,7 @@
   "aliyun_allowed_image_ids": [],
   "session_ttl_seconds": 1800,
   "vps_master_token": "REPLACE_WITH_UNIFIED_RANDOM_MASTER_TOKEN",
+  "classroom_login_password": "REPLACE_WITH_SHARED_LOCAL_CLASSROOM_EIGEN_PASSWORD",
   "accounts": {
     "vlab01": {
       "email": "your-lab+vlab01@gmail.com",

@@ -1019,11 +1019,15 @@ class OtpHTTPServer(ThreadingHTTPServer):
         challenge_store: Optional[ChallengeStore] = None,
         session_store: Optional[SessionStore] = None,
         pkcs7_verifier: VerifierFunc = verify_aliyun_pkcs7_openssl,
+        classroom_login_password: str = "",
+        classroom_token: str = "",
     ) -> None:
         self.store = store
         self.accounts = accounts
         self.rate_limiter = rate_limiter
         self.vps_master_token = vps_master_token.strip()
+        self.classroom_login_password = str(classroom_login_password or "")
+        self.classroom_token = str(classroom_token or "").strip()
         self.enable_public_web = bool(enable_public_web)
         self.require_aliyun_attestation = bool(require_aliyun_attestation)
         self.allowed_owner_account_ids = {str(x).strip() for x in allowed_owner_account_ids if str(x).strip()}
@@ -1129,7 +1133,39 @@ class OtpRequestHandler(BaseHTTPRequestHandler):
             self._handle_vps_auth(ip)
             return
 
+        if path == "/api/classroom/pwd":
+            self._handle_classroom_pwd(ip)
+            return
+
         self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
+
+    def _handle_classroom_pwd(self, client_ip: str) -> None:
+        body = self._read_json_body()
+        if body is None:
+            return
+
+        provided = self._extract_bearer_token()
+        if not provided:
+            provided = str(body.get("master_token") or body.get("classroom_token") or "").strip()
+
+        expected = (getattr(self.server, "classroom_token", "") or "").strip() or (
+            getattr(self.server, "vps_master_token", "") or ""
+        ).strip()
+        hostname = str(body.get("hostname", "")).strip()[:64] or "unknown-vm"
+
+        if not provided or not expected or not hmac.compare_digest(provided, expected):
+            logger.warning("Classroom pwd rejected (bad token) ip=%s host=%s", client_ip, hostname)
+            self._send_json(HTTPStatus.FORBIDDEN, {"error": "invalid_credentials"})
+            return
+
+        pwd = str(getattr(self.server, "classroom_login_password", "") or "")
+        if not pwd:
+            logger.warning("Classroom pwd requested but classroom_login_password is empty (ip=%s host=%s)", client_ip, hostname)
+            self._send_json(HTTPStatus.NOT_FOUND, {"error": "classroom_password_not_configured"})
+            return
+
+        logger.info("Classroom pwd served: ip=%s host=%s", client_ip, hostname)
+        self._send_json(HTTPStatus.OK, {"login_password": pwd})
 
     def _handle_vps_auth(self, client_ip: str) -> None:
         body = self._read_json_body()
@@ -1396,6 +1432,7 @@ def build_default_config(owner_account_id: str = "YOUR_ALIYUN_ACCOUNT_UID") -> D
         "aliyun_allowed_image_ids": [],
         "session_ttl_seconds": 1800,
         "vps_master_token": secrets.token_urlsafe(24),
+        "classroom_login_password": "",
         "accounts": accounts,
     }
 
@@ -1427,6 +1464,7 @@ def upgrade_existing_config(config_path: Path, owner_account_id: str) -> Dict[st
     data.setdefault("session_ttl_seconds", 1800)
     if not data.get("vps_master_token"):
         data["vps_master_token"] = secrets.token_urlsafe(24)
+    data.setdefault("classroom_login_password", "")
 
     accounts = data.get("accounts", {})
     if isinstance(accounts, dict):
@@ -1600,6 +1638,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     allowed_images = list(config.get("aliyun_allowed_image_ids", []))
     session_ttl = int(config.get("session_ttl_seconds", 1800))
     master_token = str(config.get("vps_master_token", "")).strip()
+    classroom_pwd = str(config.get("classroom_login_password", ""))
+    classroom_token = str(config.get("classroom_token", "")).strip()
 
     httpd = OtpHTTPServer(
         (listen_host, listen_port),
@@ -1613,6 +1653,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         allowed_image_ids=allowed_images,
         aliyun_cert_pem=cert_pem,
         session_store=SessionStore(ttl_seconds=session_ttl),
+        classroom_login_password=classroom_pwd,
+        classroom_token=classroom_token,
     )
 
     stop_once = threading.Event()
@@ -1630,10 +1672,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     watcher.start()
     logger.info("HTTP server listening on http://%s:%d", listen_host, listen_port)
     logger.info(
-        "Security mode: public_web=%s, aliyun_attestation=%s, master_token=%s, allowed_owners=%s",
+        "Security mode: public_web=%s, aliyun_attestation=%s, master_token=%s, classroom_pwd=%s, allowed_owners=%s",
         enable_public_web,
         require_attestation,
         "enabled" if master_token else "disabled",
+        "enabled" if classroom_pwd else "disabled",
         allowed_owners,
     )
     logger.info("Allowed accounts: %s", ", ".join(sorted(config["accounts"].keys())))
