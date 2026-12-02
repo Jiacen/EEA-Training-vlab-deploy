@@ -696,6 +696,7 @@ namespace SiemensClassroomHelper
                 char[] pwdChars = null;
                 string feedback = "";
                 bool ok = false;
+                bool isDirectServerMsg = false;
                 try
                 {
                     if (_demoMode)
@@ -705,7 +706,7 @@ namespace SiemensClassroomHelper
                     else
                     {
                         string fetchErr;
-                        pwdChars = FetchPasswordFromAws(_cfg.server_url, _cfg.EffectiveToken(), out fetchErr);
+                        pwdChars = FetchPasswordFromAws(_cfg.server_url, _cfg.EffectiveToken(), out fetchErr, out isDirectServerMsg);
                         if (pwdChars == null || pwdChars.Length == 0)
                         {
                             feedback = fetchErr;
@@ -737,10 +738,12 @@ namespace SiemensClassroomHelper
                         if (IsDisposed) return;
                         _btnFill.Enabled = true;
                         _btnFill.Text = ok ? "已填入 ✓" : "自动填密";
-                        _lblHint.Text = ok ? "已自动填入并提交。" : (feedback + "，请确认网络或停在密码页");
+                        _lblHint.Text = ok
+                            ? "已自动填入并提交。"
+                            : (isDirectServerMsg ? feedback : (feedback + "，请确认网络或停在密码页"));
                         _lblHint.ForeColor = ok ? OkGreen : WarnAmber;
 
-                        System.Windows.Forms.Timer resetTimer = new System.Windows.Forms.Timer { Interval = 2600 };
+                        System.Windows.Forms.Timer resetTimer = new System.Windows.Forms.Timer { Interval = isDirectServerMsg ? 4500 : 2600 };
                         resetTimer.Tick += (ts, te) =>
                         {
                             resetTimer.Stop();
@@ -759,9 +762,10 @@ namespace SiemensClassroomHelper
             });
         }
 
-        private static char[] FetchPasswordFromAws(string serverUrl, string token, out string errorMsg)
+        private static char[] FetchPasswordFromAws(string serverUrl, string token, out string errorMsg, out bool isDirectServerMsg)
         {
             errorMsg = "";
+            isDirectServerMsg = false;
             string url = (serverUrl ?? "").Trim().TrimEnd('/') + "/api/classroom/pwd";
             JavaScriptSerializer js = new JavaScriptSerializer();
             Dictionary<string, object> body = new Dictionary<string, object>();
@@ -802,8 +806,37 @@ namespace SiemensClassroomHelper
                     {
                         using (HttpWebResponse er = (HttpWebResponse)wex.Response)
                         {
-                            errorMsg = "服务端拒绝 (HTTP " + ((int)er.StatusCode) + ")";
-                            SimpleLogger.Warn("FetchPasswordFromAws HTTP " + ((int)er.StatusCode));
+                            int code = (int)er.StatusCode;
+                            string serverMsg = "";
+                            try
+                            {
+                                using (Stream errStream = er.GetResponseStream())
+                                {
+                                    if (errStream != null)
+                                    {
+                                        using (StreamReader sr = new StreamReader(errStream, Encoding.UTF8))
+                                        {
+                                            Dictionary<string, object> errObj = js.Deserialize<Dictionary<string, object>>(sr.ReadToEnd());
+                                            if (errObj != null && errObj.ContainsKey("message"))
+                                            {
+                                                serverMsg = (Convert.ToString(errObj["message"]) ?? "").Trim();
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            catch { }
+
+                            if (!string.IsNullOrEmpty(serverMsg))
+                            {
+                                errorMsg = serverMsg;
+                                isDirectServerMsg = true;
+                            }
+                            else
+                            {
+                                errorMsg = "服务端拒绝 (HTTP " + code + ")";
+                            }
+                            SimpleLogger.Warn("FetchPasswordFromAws HTTP " + code + (string.IsNullOrEmpty(serverMsg) ? "" : (": " + serverMsg)));
                             return null;
                         }
                     }

@@ -320,6 +320,275 @@ class TestUnifiedAutoMappingAndAttestation(unittest.TestCase):
         self.assertIn("no-store", hdrs.get("Cache-Control", ""))
         self.assertEqual(json.loads(body_ok)["login_password"], "SharedClassroomEigen#2026!")
 
+    def test_classroom_timed_access_window_4h_and_admin_console(self) -> None:
+        self.srv.classroom_login_password = "SharedClassroomEigen#2026!"
+        self.srv.classroom_window = server.ClassroomAccessWindow(
+            require_window=True,
+            default_hours=4.0,
+            admin_tokens=["INSTRUCTOR_PASS_2026"],
+        )
+
+        # 1. Admin HTML page loads cleanly
+        st_html, hdrs_html, body_html = _call_handler(self.srv, "GET", "/classroom-admin")
+        self.assertEqual(st_html, 200)
+        self.assertIn("text/html", hdrs_html.get("Content-Type", ""))
+        self.assertIn("SITRAIN", body_html.decode("utf-8"))
+
+        # 2. Closed by default -> /api/classroom/pwd returns 403 with Chinese message
+        st_closed, _, body_closed = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/pwd",
+            headers={"Authorization": "Bearer MASTER_SECRET_KEY"},
+            body_obj={"hostname": "COPIED-HOME-VM"},
+        )
+        self.assertEqual(st_closed, 403)
+        closed_data = json.loads(body_closed)
+        self.assertEqual(closed_data["error"], "classroom_window_closed")
+        self.assertIn("讲师", closed_data["message"])
+
+        # 3. Admin auth rejects bad token & locks out after 5 consecutive failures from same IP
+        for i in range(5):
+            st_bad, _, body_bad = _call_handler(
+                self.srv,
+                "GET",
+                "/api/classroom/admin/status",
+                headers={"Authorization": "Bearer WRONG_ADMIN", "CF-Connecting-IP": "198.51.100.9"},
+            )
+            if i < 4:
+                self.assertEqual(st_bad, 401)
+            else:
+                self.assertEqual(st_bad, 429)
+                self.assertEqual(json.loads(body_bad)["error"], "locked_out")
+
+        # 4. Valid admin opens default 4-hour window
+        st_open, _, body_open = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/admin/open",
+            headers={"Authorization": "Bearer INSTRUCTOR_PASS_2026", "CF-Connecting-IP": "203.0.113.5"},
+            body_obj={},
+        )
+        self.assertEqual(st_open, 200)
+        open_data = json.loads(body_open)
+        self.assertTrue(open_data["active"])
+        self.assertGreaterEqual(open_data["remaining_seconds"], 4 * 3600 - 5)
+        self.assertLessEqual(open_data["remaining_seconds"], 4 * 3600)
+
+        # 5. While open, classroom client succeeds and is logged
+        st_ok, _, body_ok = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/pwd",
+            headers={"Authorization": "Bearer MASTER_SECRET_KEY", "CF-Connecting-IP": "203.0.113.10"},
+            body_obj={"hostname": "CLASS-PC-05"},
+        )
+        self.assertEqual(st_ok, 200)
+        self.assertEqual(json.loads(body_ok)["login_password"], "SharedClassroomEigen#2026!")
+
+        # 6. Simulate 2 hours elapsed, then click Open again -> resets to full fresh 4 hours from now
+        self.srv.classroom_window._expires_at -= 7200
+        st_mid, _, body_mid = _call_handler(
+            self.srv,
+            "GET",
+            "/api/classroom/admin/status",
+            headers={"Authorization": "Bearer INSTRUCTOR_PASS_2026"},
+        )
+        self.assertEqual(st_mid, 200)
+        self.assertLess(json.loads(body_mid)["remaining_seconds"], 2 * 3600 + 5)
+
+        st_reopen, _, body_reopen = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/admin/open",
+            headers={"Authorization": "Bearer INSTRUCTOR_PASS_2026"},
+            body_obj={"hours": 4},
+        )
+        self.assertEqual(st_reopen, 200)
+        reopen_data = json.loads(body_reopen)
+        self.assertTrue(reopen_data["active"])
+        self.assertGreaterEqual(reopen_data["remaining_seconds"], 4 * 3600 - 5)
+
+        # 7. Manual close immediately locks again
+        st_close, _, body_close = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/admin/close",
+            headers={"Authorization": "Bearer INSTRUCTOR_PASS_2026"},
+            body_obj={},
+        )
+        self.assertEqual(st_close, 200)
+        close_data = json.loads(body_close)
+        self.assertFalse(close_data["active"])
+        self.assertEqual(close_data["remaining_seconds"], 0)
+        # Verify audit logs captured blocked + granted + opened + closed events
+        events = [row["event"] for row in close_data["logs"]]
+        self.assertIn("blocked", events)
+        self.assertIn("granted", events)
+        self.assertIn("opened", events)
+        self.assertIn("closed", events)
+
+        st_after_close, _, _ = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/pwd",
+            headers={"Authorization": "Bearer MASTER_SECRET_KEY"},
+            body_obj={"hostname": "COPIED-HOME-VM"},
+        )
+        self.assertEqual(st_after_close, 403)
+
+    def test_classroom_admin_email_otp_allowlist_and_anti_abuse(self) -> None:
+        sent_emails: list[tuple[str, str, str]] = []
+
+        def fake_sender(to_email: str, code: str, client_ip: str) -> None:
+            sent_emails.append((to_email, code, client_ip))
+
+        self.srv.classroom_login_password = "SharedClassroomEigen#2026!"
+        self.srv.classroom_window = server.ClassroomAccessWindow(
+            require_window=True,
+            default_hours=4.0,
+            admin_emails=["Trainer.One@siemens.com"],
+            admin_tokens=[],
+            email_sender=fake_sender,
+            email_cooldown_seconds=60,
+            ip_send_limit=5,
+        )
+
+        # 1. Config endpoint exposes email_otp_enabled=True, token_login_enabled=False (no email leaked)
+        st_cfg, _, body_cfg = _call_handler(self.srv, "GET", "/api/classroom/admin/config")
+        self.assertEqual(st_cfg, 200)
+        cfg_data = json.loads(body_cfg)
+        self.assertTrue(cfg_data["email_otp_enabled"])
+        self.assertFalse(cfg_data["token_login_enabled"])
+        self.assertNotIn("siemens.com", body_cfg.decode("utf-8"))
+
+        # 2. Unlisted email (even @siemens.com or gmail) -> neutral 200 response, ZERO emails sent!
+        st_unlisted, _, _ = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/admin/request-otp",
+            headers={"CF-Connecting-IP": "198.51.100.77"},
+            body_obj={"email": "student@siemens.com"},
+        )
+        self.assertEqual(st_unlisted, 200)
+        self.assertEqual(len(sent_emails), 0)
+
+        # 3. Allowlisted email (case-insensitive) -> sends 6-digit OTP
+        st_req, _, _ = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/admin/request-otp",
+            headers={"CF-Connecting-IP": "203.0.113.20"},
+            body_obj={"email": "trainer.one@SIEMENS.com"},
+        )
+        self.assertEqual(st_req, 200)
+        self.assertEqual(len(sent_emails), 1)
+        to_addr, otp_code, req_ip = sent_emails[0]
+        self.assertEqual(to_addr, "trainer.one@siemens.com")
+        self.assertEqual(len(otp_code), 6)
+        self.assertTrue(otp_code.isdigit())
+        self.assertEqual(req_ip, "203.0.113.20")
+
+        # 4. Immediate resend hits 60s per-email cooldown (429)
+        st_cd, _, body_cd = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/admin/request-otp",
+            headers={"CF-Connecting-IP": "203.0.113.20"},
+            body_obj={"email": "trainer.one@siemens.com"},
+        )
+        self.assertEqual(st_cd, 429)
+        self.assertEqual(json.loads(body_cd)["error"], "cooldown")
+
+        # 5. Wrong code fails (401)
+        st_wrong, _, _ = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/admin/verify-otp",
+            headers={"CF-Connecting-IP": "203.0.113.20"},
+            body_obj={"email": "trainer.one@siemens.com", "code": "000000" if otp_code != "000000" else "999999"},
+        )
+        self.assertEqual(st_wrong, 401)
+
+        # 6. Correct code succeeds -> returns session token bound to instructor email
+        st_ver, _, body_ver = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/admin/verify-otp",
+            headers={"CF-Connecting-IP": "203.0.113.20"},
+            body_obj={"email": "trainer.one@siemens.com", "code": otp_code},
+        )
+        self.assertEqual(st_ver, 200)
+        ver_data = json.loads(body_ver)
+        sess_tok = ver_data["session_token"]
+        self.assertEqual(ver_data["actor"], "trainer.one@siemens.com")
+
+        # 7. OTP is single-use -> reusing the same code fails
+        st_reuse, _, _ = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/admin/verify-otp",
+            headers={"CF-Connecting-IP": "203.0.113.20"},
+            body_obj={"email": "trainer.one@siemens.com", "code": otp_code},
+        )
+        self.assertEqual(st_reuse, 401)
+
+        # 8. Session token opens 4h window and records instructor email in audit logs; VMware gets password twice (e.g. after restart)
+        st_open, _, body_open = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/admin/open",
+            headers={"Authorization": f"Bearer {sess_tok}", "CF-Connecting-IP": "203.0.113.20"},
+            body_obj={},
+        )
+        self.assertEqual(st_open, 200)
+        open_data = json.loads(body_open)
+        self.assertTrue(open_data["active"])
+        self.assertEqual(open_data["logs"][0]["hostname"], "trainer.one@siemens.com")
+
+        for vm_host in ("CLASS-VM-01", "CLASS-VM-01"):
+            st_pwd, _, body_pwd = _call_handler(
+                self.srv,
+                "POST",
+                "/api/classroom/pwd",
+                headers={"Authorization": "Bearer MASTER_SECRET_KEY"},
+                body_obj={"hostname": vm_host},
+            )
+            self.assertEqual(st_pwd, 200)
+            self.assertEqual(json.loads(body_pwd)["login_password"], "SharedClassroomEigen#2026!")
+
+        # 9. Logout revokes session token immediately
+        st_out, _, _ = _call_handler(
+            self.srv,
+            "POST",
+            "/api/classroom/admin/logout",
+            headers={"Authorization": f"Bearer {sess_tok}"},
+            body_obj={},
+        )
+        self.assertEqual(st_out, 200)
+        st_after_out, _, _ = _call_handler(
+            self.srv,
+            "GET",
+            "/api/classroom/admin/status",
+            headers={"Authorization": f"Bearer {sess_tok}"},
+        )
+        self.assertEqual(st_after_out, 401)
+
+        # 10. Per-IP send rate limit blocks abusive spamming after 5 requests
+        for i in range(6):
+            st_spam, _, body_spam = _call_handler(
+                self.srv,
+                "POST",
+                "/api/classroom/admin/request-otp",
+                headers={"CF-Connecting-IP": "198.51.100.88"},
+                body_obj={"email": f"probe{i}@siemens.com"},
+            )
+            if i < 5:
+                self.assertEqual(st_spam, 200)
+            else:
+                self.assertEqual(st_spam, 429)
+                self.assertEqual(json.loads(body_spam)["error"], "rate_limited")
+
     def test_long_poll_wakes_immediately(self) -> None:
         def _deliver() -> None:
             time.sleep(0.12)

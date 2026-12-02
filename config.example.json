@@ -23,6 +23,13 @@
   "session_ttl_seconds": 1800,
   "vps_master_token": "REPLACE_WITH_UNIFIED_RANDOM_MASTER_TOKEN",
   "classroom_login_password": "REPLACE_WITH_SHARED_LOCAL_CLASSROOM_EIGEN_PASSWORD",
+  "classroom_require_window": true,
+  "classroom_window_hours": 4,
+  "classroom_admin_emails": [
+    "trainer1@siemens.com",
+    "trainer2@siemens.com"
+  ],
+  "classroom_admin_token": "",
   "accounts": {
     "vlab01": {
       "email": "your-lab+vlab01@gmail.com",

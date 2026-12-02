@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>SIEMENS SITRAIN — Eigen Unified Training Environment Deployment & Login Guide (v3.3)</title>
+<title>SIEMENS SITRAIN — Eigen Unified Training Environment Deployment & Login Guide (v3.4)</title>
 <style>
   @page {
     size: A4;
@@ -18,7 +18,7 @@
       vertical-align: bottom;
     }
     @top-right {
-      content: "Classroom + RemoteLab Implementation Guide v3.3";
+      content: "Classroom + RemoteLab Implementation Guide v3.4";
       font-family: "Microsoft YaHei", sans-serif;
       font-size: 7.5pt;
       color: #64748b;
@@ -901,7 +901,7 @@
 <section class="cover">
   <div class="cover-top">
     <div class="cover-brand">SIEMENS SITRAIN · EIGEN</div>
-    <div class="cover-tag">Standard Implementation Guide · v3.3</div>
+    <div class="cover-tag">Standard Implementation Guide · v3.4</div>
   </div>
 
   <div class="cover-main">
@@ -911,15 +911,15 @@
     </h1>
     <p class="cover-subtitle">
       Designed for SITRAIN Local Classroom VMware VMs and Alibaba Cloud RemoteLab:<br>
-      Centralized multi-seat account management via a single Gmail mailbox, unified AWS cloud password &amp; OTP hub,<br>
-      and zero-clipboard password auto-fill for a standardized, registration-free classroom experience.
+      Centralized multi-seat account management via a single Gmail mailbox, cloud timed authorization console,<br>
+      zero-clipboard password auto-fill, and live OTP relay for a standardized, registration-free training experience.
     </p>
     <div class="cover-bar"></div>
     <div class="cover-pills">
       <span class="cover-pill">Local Classroom + RemoteLab Unified Architecture</span>
       <span class="cover-pill">Single Gmail Plus-Addressing Routing</span>
-      <span class="cover-pill">AWS Central Password &amp; OTP Hub</span>
       <span class="cover-pill">Zero-Clipboard Password Auto-Fill</span>
+      <span class="cover-pill">4-Hour Timed Classroom Access (Email-OTP Console)</span>
       <span class="cover-pill">Alibaba Cloud IMDSv2 PKCS#7 Attestation</span>
     </div>
   </div>
@@ -929,30 +929,30 @@
       <tr>
         <td class="k">Target Scenarios</td>
         <td class="v">
-          <div class="meta-line"><span class="meta-role srv">Local Classroom</span><span>SITRAIN Classroom PCs / Golden VMware Image (Cloud password protection + trainer email OTP)</span></div>
+          <div class="meta-line"><span class="meta-role srv">Local Classroom</span><span>SITRAIN Classroom PCs / Golden VMware Image (Zero-clipboard auto-fill + 4-hour timed trainer authorization)</span></div>
           <div class="meta-line"><span class="meta-role cli">Remote Cloud Lab</span><span>Alibaba Cloud RemoteLab Stations (Auto seat matching, zero-clipboard auto-fill &amp; live OTP popup)</span></div>
         </td>
       </tr>
       <tr>
         <td class="k">Component Versions</td>
         <td class="v">
-          <div class="meta-line"><span class="meta-role srv">Cloud Server</span><span>Relay Service <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/server.py"><code>server.py</code></a> v3.3 (Aliyun Attestation + Classroom Password API)</span></div>
-          <div class="meta-line"><span class="meta-role cli">VPS Helper</span><span>Alibaba Cloud Lab <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a> (Zero-clipboard auto-fill + live OTP)</span></div>
-          <div class="meta-line"><span class="meta-role cli">Classroom Helper</span><span>Local VMware <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenClassroomHelper_v3.3.exe"><code>EigenClassroomHelper_v3.3.exe</code></a> (Minimal zero-clipboard auto-fill)</span></div>
+          <div class="meta-line"><span class="meta-role srv">Cloud Server</span><span>Relay Service <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/server.py"><code>server.py</code></a> v3.4 (Aliyun Attestation + Classroom API + <code>/classroom-admin</code> Console)</span></div>
+          <div class="meta-line"><span class="meta-role cli">VPS Helper</span><span>Alibaba Cloud Lab <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a> (Zero-clipboard auto-fill + live OTP)</span></div>
+          <div class="meta-line"><span class="meta-role cli">Classroom Helper</span><span>Local VMware <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/EigenClassroomHelper_v3.4.exe"><code>EigenClassroomHelper_v3.4.exe</code></a> (Minimal zero-clipboard auto-fill + window prompt)</span></div>
         </td>
       </tr>
       <tr>
         <td class="k">Core Deliverables<br><span style="font-size:7.4pt;font-weight:400;color:#94a3b8;">Click to download directly</span></td>
         <td class="v">
-          <div class="meta-line"><span class="meta-role srv">Server</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/server.py"><code>server.py</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/eigen-otp.service"><code>eigen-otp.service</code></a></span></div>
-          <div class="meta-line"><span class="meta-role cli">Aliyun VPS</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_vps.ps1"><code>install_vps.ps1</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a></span></div>
-          <div class="meta-line"><span class="meta-role cli">Classroom</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenClassroomHelper_v3.3.exe"><code>EigenClassroomHelper_v3.3.exe</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_classroom.ps1"><code>install_classroom.ps1</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_classroom.ps1"><code>uninstall_classroom.ps1</code></a></span></div>
-          <div class="meta-line"><span class="meta-role pkg">All-in-One</span><span><a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/Eigen_Deploy_Kit_v3.3.zip">Download Complete Deployment Kit (.zip) ↓</a> &nbsp;·&nbsp; <a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/tag/v3.3">GitHub Release v3.3</a></span></div>
+          <div class="meta-line"><span class="meta-role srv">Server</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/server.py"><code>server.py</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/eigen-otp.service"><code>eigen-otp.service</code></a></span></div>
+          <div class="meta-line"><span class="meta-role cli">Aliyun VPS</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/install_vps.ps1"><code>install_vps.ps1</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a></span></div>
+          <div class="meta-line"><span class="meta-role cli">Classroom</span><span><a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/EigenClassroomHelper_v3.4.exe"><code>EigenClassroomHelper_v3.4.exe</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/install_classroom.ps1"><code>install_classroom.ps1</code></a>, <a class="cover-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/uninstall_classroom.ps1"><code>uninstall_classroom.ps1</code></a></span></div>
+          <div class="meta-line"><span class="meta-role pkg">All-in-One</span><span><a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/Eigen_Deploy_Kit_v3.4.zip">Download Complete Deployment Kit (.zip) ↓</a> &nbsp;·&nbsp; <a class="cover-pkg" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/tag/v3.4">GitHub Release v3.4</a></span></div>
         </td>
       </tr>
       <tr>
         <td class="k">Date &amp; Classification</td>
-        <td class="v">2026-12-01 · SITRAIN Internal Standard Implementation Guide (Sanitized — contains zero real accounts, passwords, or secrets)</td>
+        <td class="v">2026-12-02 · SITRAIN Internal Standard Implementation Guide (Sanitized — contains zero real accounts, passwords, or secrets)</td>
       </tr>
     </table>
     <div class="cover-note">Prepared for SITRAIN regional teams worldwide to deploy, operate, and hand over Eigen training environments</div>
@@ -961,15 +961,15 @@
 
 <!-- ==================== TOC & CHAPTER 1 ==================== -->
 <div class="toc-box">
-  <div class="toc-title">Table of Contents (v3.3 Unified Edition)</div>
+  <div class="toc-title">Table of Contents (v3.4 Unified Edition)</div>
   <div class="toc-grid">
-    <div class="toc-item"><b>01</b> Solution Positioning &amp; Unified Architecture (v3.3)</div>
+    <div class="toc-item"><b>01</b> Solution Positioning &amp; Unified Architecture (v3.4)</div>
     <div class="toc-item"><b>05</b> Alibaba Cloud Windows Lab Image Deployment SOP</div>
     <div class="toc-item"><b>02</b> Single Gmail Plus-Addressing, Filters &amp; App Password</div>
     <div class="toc-item"><b>06</b> Cross-Region Reuse, Migration &amp; Team Isolation</div>
     <div class="toc-item"><b>03</b> AWS Central Password &amp; OTP Management Hub</div>
     <div class="toc-item"><b>07</b> Daily Operations, Password Rotation &amp; Troubleshooting</div>
-    <div class="toc-item"><b>04</b> Local Classroom Golden VMware Image Deployment SOP</div>
+    <div class="toc-item"><b>04</b> Local Classroom VMware Deployment &amp; 4-Hour Timed Access SOP</div>
   </div>
 </div>
 
@@ -977,16 +977,16 @@
 
 <h2>1.1 Training Challenges &amp; Core Value</h2>
 <p>
-  Siemens <strong>Eigen Engineering Agent</strong> (TIA Portal AI programming assistant) mandates Siemens ID authentication with Two-Factor Authentication (2FA). Release <strong>v3.3</strong> unifies <strong>SITRAIN Local Classroom VMware VMs</strong> and <strong>Alibaba Cloud RemoteLab</strong> onto a single cloud backbone, delivering a secure, standardized, and registration-free classroom experience:
+  Siemens <strong>Eigen Engineering Agent</strong> (TIA Portal AI programming assistant) mandates Siemens ID authentication with Two-Factor Authentication (2FA). Release <strong>v3.4</strong> unifies <strong>SITRAIN Local Classroom VMware VMs</strong> and <strong>Alibaba Cloud RemoteLab</strong> onto a single cloud backbone, delivering a secure, copy-resistant, and registration-free classroom experience:
 </p>
 <ul>
   <li><strong>Single Gmail Mailbox for All Seats</strong>: Each SITRAIN region maintains only one master Gmail mailbox, using plus-addressing aliases (e.g., <code>+01</code>–<code>+26</code> for local classrooms and <code>+vlab01</code>–<code>+vlab04</code> for RemoteLab) so trainees use pre-bound training accounts without personal registration.</li>
   <li><strong>AWS Central Cloud Password &amp; OTP Security Hub (Core Highlight)</strong>: All Eigen training passwords are <strong>hosted exclusively on an Ubuntu cloud server with direct Gmail IMAP access (e.g., AWS EC2)</strong> — zero plaintext passwords are stored on classroom PCs, VMware images, or Alibaba Cloud lab images. Rotating passwords requires editing only one line on AWS and restarting the service.</li>
   <li><strong>Zero-Clipboard Password Auto-Fill</strong>: Both client helpers use Windows UI Automation to target only <code>EigenEngineeringAgent.exe</code>'s masked password input (<code>IsPassword == true</code>), injecting the password atomically and submitting immediately — <strong>never touching the Windows clipboard and impossible to paste into Notepad</strong>.</li>
-  <li><strong>Unified Operations Across Both Scenarios</strong>: Local classrooms maintain a single golden VMware image with a minimal password helper plus trainer inbox OTP forwarding; Alibaba Cloud lab stations auto-detect their assigned seat and combine zero-clipboard auto-fill with 2–10 second live OTP display.</li>
+  <li><strong>4-Hour Timed Classroom Access &amp; Whitelisted Email-OTP Console (New in v3.4)</strong>: The local classroom password API stays <strong>locked by default</strong>. Only after an authorized trainer signs into <code>/classroom-admin</code> from a phone or PC using a <strong>6-digit one-time email code</strong> (sent exclusively to allowlisted emails) and clicks Open is auto-fill granted for <strong>4 hours</strong> (auto-locks at expiry; clicking again resets to a fresh 4 hours). Even if a VMware image is copied off-site, off-hours password requests are blocked.</li>
 </ul>
 
-<h2>1.2 End-to-End Unified Dual-Scenario Architecture (v3.3)</h2>
+<h2>1.2 End-to-End Unified Dual-Scenario Architecture (v3.4)</h2>
 <div class="diagram-card" style="padding:10px 8px;">
   <svg viewBox="0 0 740 348" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Segoe UI',Arial,sans-serif;">
     <defs>
@@ -1030,10 +1030,10 @@
     <rect x="188" y="105" width="128" height="19" rx="9" fill="rgba(0,196,179,0.2)" stroke="#00c4b3" stroke-width="0.9"/>
     <text x="252" y="118" text-anchor="middle" fill="#5eead4" font-size="7.6" font-weight="bold">Chapter 3 · Central Hub</text>
     <text x="252" y="140" text-anchor="middle" fill="#ffffff" font-size="9.6" font-weight="bold">AWS Cloud Platform</text>
-    <text x="252" y="154" text-anchor="middle" fill="#94a3b8" font-size="7.3">server.py v3.3 + NPM HTTPS</text>
+    <text x="252" y="154" text-anchor="middle" fill="#94a3b8" font-size="7.3">server.py v3.4 + NPM HTTPS</text>
     <line x1="192" y1="163" x2="312" y2="163" stroke="rgba(148,163,184,0.3)" stroke-width="1"/>
-    <text x="252" y="179" text-anchor="middle" fill="#93c5fd" font-size="7.4" font-weight="bold">1. Classroom Password Vault</text>
-    <text x="252" y="192" text-anchor="middle" fill="#cbd5e1" font-size="7">/api/classroom/pwd · 1-line edit</text>
+    <text x="252" y="179" text-anchor="middle" fill="#93c5fd" font-size="7.3" font-weight="bold">1. Classroom Vault + 4h Gate</text>
+    <text x="252" y="192" text-anchor="middle" fill="#cbd5e1" font-size="6.9">/classroom-admin Email-OTP</text>
     <text x="252" y="210" text-anchor="middle" fill="#5eead4" font-size="7.4" font-weight="bold">2. Cloud Lab Auth &amp; OTP</text>
     <text x="252" y="223" text-anchor="middle" fill="#cbd5e1" font-size="7">PKCS#7 Verify + Pwd/OTP Relay</text>
     <text x="252" y="237" text-anchor="middle" fill="#fde68a" font-size="6.9">Shared MasterToken &amp; Domain</text>
@@ -1065,7 +1065,7 @@
     <text x="680" y="123" text-anchor="middle" fill="#fde68a" font-size="7">Email 2FA OTP</text>
 
     <rect x="368" y="88" width="248" height="48" rx="6" fill="#0c223d" stroke="#00c4b3" stroke-width="1.2"/>
-    <text x="492" y="105" text-anchor="middle" fill="#00c4b3" font-size="8.3" font-weight="bold">schhelper (25 KB · EigenClassroomHelper_v3.3)</text>
+    <text x="492" y="105" text-anchor="middle" fill="#00c4b3" font-size="8.3" font-weight="bold">schhelper (25.5 KB · EigenClassroomHelper_v3.4)</text>
     <text x="492" y="119" text-anchor="middle" fill="#e2e8f0" font-size="7.1">Silent auto-start · Zero password on disk · Cloud fetch</text>
     <text x="492" y="130" text-anchor="middle" fill="#fde68a" font-size="6.9">UIAutomation zero-clipboard injection into Eigen password box</text>
 
@@ -1110,7 +1110,7 @@
     <path d="M 564 306 L 564 334 L 167 334 L 167 320" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrGray)"/>
     <text x="372" y="344" text-anchor="middle" fill="#475569" font-size="7.5">Alibaba Cloud lab auto-queries booking name at boot and maps to vlab01~04</text>
   </svg>
-  <div class="diagram-caption">Figure 1-1: SIEMENS SITRAIN v3.3 Unified Architecture — Master Gmail + AWS Cloud Password &amp; OTP Hub powering both Local Classroom VMware and Alibaba Cloud RemoteLab</div>
+  <div class="diagram-caption">Figure 1-1: SIEMENS SITRAIN v3.4 Unified Architecture — Master Gmail + AWS Cloud Password, 4-Hour Access Gate &amp; OTP Hub powering both Local Classroom VMware and Alibaba Cloud RemoteLab</div>
 </div>
 
 <!-- ==================== CHAPTER 2 ==================== -->
@@ -1285,10 +1285,10 @@
 
 <h2>3.1 Core Positioning: Unified Security Hub for Both Local &amp; Cloud Labs</h2>
 <div class="callout info">
-  <div class="callout-title">★ Key Architecture Highlight: One Cloud Hub Governing Both Classroom Passwords and RemoteLab Credentials + OTP</div>
+  <div class="callout-title">★ Key Architecture Highlight: One Cloud Hub Governing Both Timed Classroom Auto-Fill and RemoteLab Credentials + OTP</div>
   <p style="margin-bottom:0;">
-    In v3.3, <code>server.py</code> deployed on a cloud Ubuntu server (e.g., AWS EC2) acts as the <strong>central password and OTP management platform</strong> for the entire region:<br>
-    • <strong>For Local Classroom PCs / VMware (Chapter 4)</strong>: Provides centralized cloud password custody and zero-plaintext protection — zero passwords are stored on classroom PCs or VMware images; rotating the classroom password requires editing one line in AWS <code>config.json</code> and restarting the service, taking effect across all classroom machines immediately.<br>
+    In v3.4, <code>server.py</code> deployed on a cloud Ubuntu server (e.g., AWS EC2) acts as the <strong>central password, timed authorization, and OTP management platform</strong> for the entire region:<br>
+    • <strong>For Local Classroom PCs / VMware (Chapter 4)</strong>: Provides cloud password custody, zero-plaintext injection, and a <strong>4-hour timed authorization gate</strong> — zero passwords live on classroom PCs or VMware images; auto-fill stays locked by default until an allowlisted trainer verifies via <code>/classroom-admin</code> email OTP and opens a 4-hour window, neutralizing off-site VM image copying.<br>
     • <strong>For Alibaba Cloud RemoteLab VPS (Chapter 5)</strong>: Combines official Alibaba Cloud hardware attestation + zero-clipboard cloud password auto-fill + 2–10 second live email OTP popup, fully immune to dynamic IPs and image resets.
   </p>
 </div>
@@ -1321,7 +1321,7 @@
     <p>SSH into the Ubuntu server as a standard user (e.g., <code>ubuntu</code>) and prepare the deployment directory:</p>
     <pre><code>sudo mkdir -p /opt/eigen-otp
 sudo chown -R $(whoami):$(whoami) /opt/eigen-otp</code></pre>
-    <p>Upload the <strong>2 server files</strong> (<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/server.py"><code>server.py</code></a> and <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/eigen-otp.service"><code>eigen-otp.service</code></a>) into <code>/opt/eigen-otp/</code> via SFTP, then strip any Windows CRLF line endings:</p>
+    <p>Upload the <strong>2 server files</strong> (<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/server.py"><code>server.py</code></a> and <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/eigen-otp.service"><code>eigen-otp.service</code></a>) into <code>/opt/eigen-otp/</code> via SFTP, then strip any Windows CRLF line endings:</p>
     <pre><code>cd /opt/eigen-otp
 sed -i 's/\r$//' server.py eigen-otp.service</code></pre>
   </div>
@@ -1413,7 +1413,22 @@ python3 server.py --init-config --owner-account-id &lt;Credential②:ALIYUN_UID&
     <tr style="background:#f0fdfa;">
       <td><code>classroom_login_password</code></td>
       <td>Classroom Eigen Password</td>
-      <td><strong>New in v3.3 (Local Classroom)</strong>: Shared classroom password served via <code>/api/classroom/pwd</code> for zero-clipboard auto-fill; edit this line &amp; restart to rotate globally</td>
+      <td><strong>Required (Local Classroom)</strong>: Shared classroom password served via <code>/api/classroom/pwd</code> for zero-clipboard auto-fill; edit this line &amp; restart to rotate globally</td>
+    </tr>
+    <tr style="background:#f0fdfa;">
+      <td><code>classroom_require_window</code> / <code>classroom_window_hours</code></td>
+      <td><code>true</code> / <code>4</code></td>
+      <td><strong>New in v3.4 (Recommended)</strong>: Locks local classroom auto-fill by default; only permits requests for <strong>4 hours</strong> after a trainer opens the window, then auto-locks</td>
+    </tr>
+    <tr style="background:#f0fdfa;">
+      <td><code>classroom_admin_emails</code></td>
+      <td><code>["trainer1@siemens.com", ...]</code></td>
+      <td><strong>New in v3.4 (Trainer Allowlist)</strong>: Only listed emails can receive 6-digit one-time login codes at <code>/classroom-admin</code> (reuses master Gmail SMTP; unlisted emails send nothing)</td>
+    </tr>
+    <tr style="background:#f0fdfa;">
+      <td><code>classroom_admin_token</code></td>
+      <td><code>""</code> (empty) or fallback</td>
+      <td><strong>Optional Fallback</strong>: Leave empty for <strong>email-OTP-only login</strong> (hides password login on the console); optionally set a fallback password if desired</td>
     </tr>
     <tr>
       <td><code>accounts.vlab0X.email</code></td>
@@ -1497,7 +1512,7 @@ hostname -I   <span class="cmd-comment"># Record the first private IPv4 address 
 </div>
 
 <h2>3.6 Server Go-Live Health Verification</h2>
-<p>Open <code>https://&lt;Credential④:YOUR_HTTPS_DOMAIN&gt;/health</code> in any browser and confirm all 3 boolean flags return <code>true</code> (and verify <code>classroom_pwd=enabled</code> in <code>journalctl -u eigen-otp -n 10</code>). Your central hub is now ready for <strong>Chapter 4 (Local VMware)</strong> and <strong>Chapter 5 (Alibaba Cloud VPS)</strong>:</p>
+<p>Open <code>https://&lt;Credential④:YOUR_HTTPS_DOMAIN&gt;/health</code> in any browser and confirm all 3 boolean flags return <code>true</code> (and verify <code>classroom_pwd=enabled (timed_window=enabled/4h, admin_emails=...)</code> in <code>journalctl -u eigen-otp -n 10</code>, plus confirm <code>https://&lt;Credential④:YOUR_HTTPS_DOMAIN&gt;/classroom-admin</code> loads cleanly). Your central hub is now ready for <strong>Chapter 4 (Local VMware)</strong> and <strong>Chapter 5 (Alibaba Cloud VPS)</strong>:</p>
 <div class="fig-box" style="padding:8px 10px;">
   <div class="term-win">
     <div class="term-bar"><span><span class="pin green">✓</span> Public HTTPS Health Check: <code>https://&lt;Credential④:YOUR_HTTPS_DOMAIN&gt;/health</code></span><span class="t-ok">HTTP 200 OK</span></div>
@@ -1509,13 +1524,13 @@ hostname -I   <span class="cmd-comment"># Record the first private IPv4 address 
 </div>
 
 <!-- ==================== CHAPTER 4 (LOCAL CLASSROOM VMWARE) ==================== -->
-<h1 class="section-break"><span class="sec-num">Chapter 4</span> Local Classroom Golden VMware Image Deployment SOP</h1>
+<h1 class="section-break"><span class="sec-num">Chapter 4</span> Local Classroom VMware Deployment &amp; 4-Hour Timed Access SOP</h1>
 
 <h2>4.1 Local Classroom Architecture &amp; Core Capabilities</h2>
 <p>
-  For offline SITRAIN classroom VMware environments, v3.3 provides a dedicated lightweight helper, <code>EigenClassroomHelper_v3.3.exe</code> (25 KB), enabling standardized single-image deployment and cloud-managed password protection:
+  For offline SITRAIN classroom VMware environments, v3.4 provides a lightweight helper, <code>EigenClassroomHelper_v3.4.exe</code> (25.5 KB), paired with the cloud trainer console <code>/classroom-admin</code>, enabling standardized single-image deployment, zero-clipboard auto-fill, and off-site VM copy protection:
 </p>
-<div class="grid-3">
+<div class="grid-2">
   <div class="mini-card">
     <h4><span class="badge teal">Feature 1</span> Single Golden VMware Image</h4>
     <p>Each region maintains only <strong>1 unified golden VMware image</strong>. The helper runs silently in the background and surfaces only when Eigen launches, with zero impact on other courses.</p>
@@ -1528,11 +1543,15 @@ hostname -I   <span class="cmd-comment"># Record the first private IPv4 address 
     <h4><span class="badge teal">Feature 3</span> Zero-Clipboard Direct Fill</h4>
     <p>Fetches the password into transient memory and injects directly into <code>EigenEngineeringAgent</code>'s masked password box via UI Automation — <strong>never touching the clipboard</strong>.</p>
   </div>
+  <div class="mini-card">
+    <h4><span class="badge amber">Feature 4</span> 4-Hour Timed Access Gate (v3.4)</h4>
+    <p>Auto-fill is <strong>locked by default</strong>. Only after an allowlisted trainer verifies via email OTP at <code>/classroom-admin</code> and clicks Open does it grant a <strong>4-hour window</strong>, neutralizing copied VMs off-site.</p>
+  </div>
 </div>
 
 <h2>4.2 Silent Installation, In-Place Upgrade &amp; Uninstall SOP (Inside VMware VM)</h2>
 <p>
-  After setting <code>classroom_login_password</code> in AWS <code>config.json</code> and restarting <code>eigen-otp</code>, copy the <strong>2 files</strong> from <code>classroom-client/</code> (<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenClassroomHelper_v3.3.exe"><code>EigenClassroomHelper_v3.3.exe</code></a> and <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_classroom.ps1"><code>install_classroom.ps1</code></a>) into <code>C:\Temp\</code> inside the golden VMware VM, then run in an <strong>elevated (Administrator) PowerShell</strong> using the exact same HTTPS domain and Master Token:
+  After configuring <code>classroom_login_password</code>, <code>classroom_require_window: true</code>, and <code>classroom_admin_emails</code> in AWS <code>config.json</code> and restarting <code>eigen-otp</code>, copy the <strong>2 files</strong> from <code>classroom-client/</code> (<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/EigenClassroomHelper_v3.4.exe"><code>EigenClassroomHelper_v3.4.exe</code></a> and <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/install_classroom.ps1"><code>install_classroom.ps1</code></a>) into <code>C:\Temp\</code> inside the golden VMware VM, then run in an <strong>elevated (Administrator) PowerShell</strong> using the exact same HTTPS domain and Master Token:
 </p>
 <pre><code>cd C:\Temp
 <span class="cmd-comment"># 1. Fresh install / reinstall after uninstall (both -ServerUrl and -MasterToken are required):</span>
@@ -1544,24 +1563,72 @@ powershell -ExecutionPolicy Bypass -File .\install_classroom.ps1 -UpgradeInPlace
 <span class="cmd-comment"># 3. Complete uninstall (stops process, removes scheduled task and hidden config directory):</span>
 powershell -ExecutionPolicy Bypass -File .\uninstall_classroom.ps1</code></pre>
 <p>
-  A green <code>[OK] Installed and started successfully!</code> confirms deployment: the binary is installed silently into hidden folder <code>C:\ProgramData\SiemensClassroomHelper\schhelper.exe</code> with an <code>AtLogOn</code> scheduled task (<code>SiemensClassroomSessionHelper</code>) for permanent auto-start across reboots. Only the domain and Master Token are saved locally — <strong>zero Eigen passwords are stored on disk</strong>.
+  A green <code>[OK] Installed and started successfully!</code> confirms deployment: the binary is installed silently into hidden folder <code>C:\ProgramData\SiemensClassroomHelper\schhelper.exe</code> with an <code>AtLogOn</code> scheduled task (<code>SiemensClassroomSessionHelper</code>) for permanent auto-start across reboots. Only the domain and Master Token are saved locally — <strong>zero Eigen passwords are stored on disk</strong>. To uninstall, run <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/uninstall_classroom.ps1"><code>uninstall_classroom.ps1</code></a> as Administrator.
 </p>
 
-<h2>4.3 Trainee Experience &amp; Zero-Plaintext Verification</h2>
-<div class="fig-box" style="padding:8px 10px;">
-  <img class="real-img" src="assets/s14_classroom_helper.png" alt="Local Classroom Minimal Password Helper HD UI" style="max-width:348px;margin:0 auto;">
-  <div class="fig-cap">Figure 4-1: Minimal Local Classroom Password Helper (EigenClassroomHelper_v3.3.exe) — Zero-clipboard direct password auto-fill</div>
+<h2>4.3 Pre-Class Trainer Authorization SOP: <code>/classroom-admin</code> Email OTP &amp; 4-Hour Window</h2>
+<p>
+  With <code>classroom_require_window: true</code> enabled, the classroom password API remains <strong>locked by default</strong> (including after server restarts), preventing unauthorized use if a VMware image is copied out of the classroom. Before each Eigen training session, a trainer opens <code>https://&lt;Cred④:YOUR_HTTPS_DOMAIN&gt;/classroom-admin</code> on any <strong>phone or PC browser</strong> to open the 4-hour window in ~30 seconds:
+</p>
+<ol style="font-size:9pt;">
+  <li><strong>Passwordless Whitelisted Email-OTP Login</strong>: Enter an authorized corporate email listed in <code>classroom_admin_emails</code> and click Send Code. The server reuses the master Gmail SMTP account to send a <strong>6-digit single-use verification code</strong> (valid 5 minutes, invalidated immediately upon use). Unlisted addresses are silently ignored without sending any email, reinforced by a 60-second per-email cooldown and 5-requests-per-10-min IP rate limit.</li>
+  <li><strong>One-Click 4-Hour Global Window</strong>: After signing in (session remains valid for 8 hours), click the teal <strong>Open / Reset 4 Hours</strong> button (1/2/8-hour presets are also available). Throughout the 4-hour window, all classroom VMs — including across <strong>Eigen restarts or VMware reboots</strong> — can auto-fill passwords seamlessly with zero extra codes required from trainees.</li>
+  <li><strong>Extending, Auto-Lock &amp; Audit Trail</strong>: Clicking Open again at any time resets the timer to a fresh <strong>4 hours</strong> from that moment. When the timer expires (or immediately upon clicking the red <strong>Close &amp; Lock Now</strong> button), access automatically locks again. The live audit table tracks which trainer opened/closed access, granted VM hostnames, blocked off-hours attempts, and client IPs.</li>
+</ol>
+
+<div class="fig-box" style="padding:7px 9px;">
+  <div class="shot-grid-2" style="grid-template-columns:0.74fr 1.26fr;align-items:center;">
+    <div>
+      <img class="real-img" src="assets/s15_classroom_admin_login.png" alt="Classroom admin console email OTP login" style="border-color:#1e354d;">
+      <div class="shot-subcap"><span class="pin">1</span> Open /classroom-admin &amp; request OTP with allowlisted email</div>
+    </div>
+    <div>
+      <img class="real-img" src="assets/s18_classroom_otp_email.png" alt="Trainer inbox receives 6-digit single-use OTP email" style="border-color:#1e354d;">
+      <div class="shot-subcap"><span class="pin green">2</span> Trainer inbox receives 6-digit single-use code (5-min TTL, sanitized)</div>
+    </div>
+  </div>
+  <div class="fig-cap">Figure 4-1: Passwordless /classroom-admin login — only allowlisted trainer emails receive one-time verification codes</div>
+</div>
+
+<div class="fig-box" style="padding:7px 9px;">
+  <div class="shot-grid-2" style="grid-template-columns:1fr 1.04fr;align-items:center;">
+    <div>
+      <img class="real-img" src="assets/s15b_classroom_admin_locked.png" alt="Classroom admin console default locked state" style="border-color:#1e354d;">
+      <div class="shot-subcap"><span class="pin">3</span> Locked by default (blocks all off-hours / copied-VM requests)</div>
+    </div>
+    <div>
+      <img class="real-img" src="assets/s16_classroom_admin_active.png" alt="Classroom admin console active 4h timer and audit log" style="border-color:#1e354d;max-height:365px;width:auto;margin:0 auto;">
+      <div class="shot-subcap"><span class="pin green">4</span> Active 4-hour countdown with reset, instant lock &amp; live audit log</div>
+    </div>
+  </div>
+  <div class="fig-cap">Figure 4-2: Trainer one-click authorization toggle and access/interception audit log (all emails &amp; IPs sanitized)</div>
+</div>
+
+<h2>4.4 Trainee Experience &amp; Off-Hours Copy Interception</h2>
+<div class="fig-box" style="padding:7px 9px;">
+  <div class="shot-grid-2" style="align-items:center;">
+    <div>
+      <img class="real-img" src="assets/s14_classroom_helper.png" alt="Local Classroom Helper Ready State" style="border-color:#1e354d;">
+      <div class="shot-subcap"><span class="pin green">✓</span> During 4h window: Auto-Fill injects &amp; submits without clipboard</div>
+    </div>
+    <div>
+      <img class="real-img" src="assets/s17_classroom_helper_blocked.png" alt="Local Classroom Helper Blocked Off-Hours State" style="border-color:#1e354d;">
+      <div class="shot-subcap"><span class="pin">!</span> Outside window / copied VM: Cloud blocks &amp; prompts to contact trainer</div>
+    </div>
+  </div>
+  <div class="fig-cap">Figure 4-3: Local Classroom Helper (EigenClassroomHelper_v3.4.exe) — Authorized Ready State vs. Off-Hours Interception</div>
 </div>
 
 <ol style="font-size:9pt;">
   <li><strong>Automatic Appearance</strong>: Remains completely hidden during non-Eigen sessions. When <code>EigenEngineeringAgent</code> launches, the minimal password card automatically appears at the bottom-right corner (no email or OTP clutter).</li>
-  <li><strong>Zero-Clipboard Auto-Fill</strong>: The trainee enters their assigned classroom alias email (e.g., <code>your-lab+05@gmail.com</code>), advances to the password page, and clicks the teal <strong>Auto-Fill</strong> button (<code>自动填密</code>). The helper fetches the password from AWS into transient memory, verifies the foreground window is <code>EigenEngineeringAgent</code> and the focused element has <code>IsPassword == true</code>, injects &amp; submits immediately, and zeroes memory.</li>
+  <li><strong>Zero-Clipboard Auto-Fill &amp; Off-Hours Protection</strong>: Once the trainer opens the 4-hour window in <code>/classroom-admin</code>, trainees enter their assigned classroom alias email (e.g., <code>your-lab+05@gmail.com</code>), advance to the password page, and click the teal <strong>Auto-Fill</strong> button (<code>自动填密</code>). The helper fetches the password into transient memory, verifies <code>EigenEngineeringAgent</code> + <code>IsPassword == true</code>, injects &amp; submits immediately, and zeroes memory. Outside the authorized window, the server returns <code>HTTP 403</code> and the card displays an amber notice prompting the user to contact the trainer.</li>
   <li><strong>OTP &amp; Lifecycle Behavior</strong>: The classroom trainer provides the 6-digit OTP forwarded to their corporate email (Chapter 2). The card <strong>never disappears on a timeout</strong> — it hides only when clicking <code>×</code> or closing Eigen (press <strong><code>Ctrl + Alt + E</code></strong> anytime to toggle).</li>
 </ol>
 
-<h2>4.4 Pre-Distribution Acceptance Checklist (Local VMware Golden Image)</h2>
+<h2>4.5 Pre-Distribution Acceptance Checklist (Local VMware Golden Image)</h2>
 <ul class="checklist">
-  <li>Press <code>Ctrl + Alt + E</code> to verify the card appears; open <code>EigenEngineeringAgent</code>, advance to the password screen, click <strong>Auto-Fill</strong>, confirm automatic submission, and verify pressing <code>Ctrl + V</code> in Notepad pastes <strong>zero password plaintext</strong>.</li>
+  <li><strong>Verify Locked Interception</strong>: While <code>/classroom-admin</code> is locked, click <strong>Auto-Fill</strong> inside VMware and confirm the amber off-hours notice appears on the card and a blocked entry is logged in the audit table.</li>
+  <li><strong>Verify Authorized Auto-Fill</strong>: Sign into <code>/classroom-admin</code> via allowlisted email OTP, open the 4-hour window, then test <strong>Auto-Fill</strong> on <code>EigenEngineeringAgent</code>'s password screen (confirm automatic submission and confirm <code>Ctrl + V</code> in Notepad pastes <strong>zero password plaintext</strong>); click <strong>Close &amp; Lock Now</strong> once testing finishes.</li>
   <li>Close <code>EigenEngineeringAgent</code> and verify the card hides automatically; reboot the VM once to confirm <code>schhelper.exe</code> starts automatically in the background.</li>
   <li><strong>Delete the temporary <code>C:\Temp</code> folder</strong> and empty the Recycle Bin before shutting down and distributing the golden VMware image.</li>
   <li><strong>Recommended VMware Settings</strong>: Use <strong>NAT networking</strong> to share host network connectivity cleanly, and enable <strong>"Synchronize guest time with host"</strong> in VMware Tools to prevent clock drift after snapshot restores.</li>
@@ -1575,7 +1642,7 @@ powershell -ExecutionPolicy Bypass -File .\uninstall_classroom.ps1</code></pre>
   <div class="callout-title">Critical Requirement (Enables Email OTP Option on Cloud Images)</div>
   <p style="margin-bottom:0;">
     When Siemens ID signs into a brand-new image for the <strong>first time</strong>, it defaults only to Authenticator App or Recovery Code without showing the Email OTP option. Therefore, when preparing <code>vlab01</code>–<code>vlab04</code> images, <strong>follow this exact sequence</strong>:<br>
-    <strong>①</strong> Open Eigen on the image and complete one full sign-in with the assigned alias (<code>&lt;master&gt;+vlab0X@gmail.com</code>) using Authenticator → <strong>②</strong> Once logged in, click <strong>Log off</strong> as shown in <strong>Figure 5-1</strong> → <strong>③</strong> Install the v3.3 helper (Section 5.2) and save the Alibaba Cloud custom image.<br>
+    <strong>①</strong> Open Eigen on the image and complete one full sign-in with the assigned alias (<code>&lt;master&gt;+vlab0X@gmail.com</code>) using Authenticator → <strong>②</strong> Once logged in, click <strong>Log off</strong> as shown in <strong>Figure 5-1</strong> → <strong>③</strong> Install the VPS login helper (Section 5.2) and save the Alibaba Cloud custom image.<br>
     On every subsequent lab boot, trainees can click <strong>Try another way → Email</strong> to trigger email OTP delivery.
   </p>
 </div>
@@ -1585,7 +1652,7 @@ powershell -ExecutionPolicy Bypass -File .\uninstall_classroom.ps1</code></pre>
 </div>
 
 <h2>5.2 Silent Installation, In-Place Upgrade &amp; Uninstall SOP (Identical Across All Lab Images)</h2>
-<p>Copy the <strong>2 files</strong> from <code>vps-client/</code> (<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a> and <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/install_vps.ps1"><code>install_vps.ps1</code></a>) into <code>C:\Temp\</code> on the Alibaba Cloud VPS and run in an <strong>elevated (Administrator) PowerShell</strong>:</p>
+<p>Copy the <strong>2 files</strong> from <code>vps-client/</code> (<a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/EigenVLabHelper_v3.3.exe"><code>EigenVLabHelper_v3.3.exe</code></a> and <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/install_vps.ps1"><code>install_vps.ps1</code></a>) into <code>C:\Temp\</code> on the Alibaba Cloud VPS and run in an <strong>elevated (Administrator) PowerShell</strong>:</p>
 <pre><code>cd C:\Temp
 <span class="cmd-comment"># 1. Fresh install / reinstall after uninstall (both -ServerUrl and -MasterToken are required):</span>
 powershell -ExecutionPolicy Bypass -File .\install_vps.ps1 -ServerUrl "https://&lt;Cred④:YOUR_HTTPS_DOMAIN&gt;" -MasterToken "&lt;Cred③:VPS_MASTER_TOKEN&gt;"
@@ -1671,7 +1738,7 @@ powershell -ExecutionPolicy Bypass -File .\uninstall_vps.ps1</code></pre>
     </tr>
     <tr>
       <td><strong>Scenario 2:<br>New SITRAIN Region Independent Setup</strong><br><span class="badge red">Never Share config.json</span></td>
-      <td><strong>Sanitized Kit Only</strong> (<code>Eigen_Deploy_Kit_v3.3.zip</code>):<br>1. <code>server/</code> (2 files)<br>2. <code>vps-client/</code> (3 files)<br>3. <code>classroom-client/</code> (3 files)</td>
+      <td><strong>Sanitized Kit Only</strong> (<code>Eigen_Deploy_Kit_v3.4.zip</code>):<br>1. <code>server/</code> (2 files)<br>2. <code>vps-client/</code> (3 files)<br>3. <code>classroom-client/</code> (3 files)</td>
       <td>
         1. Prepare a dedicated regional master Gmail, an Ubuntu cloud server with Gmail IMAP access, and an HTTPS domain;<br>
         2. Follow <strong>Chapter 2 → Chapter 3</strong> to initialize an isolated <code>config.json</code> and unique <code>vps_master_token</code>;<br>
@@ -1710,8 +1777,8 @@ sudo systemctl restart eigen-otp &amp;&amp; curl -s http://127.0.0.1:8085/health
 
 <div class="grid-2">
   <div class="mini-card">
-    <h4>Task 1: Rotate Classroom or Cloud Lab Passwords</h4>
-    <p><strong>No VMware or Alibaba Cloud image rebuild needed!</strong> Edit <code>classroom_login_password</code> (for all local classrooms) or <code>accounts.vlab0X.login_password</code> in AWS <code>config.json</code>, validate JSON, and run <code>sudo systemctl restart eigen-otp</code>.</p>
+    <h4>Task 1: Rotate Passwords &amp; Manage Trainer Email Allowlist</h4>
+    <p><strong>No VMware or Alibaba Cloud image rebuild needed!</strong> Edit <code>classroom_login_password</code>, add/remove emails in <code>classroom_admin_emails</code>, or update <code>accounts.vlab0X.login_password</code> in AWS <code>config.json</code>, validate JSON, and run <code>sudo systemctl restart eigen-otp</code>.</p>
   </div>
   <div class="mini-card">
     <h4>Task 2: Scale Up Cloud Lab Seats (e.g., Add <code>vlab05</code>)</h4>
@@ -1723,7 +1790,7 @@ sudo systemctl restart eigen-otp &amp;&amp; curl -s http://127.0.0.1:8085/health
   </div>
   <div class="mini-card">
     <h4>Task 4: Uninstall Client Helpers</h4>
-    <p>Run <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a> on Alibaba Cloud VPS or <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.3/uninstall_classroom.ps1"><code>uninstall_classroom.ps1</code></a> in local VMware (note: reinstalling after uninstall requires passing <code>-ServerUrl</code> again).</p>
+    <p>Run <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/uninstall_vps.ps1"><code>uninstall_vps.ps1</code></a> on Alibaba Cloud VPS or <a class="body-dl" href="https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/uninstall_classroom.ps1"><code>uninstall_classroom.ps1</code></a> in local VMware (note: reinstalling after uninstall requires passing <code>-ServerUrl</code> again).</p>
   </div>
 </div>
 
@@ -1737,6 +1804,16 @@ sudo systemctl restart eigen-otp &amp;&amp; curl -s http://127.0.0.1:8085/health
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td>Classroom helper shows off-hours notice (<code>HTTP 403</code>)</td>
+      <td><code>classroom_require_window</code> is enabled and the window is locked (default or 4-hour timer expired).</td>
+      <td>Trainer opens <code>https://&lt;your-domain&gt;/classroom-admin</code> on phone or PC, signs in with an allowlisted email OTP, and clicks Open 4 Hours.</td>
+    </tr>
+    <tr>
+      <td>Trainer does not receive <code>/classroom-admin</code> OTP email</td>
+      <td>① Email not listed verbatim in <code>classroom_admin_emails</code> (silently ignored); ② First Gmail delivery landed in Junk/Spam; ③ Hit 60s cooldown or IP rate limit.</td>
+      <td>Verify <code>classroom_admin_emails</code> in AWS <code>config.json</code> and inspect <code>sudo journalctl -u eigen-otp -n 20</code>; mark the sender as trusted on first delivery if filtered to Junk.</td>
+    </tr>
     <tr>
       <td>Auto-Fill returns <code>HTTP 502</code></td>
       <td>① JSON syntax error (missing/extra comma) prevented <code>eigen-otp</code> from starting; ② <code>ufw</code> blocks Docker-to-host port 8085.</td>

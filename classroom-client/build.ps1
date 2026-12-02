@@ -21,7 +21,7 @@ foreach ($dll in @($uiaClient, $uiaTypes, $winBase)) {
 
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $src = Join-Path $dir "EigenClassroomHelper.cs"
-$out = Join-Path $dir "EigenClassroomHelper_v3.3.exe"
+$out = Join-Path $dir "EigenClassroomHelper_v3.4.exe"
 
 & $csc `
     /nologo `

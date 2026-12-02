@@ -1,4 +1,4 @@
-﻿# Unified Silent Installer for Local Classroom VMware Golden Image (v3.3)
+﻿# Unified Silent Installer for Local Classroom VMware Golden Image (v3.4)
 # Uses the EXACT same AWS ServerUrl & MasterToken as Aliyun RemoteLab!
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File .\install_classroom.ps1 -ServerUrl "https://otp.your-domain.com" -MasterToken "<vps_master_token>"
@@ -14,12 +14,12 @@ $ErrorActionPreference = "Stop"
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $srcExe = $null
-foreach ($candidate in @("EigenClassroomHelper_v3.3.exe", "EigenClassroomHelper.exe")) {
+foreach ($candidate in @("EigenClassroomHelper_v3.4.exe", "EigenClassroomHelper_v3.3.exe", "EigenClassroomHelper.exe")) {
     $p = Join-Path $scriptDir $candidate
     if (Test-Path $p) { $srcExe = $p; break }
 }
 if (-not $srcExe) {
-    throw "Cannot find EigenClassroomHelper_v3.3.exe in $scriptDir."
+    throw "Cannot find EigenClassroomHelper_v3.4.exe in $scriptDir."
 }
 
 $installDir = "C:\ProgramData\SiemensClassroomHelper"

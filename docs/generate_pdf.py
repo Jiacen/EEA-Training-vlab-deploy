@@ -11,7 +11,7 @@ CHROME_EXE = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 TARGETS = [
     (ROOT / "docs" / "manual.html", ROOT / "Eigen远程实验室验证码系统_完整部署与运维手册.pdf"),
-    (ROOT / "docs" / "manual.en.html", ROOT / "Eigen_Training_Environment_Deployment_and_Operations_Guide_v3.3_EN.pdf"),
+    (ROOT / "docs" / "manual.en.html", ROOT / "Eigen_Training_Environment_Deployment_and_Operations_Guide_v3.4_EN.pdf"),
 ]
 
 
