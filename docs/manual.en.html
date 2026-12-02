@@ -1315,7 +1315,7 @@
 </ol>
 
 <h2>3.2 Server Prerequisites, Directory Setup &amp; File Upload</h2>
-<p>Prepare an <strong>Ubuntu 20.04 / 22.04 / 24.04</strong> cloud server with direct access to Gmail IMAP (e.g., AWS EC2; Python 3.8+ and <code>openssl</code> preinstalled, zero pip dependencies). The service listens on <code>0.0.0.0:8085</code> and is exposed over HTTPS (443) via <strong>Nginx Proxy Manager</strong> in Docker — <strong>port 8085 does not need to be opened to the public internet</strong>.</p>
+<p>Prepare an <strong>Ubuntu 20.04 / 22.04 / 24.04 / 26.04 LTS</strong> cloud server with direct access to Gmail IMAP (e.g., AWS EC2; Python 3.8+ and <code>openssl</code> preinstalled, zero pip dependencies). The service listens on <code>0.0.0.0:8085</code> and is exposed over HTTPS (443) via <strong>Nginx Proxy Manager</strong> in Docker — <strong>port 8085 does not need to be opened to the public internet</strong>.</p>
 <div style="display:grid;grid-template-columns:1fr 142px;gap:12px;align-items:center;margin-bottom:6px;">
   <div>
     <p>SSH into the Ubuntu server as a standard user (e.g., <code>ubuntu</code>) and prepare the deployment directory:</p>

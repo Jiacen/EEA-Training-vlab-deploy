@@ -21,7 +21,7 @@
 
 - **一键下载完整部署包（含服务端 + 阿里云客户端 + 本地教室客户端）**：[Eigen_Deploy_Kit_v3.4.zip](https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/Eigen_Deploy_Kit_v3.4.zip)
 
-### 1. 服务端（部署至可正常接收 Gmail 邮件的 Ubuntu 云服务器，如 AWS，双场景共用）
+### 1. 服务端（部署至可正常接收 Gmail 邮件的 Ubuntu 20.04–26.04 LTS 云服务器，如 AWS，双场景共用）
 | 文件 | 作用说明 | 直接下载 |
 | :--- | :--- | :--- |
 | `server.py` | 零依赖 Python 3 中转服务端（IMAP IDLE 实时监听 + 阿里云 PKCS#7 硬件验签 + Demo/Image 自动映射 + `/api/classroom/pwd` 教室云端取密 + `/classroom-admin` 4 小时白名单邮箱授权台） | [直接下载 `server.py`](https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/server.py) |

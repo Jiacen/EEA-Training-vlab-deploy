@@ -1318,7 +1318,7 @@
 </ol>
 
 <h2>3.2 服务器要求、创建目录与上传服务端文件</h2>
-<p>准备一台可正常连接 Gmail IMAP 服务的 <strong>Ubuntu 20.04 / 22.04 / 24.04</strong> 云服务器（如 AWS EC2；自带 Python 3.8+ 与 <code>openssl</code>，零第三方 pip 依赖；程序默认监听 <code>0.0.0.0:8085</code>，由同机 Docker 中的 <strong>Nginx Proxy Manager</strong> 反代 443 端口，<strong>无需对公网开放 8085</strong>）。</p>
+<p>准备一台可正常连接 Gmail IMAP 服务的 <strong>Ubuntu 20.04 / 22.04 / 24.04 / 26.04 LTS</strong> 云服务器（如 AWS EC2；自带 Python 3.8+ 与 <code>openssl</code>，零第三方 pip 依赖；程序默认监听 <code>0.0.0.0:8085</code>，由同机 Docker 中的 <strong>Nginx Proxy Manager</strong> 反代 443 端口，<strong>无需对公网开放 8085</strong>）。</p>
 <div style="display:grid;grid-template-columns:1fr 142px;gap:12px;align-items:center;margin-bottom:6px;">
   <div>
     <p>通过 SSH / MobaXterm 以普通用户（如 <code>ubuntu</code>）登录 AWS 服务器，创建部署目录并赋予当前用户权限：</p>

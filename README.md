@@ -33,7 +33,7 @@ Standardized deployment and registration-free login solution for **Siemens Eigen
 ### All-in-One Package
 - **[Eigen_Deploy_Kit_v3.4.zip](https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/Eigen_Deploy_Kit_v3.4.zip)** — Contains all production deployment files (`server/` + `vps-client/` + `classroom-client/`).
 
-### Server Files (Deploy to Ubuntu Cloud Server with Gmail IMAP Access)
+### Server Files (Deploy to Ubuntu 20.04–26.04 LTS Cloud Server with Gmail IMAP Access)
 | File | Description | Direct Download |
 | :--- | :--- | :--- |
 | `server.py` | Zero-dependency Python 3 relay server (IMAP IDLE + Aliyun IMDSv2 PKCS#7 attestation + auto seat mapping + `/api/classroom/pwd` + `/classroom-admin` 4h email-OTP console) | [Download `server.py`](https://github.com/Jiacen/EEA-Training-vlab-deploy/releases/download/v3.4/server.py) |
